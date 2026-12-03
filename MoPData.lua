@@ -196,7 +196,7 @@ local DAILY_PROF_CDS = {
 function TG:GetReadyDailyCooldowns()
     local ready = {}
     for _, cd in ipairs(DAILY_PROF_CDS) do
-        if IsSpellKnown(cd.spell) then
+        if (IsPlayerSpell and IsPlayerSpell(cd.spell)) or IsSpellKnown(cd.spell) then
             local start, duration = GetSpellCooldown(cd.spell)
             if not start or start == 0 or duration <= 1.5 then
                 table.insert(ready, cd.tag)
@@ -243,9 +243,58 @@ function TG:SaveCurrentAlt(d)
     local si = GetSpecialization()
     local specName = si and select(2, GetSpecializationInfo(si)) or ""
     local className, classToken = UnitClass("player")
-    local rList = TG.GetMyRaids and TG:GetMyRaids() or {}
-    local soo = rList[1] and string.format("SoO %d/%d", rList[1].clr or 0, rList[1].total or 14) or ""
+    local lvl = UnitLevel("player") or 90
+    local soo = (lvl < 90) and "Lvl <90" or "SoO 0/14"
+    if lvl >= 90 then
+        local bestKilled, bestDiff = 0, ""
+        if GetNumSavedInstances then
+            for idx = 1, GetNumSavedInstances() do
+                local instName, _, reset, diff, locked, _, _, isRaid, _, diffName, _, encProg = GetSavedInstanceInfo(idx)
+                if isRaid and locked and (reset or 0) > 0 and instName and string.find(instName, "Orgrimmar", 1, true) then
+                    local killed = encProg or 0
+                    if killed >= bestKilled then
+                        bestKilled = killed
+                        bestDiff = (diff == 5 or diff == 6 or (diffName and string.find(diffName, "Heroic", 1, true))) and " HC" or ""
+                    end
+                end
+            end
+        end
+        if GetLFGDungeonNumEncounters then
+            local lfrKilled, flexKilled = 0, 0
+            local sooWings = { [716]=true, [717]=true, [724]=true, [725]=true }
+            local flexWings = { [726]=true, [728]=true, [729]=true, [730]=true }
+            if GetNumRFDungeons and GetRFDungeonInfo then
+                for i = 1, GetNumRFDungeons() do
+                    local id = GetRFDungeonInfo(i)
+                    if id and sooWings[id] then
+                        local _, k = GetLFGDungeonNumEncounters(id)
+                        lfrKilled = lfrKilled + (k or 0)
+                    end
+                end
+            end
+            if GetNumFlexRaidDungeons and GetFlexRaidDungeonInfo then
+                for i = 1, GetNumFlexRaidDungeons() do
+                    local id = GetFlexRaidDungeonInfo(i)
+                    if id and flexWings[id] then
+                        local _, k = GetLFGDungeonNumEncounters(id)
+                        flexKilled = flexKilled + (k or 0)
+                    end
+                end
+            end
+            if flexKilled == 0 then
+                for id in pairs(flexWings) do
+                    local _, k = GetLFGDungeonNumEncounters(id)
+                    flexKilled = flexKilled + (k or 0)
+                end
+            end
+            if flexKilled > bestKilled then bestKilled = flexKilled; bestDiff = " Flex" end
+            if lfrKilled > bestKilled then bestKilled = lfrKilled; bestDiff = " LFR" end
+        end
+        soo = string.format("SoO %d/14%s", bestKilled, bestDiff)
+    end
     local key = (UnitName("player") or "Unknown") .. "-" .. (GetRealmName() or "TwinStar")
+    local prevAlt = TwinGearDB.alts[key]
+    if #pr == 0 and prevAlt and prevAlt.profs and #prevAlt.profs > 0 then pr = prevAlt.profs end
     TwinGearDB.alts[key] = {
         name = UnitName("player"), realm = GetRealmName(), classToken = classToken,
         spec = (specName ~= "" and (specName .. " ") or "") .. (className or ""), level = UnitLevel("player") or 90,
@@ -269,6 +318,6 @@ end
 SLASH_TGCLEARALTS1 = "/tgclearalts"
 SlashCmdList["TGCLEARALTS"] = function()
     if TwinGearDB then TwinGearDB.alts = {} end
-    DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.4: Account alts list cleared.")
+    DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.6: Account alts list cleared.")
     if TG.RefreshPage4 then TG:RefreshPage4() end
 end

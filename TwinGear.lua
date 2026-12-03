@@ -1,4 +1,4 @@
-BINDING_HEADER_TWINGEAR = "TwinGear 2.2.4"
+BINDING_HEADER_TWINGEAR = "TwinGear 2.2.6"
 BINDING_NAME_TWINGEAR_TOGGLE = "Toggle TwinGear Window"
 
 local addonName, TG = ...
@@ -376,7 +376,16 @@ function TG:ScanUnit(unit, showUI)
             d.socTotal = d.socTotal + totSoc
             d.socFilled = d.socFilled + (totSoc - emptySoc)
             if emptySoc > 0 then table.insert(d.missGemSlots, GetSlotLabel(slot)) end
-            local slotMissBuckle = (slot == 6 and realLvl >= 417 and totSoc == 0)
+            local baseBeltSoc = 0
+            if slot == 6 and realLvl >= 417 and GetItemStats then
+                local bSt = GetItemStats("item:" .. id)
+                if bSt then
+                    for k, v in pairs(bSt) do
+                        if string.find(k, "EMPTY_SOCKET_") then baseBeltSoc = baseBeltSoc + v end
+                    end
+                end
+            end
+            local slotMissBuckle = (slot == 6 and realLvl >= 417 and totSoc <= baseBeltSoc)
             if slotMissBuckle then
                 d.missBuckle = true
                 d.socTotal = d.socTotal + 1
@@ -393,6 +402,7 @@ function TG:ScanUnit(unit, showUI)
             elseif (slot == 3 and INSC_IDS[enchId]) or tipProf == "Insc" then slotProf = "Insc"; d.profs["Insc"] = true
             elseif (slot == 9 and LW_IDS[enchId]) or tipProf == "LW" then slotProf = "LW"; d.profs["LW"] = true
             elseif ((slot == 11 or slot == 12) and enchId > 0) or tipProf == "Ench" then slotProf = "Ench"; d.profs["Ench"] = true end
+            if (slot == 13 or slot == 14) and id == 75274 then slotProf = "Alch"; d.profs["Alch"] = true end
             if (slot == 9 or slot == 10) and totSoc > 0 then
                 local baseSt = GetItemStats and GetItemStats("item:" .. id)
                 local baseSoc = 0
@@ -406,9 +416,9 @@ function TG:ScanUnit(unit, showUI)
             if GetItemGem then
                 local JC_EYES = { [83141]=true,[83142]=true,[83143]=true,[83144]=true,[83145]=true,[83146]=true,[83147]=true,[83148]=true,[83149]=true,[83150]=true,[83151]=true,[83152]=true,[83153]=true,[83154]=true,[83155]=true }
                 for g = 1, 3 do
-                    local _, gLink = GetItemGem(link, g)
+                    local gName, gLink = GetItemGem(link, g)
                     local gId = gLink and tonumber(string.match(gLink, "item:(%d+)"))
-                    if gId and JC_EYES[gId] then
+                    if (gId and JC_EYES[gId]) or (gName and string.find(gName, "Serpent's Eye", 1, true)) then
                         slotProf = slotProf or "JC"; d.profs["JC"] = true
                     end
                 end
@@ -523,6 +533,7 @@ ev:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED")
 ev:RegisterEvent("UNIT_STATS")
 ev:RegisterEvent("UNIT_AURA")
 ev:RegisterEvent("PLAYER_LOGOUT")
+ev:RegisterEvent("SKILL_LINES_CHANGED")
 
 ev:SetScript("OnEvent", function(self, event, arg1)
     if event == "ADDON_LOADED" and arg1 == addonName then
@@ -531,7 +542,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         if TG.InitSync then TG:InitSync() end
 
     elseif event == "PLAYER_ENTERING_WORLD" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.4 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.6 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
         TG:ScanUnit("player", false)
         if TG.SaveCurrentAlt and TG.Cache[GetUnitName("player", true)] then
             TG:SaveCurrentAlt(TG.Cache[GetUnitName("player", true)])
@@ -543,6 +554,10 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         if TG.Frame and TG.Frame:IsShown() and TG.CurrentData and TG.CurrentData.isSelf then
             TG:ScanUnit("player", true)
         end
+
+    elseif event == "SKILL_LINES_CHANGED" then
+        TG:ScanUnit("player", false)
+        if TG.SaveCurrentAlt and TG.Cache[GetUnitName("player", true)] then TG:SaveCurrentAlt(TG.Cache[GetUnitName("player", true)]) end
 
     elseif event == "PLAYER_LOGOUT" then
         TG:ScanUnit("player", false)
@@ -560,7 +575,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
             end
         end
 
-    elseif event == "UPDATE_MOUSEOVER_UNIT" and TwinGearDB and TwinGearDB.showTip
+    elseif event == "UPDATE_MOUSEOVER_UNIT" and not TG.IsScanningGroup and TwinGearDB and TwinGearDB.showTip
         and UnitExists("mouseover") and UnitIsPlayer("mouseover") and not UnitIsUnit("mouseover", "player") then
         TG:RequestInspect("mouseover", false)
 
@@ -658,7 +673,7 @@ SlashCmdList["TWINGEAR"] = function(msg)
     if not TG.Frame then return end
     local cmd = string.lower(strtrim(msg or ""))
     if cmd == "help" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.4 commands:")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.6 commands:")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg|r - Toggle main window")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg scan|r - Open Group Scan & scan party/raid")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg tooltip|r - Toggle iLvl in player tooltip")

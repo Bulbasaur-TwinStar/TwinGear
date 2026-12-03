@@ -98,7 +98,7 @@ function TG:GetSelfStats()
     local expVal = (cat == "RANGED" and select(2, GetExpertise()) or GetExpertise()) or 0
     local dodgeVal = GetDodgeChance() or 0
     local parryVal = GetParryChance() or 0
-    local pvpPower = GetPvpPowerDamage and (GetPvpPowerDamage() or 0) or 0
+    local pvpPower = math.max(GetPvpPowerDamage and (GetPvpPowerDamage() or 0) or 0, GetPvpPowerHealing and (GetPvpPowerHealing() or 0) or 0)
     local resilVal = GetCombatRatingBonus and (GetCombatRatingBonus(16) or 0) or 0
     local _, combatRegen = GetManaRegen()
     local mp5Val = math.floor(((combatRegen or 0) * 5) + 0.5)

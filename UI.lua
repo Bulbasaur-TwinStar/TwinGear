@@ -26,7 +26,7 @@ function TG:ToggleHistoryMenu(anchor)
     local f = TG.Frame
     if not f.HistMenu then
         local hm = CreateFrame("Frame", nil, f)
-        hm:SetSize(215, 235)
+        hm:SetSize(215, 258)
         hm:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -4)
         hm:SetFrameStrata("FULLSCREEN_DIALOG")
         hm:SetBackdrop({
@@ -60,6 +60,17 @@ function TG:ToggleHistoryMenu(anchor)
             end)
             table.insert(hm.Rows, r)
         end
+        local clrHist = CreateFrame("Button", nil, hm, "UIPanelButtonTemplate")
+        clrHist:SetSize(195, 20)
+        clrHist:SetPoint("BOTTOM", hm, "BOTTOM", 0, 8)
+        clrHist:SetText("Clear History")
+        clrHist:SetScript("OnClick", function()
+            wipe(TG.History)
+            if TwinGearDB then TwinGearDB.history = {} end
+            for i = 1, 12 do hm.Rows[i].targetName = nil; hm.Rows[i]:Hide() end
+            hm:Hide()
+            DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r: Scan history cleared.")
+        end)
         f.HistMenu = hm
     end
 
@@ -92,7 +103,7 @@ function TG:InitUI()
     f:SetSize(640, 460)
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
-    f:SetMovable(true)
+    f:SetMovable(true); f:SetToplevel(true)
     f:EnableMouse(true)
     f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", f.StartMoving)
@@ -181,7 +192,7 @@ function TG:InitUI()
 
     local ver = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     ver:SetPoint("BOTTOMRIGHT", -14, 16)
-    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.2.4")
+    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.2.6")
     f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
 
     local p1 = CreateFrame("Frame", nil, f)
@@ -615,7 +626,7 @@ function TG:UpdateUI(d)
             table.insert(fullList, { name = p.name, skill = string.gsub(p.skill, "/", " / ") })
         end
     else
-        for _, k in ipairs({"Eng", "Tailor", "Insc", "LW", "BS", "JC", "Ench"}) do
+        for _, k in ipairs({"Eng", "Tailor", "Insc", "LW", "BS", "JC", "Ench", "Alch"}) do
             if d.profs and d.profs[k] then
                 table.insert(pList, "[" .. k .. "]")
                 table.insert(fullList, { name = k, skill = "Detected via gear" })
@@ -942,7 +953,7 @@ function TG:InitMinimap()
 
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.2.4")
+        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.2.6")
         GameTooltip:AddLine("|cffccccccLeft-Click:|r Toggle Window", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccRight-Click:|r Scan Group / Raid", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccDrag:|r Move Icon", 1, 1, 1)
@@ -993,11 +1004,49 @@ function TG:BuildPage4(f)
     p4.Alts = aChild:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     p4.Alts:SetPoint("TOPLEFT", 2, -2); p4.Alts:SetWidth(600); p4.Alts:SetJustifyH("LEFT"); p4.Alts:SetSpacing(7)
     local h4 = p4:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    h4:SetPoint("BOTTOM", p4, "BOTTOM", 0, 38)
+    h4:SetPoint("BOTTOMLEFT", p4, "BOTTOMLEFT", 22, 38)
     h4:SetText("|cff888888Supports up to 50 account alts (Use mouse wheel to scroll)|r")
+
+    local confirmDlg = CreateFrame("Frame", nil, f)
+    confirmDlg:SetSize(330, 108)
+    confirmDlg:SetPoint("CENTER", f, "CENTER", 0, 0)
+    confirmDlg:SetFrameStrata("FULLSCREEN_DIALOG")
+    confirmDlg:SetBackdrop({
+        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border",
+        tile = true, tileSize = 16, edgeSize = 14,
+        insets = { left = 4, right = 4, top = 4, bottom = 4 }
+    })
+    confirmDlg:SetBackdropColor(0.05, 0.06, 0.09, 0.98)
+    confirmDlg:EnableMouse(true)
+    confirmDlg:SetMovable(true)
+    confirmDlg:SetClampedToScreen(true)
+    confirmDlg:RegisterForDrag("LeftButton")
+    confirmDlg:SetScript("OnDragStart", confirmDlg.StartMoving)
+    confirmDlg:SetScript("OnDragStop", confirmDlg.StopMovingOrSizing)
+    confirmDlg:Hide()
+    local cTxt = confirmDlg:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    cTxt:SetPoint("TOP", 0, -18)
+    cTxt:SetWidth(295)
+    cTxt:SetText("Are you sure you want to clear all saved account alts in |cffffd100Twin|r|cff00ff00Gear|r?")
+    local yesBtn = CreateFrame("Button", nil, confirmDlg, "UIPanelButtonTemplate")
+    yesBtn:SetSize(96, 22); yesBtn:SetPoint("BOTTOMRIGHT", confirmDlg, "BOTTOM", -8, 14); yesBtn:SetText(YES)
+    yesBtn:SetScript("OnClick", function()
+        confirmDlg:Hide()
+        if SlashCmdList["TGCLEARALTS"] then SlashCmdList["TGCLEARALTS"]() end
+    end)
+    local noBtn = CreateFrame("Button", nil, confirmDlg, "UIPanelButtonTemplate")
+    noBtn:SetSize(96, 22); noBtn:SetPoint("BOTTOMLEFT", confirmDlg, "BOTTOM", 8, 14); noBtn:SetText(NO)
+    noBtn:SetScript("OnClick", function() confirmDlg:Hide() end)
+    local clrAlts = CreateFrame("Button", nil, p4, "UIPanelButtonTemplate")
+    clrAlts:SetSize(92, 20)
+    clrAlts:SetPoint("BOTTOMRIGHT", p4, "BOTTOMRIGHT", -22, 34)
+    clrAlts:SetText("Clear Alts")
+    clrAlts:SetScript("OnClick", function() confirmDlg:Show() end)
 end
 
 function TG:RefreshPage4()
+    if TG.CurrentData and TG.CurrentData.isSelf and TG.SaveCurrentAlt then TG:SaveCurrentAlt(TG.CurrentData) end
     local f = TG.Frame; if not f then return end
     TG:BuildPage4(f)
     if TG.CurrentData and TG.CurrentData.isSelf and TG.SaveCurrentAlt then TG:SaveCurrentAlt(TG.CurrentData) end
@@ -1009,7 +1058,9 @@ function TG:RefreshPage4()
         if item.id == 777 then name = "Timeless Coins"; col = "|cff00e676"
         elseif item.id == 396 then
             name = "Valor"; col = "|cffffd100"
-            extraVal = string.format(" |cff999999(%d/%d)|r", math.floor((item.wk or 0)/100), (item.wkMax and item.wkMax > 0) and math.floor(item.wkMax/100) or 1000)
+            local wkCur = (item.wk and item.wk > 1000) and math.floor(item.wk / 100) or (item.wk or 0)
+            local wkCap = (item.wkMax and item.wkMax > 1000) and math.floor(item.wkMax / 100) or ((item.wkMax and item.wkMax > 0) and item.wkMax or 1000)
+            extraVal = string.format(" |cff999999(%d/%d)|r", wkCur, wkCap)
         elseif item.id == 395 then name = "Justice"; col = "|cff33aaff"
         elseif item.id == 776 then name = "Warforged Seal"; col = "|cffa335ee"
         elseif item.id == 738 then
@@ -1019,7 +1070,7 @@ function TG:RefreshPage4()
         table.insert(cParts, col .. name .. ":|r |cffffffff" .. item.amount .. "|r" .. extraVal)
     end
     local secP = TG:GetSecondaryProfsString()
-    p4.Curr:SetText(table.concat(cParts, "  |cff555555•|r  ") .. (secP and ("\n|cff888888Secondary:|r " .. secP) or ""))
+    p4.Curr:SetText(table.concat(cParts, " |cff555555 • |r ") .. (secP and ("\n|cff888888Secondary:|r " .. secP) or ""))
     local wbParts = {}
     for _, w in ipairs(TG.GetMyWorldBosses and TG:GetMyWorldBosses() or {}) do
         table.insert(wbParts, "|cffcccccc" .. w.name .. ":|r " .. (w.killed and "|cffff4444Killed|r" or "|cff00ff00Open|r"))
@@ -1027,7 +1078,7 @@ function TG:RefreshPage4()
     if #wbParts > 0 then
         local sealOk, _, cloakOk = false, false, false
         if TG.GetWeeklyExtras then sealOk, _, cloakOk = TG:GetWeeklyExtras() end
-        p4.WBHeader:SetText("|cffffd100" .. TG:L("WB_TITLE") .. "|r " .. table.concat(wbParts, " |cff555555•|r ") .. string.format("  |cff555555•|r  |cffccccccBonus Roll:|r %s  |cff555555•|r  |cffccccccOrdos:|r %s", sealOk and "|cff00ff00Done|r" or "|cffffaa00Open|r", cloakOk and "|cffff8000Unlocked|r" or "|cff777777No Cloak|r"))
+        p4.WBHeader:SetText("|cffffd100" .. TG:L("WB_TITLE") .. "|r " .. table.concat(wbParts, "|cff555555 • |r") .. string.format(" |cff555555 • |r |cffccccccBonus Roll:|r %s |cff555555 • |r |cffccccccOrdos:|r %s", sealOk and "|cff00ff00Done|r" or "|cffffaa00Open|r", cloakOk and "|cffff8000Unlocked|r" or "|cff777777No Cloak|r"))
     end
     local lines, altList = { "|cff00e676" .. TG:L("ALT_HINT") .. "|r" }, {}
     for _, a in pairs((TwinGearDB and TwinGearDB.alts) or {}) do table.insert(altList, a) end
@@ -1040,15 +1091,28 @@ function TG:RefreshPage4()
         local iCol = (ilvl >= 550 and "|cffff8000") or (ilvl >= 510 and "|cffa335ee") or (ilvl >= 460 and "|cff0070dd") or "|cff1eff00"
         local wbs = 0; for _, w in ipairs(a.wb or {}) do if w.killed then wbs = wbs + 1 end end
         local pMap = { Engineering="Eng", Tailoring="Tailor", Inscription="Insc", Leatherworking="LW", Blacksmithing="BS", Jewelcrafting="JC", Enchanting="Ench", Alchemy="Alch", Herbalism="Herb", Mining="Mine", Skinning="Skin" }
-        local pr = {}; for _, x in ipairs(a.profs or {}) do table.insert(pr, "|cffcccccc" .. (pMap[x.name] or string.sub(x.name, 1, 4)) .. "|r |cffffd100" .. x.skill .. "|r") end
+        local pr = {}; for _, x in ipairs(a.profs or {}) do local sk = string.match(x.skill or "", "^(%d+)") or x.skill; table.insert(pr, "|cffcccccc" .. (pMap[x.name] or string.sub(x.name, 1, 4)) .. "|r |cffffd100" .. sk .. "|r") end
         local sealStr = ""
         if a.seals ~= nil then
             local sCol = a.seals > 0 and "|cffa335ee" or "|cffff4444"
-            sealStr = string.format(" |cff555555•|r Seals: %s%d|r", sCol, a.seals)
+            sealStr = string.format("|cff555555 • |rSeals: %s%d|r", sCol, a.seals)
+        end
+        local rStr = a.raid or "SoO 0/14"
+        local rDisp = "|cff33aaff" .. rStr .. "|r"
+        if rStr == "SoO 0/14" or rStr == "Lvl <90" then
+            rDisp = "|cff888888" .. rStr .. "|r"
+        elseif string.find(rStr, " HC", 1, true) then
+            rDisp = "|cff33aaff" .. string.gsub(rStr, " HC$", "|r |cffff8000HC|r")
+        elseif string.find(rStr, " Flex", 1, true) then
+            rDisp = "|cff33aaff" .. string.gsub(rStr, " Flex$", "|r |cff0099ffFlex|r")
+        elseif string.find(rStr, " LFR", 1, true) then
+            rDisp = "|cff33aaff" .. string.gsub(rStr, " LFR$", "|r |cff1eff00LFR|r")
+        elseif string.match(rStr, "^SoO %d+/14$") then
+            rDisp = "|cff33aaff" .. rStr .. "|r |cffa335eeN|r"
         end
         local cdStr = (a.cds and #a.cds > 0) and (" |cff00ff00[" .. table.concat(a.cds, ", ") .. "]|r") or ""
-        table.insert(lines, string.format("• |cff%02x%02x%02x%s|r |cff999999(%s, Lvl %d)|r — iLvl: %s%.1f|r |cff555555•|r WB: %s%d/6|r%s |cff555555•|r |cff33aaff%s|r |cff555555•|r %s%s",
-            cc.r*255, cc.g*255, cc.b*255, a.name or "?", a.spec or "", a.level or 90, iCol, ilvl, (wbs >= 6) and "|cffff4444" or "|cff00ff00", wbs, sealStr, a.raid or "SoO 0/14", #pr > 0 and table.concat(pr, ", ") or "|cff777777No Profs|r", cdStr))
+        table.insert(lines, string.format("• |cff%02x%02x%02x%s|r |cff999999(%s, Lvl %d)|r — iLvl: %s%d|r|cff555555 • |rWB: %s%d/6|r%s|cff555555 • |r%s|cff555555 • |r%s%s",
+            cc.r*255, cc.g*255, cc.b*255, a.name or "?", a.spec or "", a.level or 90, iCol, ilvl, (wbs >= 6) and "|cffff4444" or "|cff00ff00", wbs, sealStr, rDisp, #pr > 0 and table.concat(pr, ", ") or "|cff777777No Profs|r", cdStr))
     end
     p4.Alts:SetText(table.concat(lines, "\n"))
     if p4.Alts:GetParent() then p4.Alts:GetParent():SetHeight(math.max(225, (p4.Alts:GetStringHeight() or 200) + 25)) end

@@ -129,13 +129,12 @@ function TG:RequestSyncData(unit)
     elseif UnitFactionGroup(unit) == UnitFactionGroup("player") then
         suppressErrorUntil = GetTime() + 1.5
         SendAddonMessage(PREFIX, "REQ", "WHISPER", name)
-        SendAddonMessage("TWINGEAR", "VER|" .. (GetAddOnMetadata("TwinGear", "Version") or "2.2.4"), "WHISPER", name)
+        SendAddonMessage(PREFIX, "VER:" .. (GetAddOnMetadata("TwinGear", "Version") or "2.2.6"), "WHISPER", name)
     end
 end
 
 function TG:InitSync()
     if RegisterAddonMessagePrefix then RegisterAddonMessagePrefix(PREFIX) end
-    if RegisterAddonMessagePrefix then RegisterAddonMessagePrefix("TWINGEAR") end
     ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", SystemMsgFilter)
 
     local sf = CreateFrame("Frame")
@@ -163,9 +162,10 @@ function TG:InitSync()
     end)
 end
 
-local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.2.4"
+local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.2.6"
 local verNotified = false
 local lastVerBroadcast = 0
+local verSentThisSession = false
 
 local function ParseVer(v)
     local a, b, c = string.match(tostring(v or ""), "(%d+)%.(%d+)%.?(%d*)")
@@ -176,23 +176,43 @@ local function CheckRemoteVer(remoteVer)
     if verNotified or not remoteVer then return end
     if ParseVer(remoteVer) > ParseVer(MY_VER) then
         verNotified = true
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100[TwinGear]|r New version |cff00ff00v" .. remoteVer .. "|r is available! Download at: |cff33aaffhttps://github.com/" .. "Bulbasaur-TwinStar/TwinGear|r")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100[TwinGear]|r New version |cff00ff00v" .. remoteVer .. "|r is available! Download at: |cff33aaffhttps://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v" .. remoteVer .. "|r")
     end
 end
 
+local verDelay = 0
+local verPending = false
 local verFrame = CreateFrame("Frame")
 verFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 verFrame:RegisterEvent("GROUP_ROSTER_UPDATE")
 verFrame:RegisterEvent("CHAT_MSG_ADDON")
-verFrame:SetScript("OnEvent", function(_, event, prefix, msg)
-    if event == "CHAT_MSG_ADDON" and prefix == "TWINGEAR" and msg then
-        local rv = string.match(msg, "^VER|([%d%.]+)")
-        if rv then CheckRemoteVer(rv) end
-    elseif event == "PLAYER_ENTERING_WORLD" or event == "GROUP_ROSTER_UPDATE" then
-        if (GetTime() - lastVerBroadcast) < 10 then return end
+verFrame:SetScript("OnUpdate", function(self, elapsed)
+    if not verPending then return end
+    verDelay = verDelay - elapsed
+    if verDelay <= 0 then
+        verPending = false
         lastVerBroadcast = GetTime()
-        if IsInGuild() then SendAddonMessage("TWINGEAR", "VER|" .. MY_VER, "GUILD") end
-        if IsInRaid() then SendAddonMessage("TWINGEAR", "VER|" .. MY_VER, "RAID")
-        elseif IsInGroup() then SendAddonMessage("TWINGEAR", "VER|" .. MY_VER, "PARTY") end
+        if not verSentThisSession and IsInGuild() and GetGuildInfo("player") then
+            verSentThisSession = true
+            SendAddonMessage(PREFIX, "VER:" .. MY_VER, "GUILD")
+        end
+        if IsInRaid() then
+            SendAddonMessage(PREFIX, "VER:" .. MY_VER, "RAID")
+        elseif IsInGroup() then
+            SendAddonMessage(PREFIX, "VER:" .. MY_VER, "PARTY")
+        end
+    end
+end)
+verFrame:SetScript("OnEvent", function(_, event, prefix, msg)
+    if event == "CHAT_MSG_ADDON" and (prefix == PREFIX or prefix == "TWINGEAR") and msg then
+        local rv = string.match(msg, "^VER[:|]([%d%.]+)")
+        if rv then CheckRemoteVer(rv) end
+    elseif event == "PLAYER_ENTERING_WORLD" then
+        verDelay = 5
+        verPending = true
+    elseif event == "GROUP_ROSTER_UPDATE" and IsInGroup() then
+        if (GetTime() - lastVerBroadcast) < 15 then return end
+        verDelay = 3
+        verPending = true
     end
 end)
