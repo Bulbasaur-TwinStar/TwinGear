@@ -1,4 +1,4 @@
-BINDING_HEADER_TWINGEAR = "TwinGear 2.2.6"
+BINDING_HEADER_TWINGEAR = "TwinGear 2.2.7"
 BINDING_NAME_TWINGEAR_TOGGLE = "Toggle TwinGear Window"
 
 local addonName, TG = ...
@@ -281,7 +281,7 @@ function TG:ScanUnit(unit, showUI)
             local id = tonumber(string.match(link, "item:(%d+)")) or 0
             local realLvl, uCur, uMax, emptySoc, totSoc, isPvp, slotProf, hasTipEnch, tipProf = baseLvl or 0, 0, 0, 0, 0, false, nil, false, nil
             local itemParts = { strsplit(":", string.match(link, "item:([-%d:]+)") or "") }
-            local isReforged = (tonumber(itemParts[11]) or 0) > 0
+            local isReforged = false
             local isWrongArmor = false
 
             local armorClass = select(2, GetAuctionItemClasses())
@@ -331,7 +331,7 @@ function TG:ScanUnit(unit, showUI)
                 local c, mx = string.match(txt, upgPat)
                 if not c and string.find(txt, "Upgrade", 1, true) then c, mx = string.match(txt, "(%d+)%s*/%s*(%d+)") end
                 if c and mx and tonumber(mx) and tonumber(mx) <= 6 then uCur, uMax = tonumber(c), tonumber(mx) end
-                if not isReforged and string.find(txt, "(Reforged from", 1, true) then isReforged = true end
+                if not isReforged and string.find(txt, "Reforged", 1, true) then isReforged = true end
                 if string.find(txt, "^Enchanted:") then
                     hasTipEnch = true
                     if slot == 15 and string.find(txt, "Embroidery", 1, true) then tipProf = "Tailor"
@@ -483,6 +483,9 @@ function TG:RequestInspect(unit, showUI, force)
 
     local name = GetUnitName(unit, true)
     local c = TG.Cache[name]
+    if showUI and TG.RequestSyncData and (not c or not c.isSynced or force) then
+        TG:RequestSyncData(unit)
+    end
     if c and (GetTime() - c.time) < 45 and not force then
         if showUI and TG.UpdateUI then TG:UpdateUI(c) end
         return
@@ -542,7 +545,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         if TG.InitSync then TG:InitSync() end
 
     elseif event == "PLAYER_ENTERING_WORLD" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.6 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.7 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
         TG:ScanUnit("player", false)
         if TG.SaveCurrentAlt and TG.Cache[GetUnitName("player", true)] then
             TG:SaveCurrentAlt(TG.Cache[GetUnitName("player", true)])
@@ -673,7 +676,7 @@ SlashCmdList["TWINGEAR"] = function(msg)
     if not TG.Frame then return end
     local cmd = string.lower(strtrim(msg or ""))
     if cmd == "help" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.6 commands:")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.7 commands:")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg|r - Toggle main window")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg scan|r - Open Group Scan & scan party/raid")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg tooltip|r - Toggle iLvl in player tooltip")

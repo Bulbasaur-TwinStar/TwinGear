@@ -77,7 +77,14 @@ local function DeserializeAndApply(sender, payload)
     end
 
     local shortSender = ShortName(sender)
-    local targetKey = TG.Cache[sender] and sender or (TG.Cache[shortSender] and shortSender or sender)
+    local targetKey = nil
+    for k, _ in pairs(TG.Cache) do
+        if k == sender or k == shortSender or ShortName(k) == shortSender then
+            targetKey = k
+            break
+        end
+    end
+    targetKey = targetKey or sender
     local cached = TG.Cache[targetKey] or { name = targetKey, time = GetTime(), ilvl = 0, items = {}, cloak = "None", guild = "No Guild", spec = "", upgCur = 0, upgMax = 0, socFilled = 0, socTotal = 0, enchCur = 0, enchMax = 0, missGems = 0, missEnch = 0, pvp = 0 }
 
     cached.stats = stats
@@ -111,25 +118,28 @@ local function DeserializeAndApply(sender, payload)
 
     TG.Cache[targetKey] = cached
 
-    if TG.Frame and TG.Frame:IsShown() and TG.CurrentData and TG.CurrentData.name == targetKey then
-        TG:UpdateUI(cached)
+    if TG.Frame and TG.Frame:IsShown() and TG.CurrentData then
+        if TG.CurrentData.name == targetKey or ShortName(TG.CurrentData.name) == shortSender then
+            TG:UpdateUI(cached)
+        end
     end
 end
 
 function TG:RequestSyncData(unit)
     if not UnitExists(unit) or not UnitIsPlayer(unit) or UnitIsUnit(unit, "player") then return end
-    local name = GetUnitName(unit, true)
-    if not name or (GetTime() - (lastReq[name] or 0)) < 15 then return end
-    lastReq[name] = GetTime()
+    local rawName, realm = UnitName(unit)
+    local fullName = (realm and realm ~= "") and (rawName .. "-" .. realm) or GetUnitName(unit, true)
+    if not fullName or (GetTime() - (lastReq[fullName] or 0)) < 15 then return end
+    lastReq[fullName] = GetTime()
 
     if UnitInRaid(unit) then
-        SendAddonMessage(PREFIX, "REQ:" .. ShortName(name), "RAID")
+        SendAddonMessage(PREFIX, "REQ:" .. ShortName(fullName), "RAID")
     elseif UnitInParty(unit) then
-        SendAddonMessage(PREFIX, "REQ:" .. ShortName(name), "PARTY")
+        SendAddonMessage(PREFIX, "REQ:" .. ShortName(fullName), "PARTY")
     elseif UnitFactionGroup(unit) == UnitFactionGroup("player") then
         suppressErrorUntil = GetTime() + 1.5
-        SendAddonMessage(PREFIX, "REQ", "WHISPER", name)
-        SendAddonMessage(PREFIX, "VER:" .. (GetAddOnMetadata("TwinGear", "Version") or "2.2.6"), "WHISPER", name)
+        SendAddonMessage(PREFIX, "REQ", "WHISPER", fullName)
+        SendAddonMessage(PREFIX, "VER:" .. (GetAddOnMetadata("TwinGear", "Version") or "2.2.7"), "WHISPER", fullName)
     end
 end
 
@@ -162,7 +172,7 @@ function TG:InitSync()
     end)
 end
 
-local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.2.6"
+local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.2.7"
 local verNotified = false
 local lastVerBroadcast = 0
 local verSentThisSession = false

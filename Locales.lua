@@ -2,12 +2,12 @@ local _, TG = ...
 
 TG.Locales = {
     enUS = {
-        TITLE = "TwinGear 2.2.6", SUBTITLE = "For TwinStar Helios & Persés",
+        TITLE = "TwinGear 2.2.7", SUBTITLE = "For TwinStar Helios & Persés",
         TAB_SUMMARY = "Summary", TAB_EQUIP = "Equipment", TAB_GROUP = "Group Scan", TAB_ALTS = "Alts & MoP",
         BTN_LINK = "Link", BTN_RESCAN = "Re-Scan", BTN_HISTORY = "History",
         BTN_SCAN_GRP = "Scan Group", BTN_REPORT = "Report to Chat",
         SEC_AUDIT = "Equipment Audit", SEC_RAIDS = "MoP Raiding Progression", SEC_BUFFS = "Target Buffs & Consumables",
-        AUD_ILVL = "Equipped iLvl:", AUD_CLOAK = "Legendary Cloak:", AUD_SETS = "Tier Sets (T14-T16):",
+        AUD_ILVL = "Equipped iLvl:", AUD_CLOAK = "Lege. Cloak:", AUD_SETS = "Tier Sets (T14-T16):",
         AUD_UPG = "Upgraded / Ref:", AUD_GEMS = "Gems / Ench:", AUD_PVP = "PvP Gear:", AUD_PROFS = "Professions:",
         CM_TITLE = "Challenge Mode:", OK = "OK", NONE = "None",
         CURR_TITLE = "Currencies & Secondary Professions", WB_TITLE = "Weekly World Bosses:",
