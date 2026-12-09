@@ -16,37 +16,56 @@
 
 
 
-✨ What's New in v2.2.7
+# ⚔️ TwinGear v2.2.7 — The Ultimate Gear Audit, Stat Engine, Group & Raid Scanner & Account Roster for TwinStar (MoP 5.4.8)
 
-• Slate & Gold UI Theme: Updated visual styling with custom textures and elements.
-• SpecGuide Module (SpecGuide.lua): Reference guide for all 34 specializations covering caps, breakpoints, and racial bonuses.
-• Enhanced Audits: Improved tracking for gear tiers, item upgrades, cloaks, and meta gems.
+**TwinGear v2.2.7** is an all-in-one character audit, stat advisor, group/raid scanner, and alt manager designed for **TwinStar WoW (Mists of Pandaria 5.4.8)** across all 34 specializations.
 
-🔥 Key Features Overview
+---
 
-• Exact vs. Audit Modes: Toggle between detailed stat priorities and P2P sync (Exact) or a PvE readiness audit (Gear Audit).
-• Equipment & Consumable Scanner: Audits item levels, tier sets, upgrades, missing enhancements, and MoP consumables.
-• Raid & Group Scanner: Asynchronous inspection for up to 40 players with role breakdowns and quick reporting.
+### ✨ What's New in v2.2.7
 
-🌟 Account Roster, Currencies & Weekly Tracker
+* **Slate & Gold UI Theme:** Updated visual styling with custom textures and elements.
+* **SpecGuide Module (`SpecGuide.lua`):** Reference guide for all 34 specializations covering caps, breakpoints, and racial bonuses.
+* **Enhanced Audits:** Improved tracking for gear tiers, item upgrades, cloaks, and meta gems.
+
+---
+
+### 🔥 Key Features Overview
+
+* **Exact vs. Audit Modes:** Toggle between detailed stat priorities and P2P sync (Exact) or a PvE readiness audit (Gear Audit).
+* **Equipment & Consumable Scanner:** Audits item levels, tier sets, upgrades, missing enhancements, and MoP consumables.
+* **Raid & Group Scanner:** Asynchronous inspection for up to 40 players with role breakdowns and quick reporting.
+
+---
+
+### 🌟 Account Roster, Currencies & Weekly Tracker
 
 Track up to 50 alternative characters sorted by item level, including Siege of Orgrimmar progress, Warforged Seals, Valor Points (850/1000), daily cooldowns, and MoP world bosses.
 
-🖥 Clean UI Integration & Zero-Bloat Design
+---
 
-• UI Controls: Integrated Slate & Gold buttons and right-click inspect support.
-• Tooltips & Preview: Mouseover inspection details, 3D character preview, and configurable keybindings.
+### 🖥 Clean UI Integration & Zero-Bloat Design
 
-🎮 Slash Commands & Controls
+* **UI Controls:** Integrated Slate & Gold buttons in the Character (`C`) and Inspect frames, plus right-click `TwinGear Inspect` support in chat and unit frames.
+* **Tooltips & Preview:** Mouseover iLvl and spec tooltips, rotatable 3D character preview, inspection history with one-click clear, and configurable keybindings.
 
-• /tg or /twingear: Toggle main window
-• /tg scan: Run a party/raid scan
-• /tg tooltip / /tg minimap / /tg reset: Toggle interface elements or reset window
-• /tgclearalts: Clear saved character roster
-• Key Bindings: Configure via Esc -> Key Bindings -> TwinGear 2.2.7
+---
 
-📥 Download & Installation
+### 🎮 Slash Commands & Controls
 
-1. Download TwinGear.zip from GitHub Releases.
-2. Extract and copy the TwinGear folder into World of Warcraft\Interface\AddOns\.
-3. Restart the game or type /reload.
+| Command / Action | Description |
+| :--- | :--- |
+| `/tg` or `/twingear` | Toggle the main TwinGear window |
+| `/tg scan` | Run a party/raid scan |
+| `/tg tooltip` / `/tg minimap` / `/tg reset` | Toggle mouseover tooltip, minimap icon, or reset window |
+| `/tgclearalts` | Clear the entire saved character roster (or delete individual alts in the UI) |
+| **Key Bindings** | Configure via `Esc -> Key Bindings -> TwinGear 2.2.7` |
+
+---
+
+### 📥 Download & Installation
+
+1. Download **`TwinGear.zip`** from the official [GitHub Releases](https://github.com).
+2. Extract the archive and copy the **`TwinGear`** folder into `World of Warcraft\Interface\AddOns\`.
+3. Restart the game or type `/reload`.
+
