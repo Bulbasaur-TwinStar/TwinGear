@@ -47,6 +47,6 @@ Track up to 50 alternative characters sorted by item level, including Siege of O
 
 📥 Download & Installation
 
-1. Download TwinGear-2.2.7.zip from GitHub Releases.
+1. Download TwinGear.zip from GitHub Releases.
 2. Extract and copy the TwinGear folder into World of Warcraft\Interface\AddOns\.
 3. Restart the game or type /reload.
