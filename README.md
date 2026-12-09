@@ -15,45 +15,38 @@
 </p>
 
 
-# ⚔️ TwinGear v2.2.6 — The Ultimate Gear Audit, Stat Engine, Group & Raid Scanner & Account Roster for TwinStar (MoP 5.4.8)
 
-**TwinGear** is a zero-bloat, all-in-one character audit, live stat priority advisor, group/raid readiness scanner (5/10/25/40 players), and account-wide alt manager for **TwinStar WoW — Mists of Pandaria 5.4.8 (Helios & Persés)**, supporting all **11 classes and 34 specs**.
+✨ What's New in v2.2.7
 
----
+• Slate & Gold UI Theme: Updated visual styling with custom textures and elements.
+• SpecGuide Module (SpecGuide.lua): Reference guide for all 34 specializations covering caps, breakpoints, and racial bonuses.
+• Enhanced Audits: Improved tracking for gear tiers, item upgrades, cloaks, and meta gems.
 
-### 🔥 Key Features Overview
+🔥 Key Features Overview
 
-* **Verified `(Exact)` vs. `(Gear Audit)` System (11 Classes & 34 Specs):**
-  * **With TwinGear `(Exact)`:** Automatically sorts stats by MoP 5.4.8 priorities, tracks Caster/Melee Hit and Expertise caps, manages leveling mode (`< 90`), calculates class/spec-specific **MoP Haste Breakpoints**, monitors MP5 mana regen and PvP stats, and shares 100% exact character stats, raid progression (`LFR/Flex/Norm/HC`), and Challenge Mode medals via throttled, zero-lag background P2P sync.
-  * **Without TwinGear `(Gear Audit)`:** Displays a 100% verified **Live Gear & PvE Readiness Audit** (`Health`, `Equipped iLvl`, `Weapons MH/OH`, `Trinkets`, `Gemmed Sockets`, `Enchanted Slots`, `Valor Upgrades`, `PvP Gear`, and overall `READY` / `INCOMPLETE` status) with an interactive P2P Sync tooltip.
-* **Deep Equipment, Upgrade & Consumable Audit:** Calculates true equipped item levels (handling Titan's Grip), tracks Legendary Cloaks and Meta Gems, checks T14/T15/T16 set bonuses, audits upgrades (`0/2` to `4/4`), empty sockets, missing enchants/belt buckles, and scans all MoP 5.4.8 flasks, elixirs, and food.
-* **Universal Group & Raid Scanner (5–40 Players):** Features an asynchronous inspect queue for up to 40 players with zero combat FPS drops, built-in mouseover scan protection, instant readiness overviews (role breakdown, average iLvl, missing buffs/cloaks), one-click raid leader chat reports, and peer-to-peer profession syncing.
+• Exact vs. Audit Modes: Toggle between detailed stat priorities and P2P sync (Exact) or a PvE readiness audit (Gear Audit).
+• Equipment & Consumable Scanner: Audits item levels, tier sets, upgrades, missing enhancements, and MoP consumables.
+• Raid & Group Scanner: Asynchronous inspection for up to 40 players with role breakdowns and quick reporting.
 
-### 🌟 Account Roster, Currencies & Weekly Tracker (Alts & MoP)
-Manage your entire TwinStar account from one place, featuring an overview of up to **50 characters** automatically sorted by iLvl with class colors, specs, levels, Siege of Orgrimmar progression, Warforged Seals, and professions, alongside daily cooldown tracking, accurate weekly Valor Points cap (`850/1000`), and weekly tasks (including MoP world bosses, bonus rolls, and Ordos cloak status) with one-click alt deletion.
+🌟 Account Roster, Currencies & Weekly Tracker
 
-### 🖥 Clean UI Integration & Zero-Bloat Design
+Track up to 50 alternative characters sorted by item level, including Siege of Orgrimmar progress, Warforged Seals, Valor Points (850/1000), daily cooldowns, and MoP world bosses.
 
-* **UI Buttons:** Sleek dark-gold `TwinGear` button integrated into the top corner of the Character (`C`) and Inspect frames, plus right-click `TwinGear Inspect` support in chat and unit frames (when paired with DragonUI).
-* **Tooltips, History & 3D Preview:** Displays iLvl and spec on player mouseover, smooth rotatable 3D character preview, window scaling, inspection history with one-click clear history, and key bindings support.
+🖥 Clean UI Integration & Zero-Bloat Design
 
----
+• UI Controls: Integrated Slate & Gold buttons and right-click inspect support.
+• Tooltips & Preview: Mouseover inspection details, 3D character preview, and configurable keybindings.
 
-### 🎮 Slash Commands & Controls
+🎮 Slash Commands & Controls
 
-| Command / Action | Description |
-| :--- | :--- |
-| `/tg` or `/twingear` | Toggle the main TwinGear window |
-| `/tg scan` | Run a party/raid scan |
-| `/tg tooltip` / `/tg minimap` / `/tg reset` | Toggle mouseover tooltip, minimap icon, or reset window |
-| `/tgclearalts` | Clear the entire saved character roster (or delete individual alts in the UI) |
-| **Key Bindings** | Configure in `Esc -> Key Bindings -> TwinGear 2.2.6` |
+• /tg or /twingear: Toggle main window
+• /tg scan: Run a party/raid scan
+• /tg tooltip / /tg minimap / /tg reset: Toggle interface elements or reset window
+• /tgclearalts: Clear saved character roster
+• Key Bindings: Configure via Esc -> Key Bindings -> TwinGear 2.2.7
 
----
+📥 Download & Installation
 
-### 📥 Download & Installation
-
-1. Download **`TwinGear-2.2.6.zip`** from the official [Latest Release](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/latest).
-2. Extract the archive.
-3. Copy the **`TwinGear`** folder into `World of Warcraft\Interface\AddOns\`.
-4. Restart the game or type `/reload`.
+1. Download TwinGear-2.2.7.zip from GitHub Releases.
+2. Extract and copy the TwinGear folder into World of Warcraft\Interface\AddOns\.
+3. Restart the game or type /reload.
