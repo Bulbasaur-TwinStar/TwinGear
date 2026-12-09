@@ -65,7 +65,7 @@ Track up to 50 alternative characters sorted by item level, including Siege of O
 
 ### 📥 Download & Installation
 
-1. Download **`TwinGear.zip`** from the official [GitHub Releases](https://github.com).
+1. Download **`TwinGear.zip`** from the official [GitHub Releases](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.2.7).
 2. Extract the archive and copy the **`TwinGear`** folder into `World of Warcraft\Interface\AddOns\`.
 3. Restart the game or type `/reload`.
 
