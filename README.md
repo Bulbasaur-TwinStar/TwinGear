@@ -92,4 +92,10 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 
 ## 📸 Screenshots
 
+<img width="1992" height="1236" alt="Snímek obrazovky_20261214_223629" src="https://github.com/user-attachments/assets/779dd05f-ae2d-4d2a-8a97-feb4dd5035bd" />
+<img width="1972" height="1237" alt="Snímek obrazovky_20261214_225853" src="https://github.com/user-attachments/assets/309ddd30-2a55-4f89-b75f-7f4ebc45507b" />
+<img width="1981" height="1236" alt="Snímek obrazovky_20261214_224434" src="https://github.com/user-attachments/assets/47b2199c-14e1-4c7d-9bb6-325e25962f05" />
+<img width="1978" height="1234" alt="Snímek obrazovky_20261214_224005" src="https://github.com/user-attachments/assets/c0ad669b-c9f1-4372-aaa1-bf81a9d1d5ac" />
+<img width="1974" height="1235" alt="Snímek obrazovky_20261214_224219" src="https://github.com/user-attachments/assets/9c213907-7524-4526-ae18-86ec6d17055c" />
+<img width="1992" height="1236" alt="Snímek obrazovky_20261214_223838" src="https://github.com/user-attachments/assets/de127b4f-a303-4b88-a7cd-70963012e074" />
 
