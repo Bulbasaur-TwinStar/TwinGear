@@ -279,9 +279,23 @@ function TG:BuildPage5(f)
         table.insert(p5.CapRows, r)
     end
 
-    p5.SyncText = rightBox:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    p5.SyncText:SetPoint("BOTTOMLEFT", rightBox, "BOTTOMLEFT", 16, 12)
-    p5.SyncText:SetText("|cff00ccff[Sync Active]|r |cffffffff100% exact PvP stats.|r")
+    local sn = CreateFrame("Frame", nil, rightBox)
+    sn:SetSize(204, 24)
+    sn:SetPoint("BOTTOMLEFT", rightBox, "BOTTOMLEFT", 16, 8)
+    sn:EnableMouse(true)
+    sn.Txt = sn:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    sn.Txt:SetAllPoints()
+    sn.Txt:SetJustifyH("LEFT")
+    sn:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT", -8, 0)
+        GameTooltip:SetText("TwinGear P2P Sync", 1, 0.82, 0)
+        GameTooltip:AddLine("|cff00ccff• With TwinGear:|r Shares 100% exact PvP Power, Resilience, Hit/Expertise caps, and active buffs.", 0.9, 0.9, 0.9, true)
+        GameTooltip:AddLine("|cff888888• Without TwinGear:|r Shows verified PvP gear audit, set bonuses & trinket checks only (WoW API hides remote player stats).", 0.9, 0.9, 0.9, true)
+        GameTooltip:Show()
+    end)
+    sn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    p5.SyncNote = sn
+    p5.SyncText = sn.Txt
 end
 
 function TG:RefreshPage5(unitOverride)
@@ -296,6 +310,17 @@ function TG:RefreshPage5(unitOverride)
     end
     local isSelf = UnitIsUnit(unit, "player")
     local d = (TG.CurrentData and TG.CurrentData.unit == unit) and TG.CurrentData or nil
+    local hasExact = isSelf or (d and d.isSynced)
+    if p5.StatsHeader then
+        p5.StatsHeader:SetText(hasExact and "PvP Stats |cff00ccff(Exact)|r" or "PvP Stats |cff00ccff(Gear Audit)|r")
+    end
+    if p5.SyncText then
+        if hasExact then
+            p5.SyncText:SetText("|cff00ccff[Sync Active]|r |cffffffff100% exact PvP stats.|r")
+        else
+            p5.SyncText:SetText("|cff888888Exact PvP stats require TwinGear.\nHover here for P2P Sync details.|r")
+        end
+    end
 
     if p5.Model and UnitExists(unit) then
         p5.Model:ClearModel()
