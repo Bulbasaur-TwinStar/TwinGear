@@ -562,7 +562,7 @@ function TG:UpdateUI(d)
     local cc = RAID_CLASS_COLORS[d.class] or { r = 1, g = 1, b = 1 }
     local hex = string.format("|cff%02x%02x%02x", cc.r * 255, cc.g * 255, cc.b * 255)
 
-    f.Title:SetText(string.format("%s%s|r - |cffffd100Lvl|r %s%d|r (%s%d iLvl|r) %s%s %s|r",
+    f.Title:SetText(string.format("%s%s|r - |cffffd100Lvl|r %s%d|r |cffaaaaaa(|r%s%d|r |cffffffffiLvl|r|cffaaaaaa)|r %s%s %s|r",
         hex, d.name, hex, d.level or 90, TG.GetIlvlColor(d.ilvl), d.ilvl, hex, d.spec, d.class or ""))
     f.Sub:SetText(d.guild == "No Guild" and "|cff777777No Guild|r" or ("|cffffd100<" .. d.guild .. ">|r"))
     if d.unit and UnitExists(d.unit) then
@@ -1351,7 +1351,7 @@ function TG:RefreshPage4()
             local shortSpec = string.match(a.spec or "", "^(%S+)") or (a.spec or "")
 
             row.c1:SetText(string.format("|cff888888%d.|r |cff%02x%02x%02x%s|r |cff999999(%s, %d)|r", i, cc.r*255, cc.g*255, cc.b*255, a.name or "?", shortSpec, a.level or 90))
-            row.c2:SetText(iCol .. tostring(ilvl) .. " iLvl|r")
+            row.c2:SetText(iCol .. tostring(ilvl) .. "|r |cffffffffiLvl|r")
 
             local wbs = 0; for _, w in ipairs(a.wb or {}) do if w.killed then wbs = wbs + 1 end end
             local sealTxt = ""

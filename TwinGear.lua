@@ -666,8 +666,8 @@ GameTooltip:HookScript("OnTooltipSetUnit", function(self)
         local _, cls = UnitClass(unit)
         local cc = (cls and RAID_CLASS_COLORS and RAID_CLASS_COLORS[cls]) or { r = 0.8, g = 0.8, b = 0.8 }
         local clsHex = string.format("|cff%02x%02x%02x", (cc.r or 0.8) * 255, (cc.g or 0.8) * 255, (cc.b or 0.8) * 255)
-        local spStr = (d.spec and d.spec ~= "") and (" " .. clsHex .. "(" .. d.spec .. ")|r") or ""
-        self:AddDoubleLine("|cffffd100Twin|r|cff00ff00Gear|r:", col .. d.ilvl .. " iLvl|r" .. spStr .. (d.isSynced and " |cff00ccff[Sync]|r" or ""))
+        local spStr = (d.spec and d.spec ~= "") and (" |cffaaaaaa(|r" .. clsHex .. d.spec .. "|r|cffaaaaaa)|r") or ""
+        self:AddDoubleLine("|cffffd100Twin|r|cff00ff00Gear|r:", col .. d.ilvl .. "|r |cffffffffiLvl|r" .. spStr .. (d.isSynced and " |cff00ccff[Sync]|r" or ""))
         self:Show()
     end
 end)
