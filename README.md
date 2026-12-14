@@ -1,21 +1,3 @@
-<p align="center">
-  <img width="49%" alt="Summary Exact Stats" src="https://github.com/user-attachments/assets/d798e64b-07ec-4ea4-b1fb-563ad2bb3956" />
-  <img width="49%" alt="Summary Live Gear Audit" src="https://github.com/user-attachments/assets/73e8c081-5233-427f-ab20-09c8af11fcb6" />
-</p>
-
-<p align="center">
-  <img width="32%" alt="Equipment Audit" src="https://github.com/user-attachments/assets/b4e27933-a7de-4d41-a8a1-996fe05caaba" />
-  <img width="32%" alt="Group & Raid Scanner" src="https://github.com/user-attachments/assets/494101a8-0462-45bd-93cf-671d6f241ab0" />
-  <img width="32%" alt="Alts & MoP Roster v2.2.4" src="https://github.com/user-attachments/assets/126b7323-0718-44bf-b05a-387d03ef196c" />
-</p>
-
-<p align="center">
-  <img width="45%" alt="Player Tooltip" src="https://github.com/user-attachments/assets/07b61e1b-eb6e-4a9f-aede-00d5085f673e" />
-  <img width="45%" alt="P2P Sync Info" src="https://github.com/user-attachments/assets/8c9f76ee-0a79-4aea-bbee-8b8ffd6b87bc" />
-</p>
-
-
-
 # ⚔️ TwinGear v2.2.8 — Complete PvE & PvP Character Analyzer, 34-Spec Stat & Breakpoint Advisor, Smart Tooltips, Raid Scanner & Account Roster (MoP 5.4.8)
 
 **TwinGear v2.2.8** is an all-in-one PvE & PvP gear auditor, real-time stat & breakpoint advisor, 5–40 man raid/BG scanner, smart mouseover tooltip enhancer, and multi-character account tracker built specifically for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
@@ -108,7 +90,5 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 ---
 
 ## 📸 Screenshots
-
-*(Sem vlož své odkazy na screenshoty nahrané přes GitHub Issues)*
 
 
