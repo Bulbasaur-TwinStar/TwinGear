@@ -37,19 +37,19 @@ TwinGear calculates exact Level 90 rating conversions from your gear, reforges, 
 
 TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds, and tailored **Arena (2v2/3v3)** vs. **BG/RBG** gearing advice for every single class and specialization in *Mists of Pandaria 5.4.8*:
 
-| Class | Specializations Covered (34 Total) | Key PvE & PvP Breakpoints / Priorities Tracked |
-| :--- | :--- | :--- |
-| **Death Knight** | Blood, Frost (2H / DW), Unholy | `7.5%` PvE / `3%` PvP Hit & Expertise caps, Rune regeneration Haste breakpoints, Mastery vs. Crit scaling, Blood Tank avoidance & Mastery shields |
-| **Druid** | Balance, Feral, Guardian, Restoration | Eclipse & DoT Haste breakpoints (`5,273` / `10,289` / `13,163`), Resto Rejuvenation/Wild Growth tick caps (`3,043` / `6,652` / `13,163`), Feral bleed Mastery, Guardian RBG Flag Carrier survivability |
-| **Hunter** | Beast Mastery, Marksmanship, Survival | `7.5%` PvE / `3%` PvP Ranged Hit & Expertise caps, Focus regeneration Haste thresholds, Crit vs. Mastery burst weights for Arenas & RBGs |
-| **Mage** | Arcane, Fire, Frost | Frost **Shatter Crit Soft Cap**, Combustion & Nether Tempest/Living Bomb Haste breakpoints, `6%` PvP Spell Hit cap, Arena control vs. RBG AoE cleave weights |
-| **Monk** | Brewmaster, Mistweaver, Windwalker | Brewmaster Shuffle/Energy Haste & Crit/Mastery builds, Mistweaver Renewing Mist Haste breakpoints (`3,145` / `6,141` / `9,158`), Windwalker Tigereye Brew Mastery vs. Crit |
-| **Paladin** | Holy, Protection, Retribution | Sanctity of Battle GCD Haste breakpoints, Holy Eternal Flame/Illuminated Healing Mastery vs. Haste caps, Prot `15%` PvE Expertise Hard Cap & RBG Flag Carrier weights |
-| **Priest** | Discipline, Holy, Shadow | Shadow Devouring Plague / SW:P / VT Haste breakpoints (`8,085` / `10,124` / `14,873`), Disc Spirit/Crit/Mastery Atonement & Spirit Shell weights, Holy Renew tick caps |
-| **Rogue** | Assassination, Combat, Subtlety | `7.5%` PvE / `3%` PvP Hit & Expertise caps, Energy regeneration Haste weights, Mastery poison/finisher scaling, Sub Arena burst & smoke-bomb control priorities |
-| **Shaman** | Elemental, Enhancement, Restoration | Elemental Lava Burst / Flame Shock Haste breakpoints, Enhancement `7.5%` / `3%` Dual-Wield Hit & Expertise caps, Resto Riptide/Healing Rain Haste breakpoints (`3,764` / `7,613` / `11,227`) |
-| **Warlock** | Affliction, Demonology, Destruction | Affliction Agony/Corruption/UA Haste breakpoints (`4,717` / `6,637` / `9,778` / `13,737`), Destro Mastery Chaos Bolt scaling, Demo Meta/Imp Haste thresholds |
-| **Warrior** | Arms, Fury, Protection | `7.5%` PvE / `3%` PvP Hit & Expertise caps, Crit Enrage uptime thresholds, Arms Arena/RBG cleave Mastery vs. Crit, Prot Shield Block/Barrier & Flag Carrier survivability |
+| **Class** | **Specializations Covered (34 Total)** | **Key PvE & PvP Breakpoints / Priorities Tracked** |
+|---|---|---|
+| **Death Knight** | Blood, Frost (2H / DW), Unholy | 7.5% PvE / 3% PvP Hit & Expertise caps (15% PvE Expertise hard cap for Blood Tank), Rune regeneration Haste scaling, Mastery vs. Crit weights, Blood avoidance & Mastery shields |
+| **Druid** | Balance, Feral, Guardian, Restoration | 15% PvE / 6% PvP Spell Hit cap (Balance/Resto CC), Eclipse & DoT Haste breakpoints (`5,273` / `10,289` / `13,163`), Resto Rejuv/Efflo tick caps (`3,043` / `6,652` / `13,163`), Feral bleed Mastery, Guardian RBG Flag Carrier survivability |
+| **Hunter** | Beast Mastery, Marksmanship, Survival | 7.5% PvE / 3% PvP Ranged Hit & Expertise caps, Focus regeneration Haste thresholds, Crit vs. Mastery burst weights for Arenas & RBGs |
+| **Mage** | Arcane, Fire, Frost | 15% PvE / 6% PvP Spell Hit cap, Frost Shatter Crit Soft Cap (`24%` unbuffed), Fire Combustion & DoT Haste breakpoints (`3,056` / `8,882`), Arena control vs. RBG AoE cleave weights |
+| **Monk** | Brewmaster, Mistweaver, Windwalker | 7.5% PvE / 3% PvP Melee Hit & Expertise caps, Brewmaster Shuffle/Energy Haste & RBG Flag Carrier builds, Mistweaver Renewing Mist Haste breakpoints (`3,145` / `6,141` / `9,158`), Windwalker Tigereye Brew Crit vs. Mastery |
+| **Paladin** | Holy, Protection, Retribution | 7.5% PvE / 3% PvP Hit & Expertise caps (15% PvE Expertise hard cap for Prot), Sanctity of Battle Haste scaling, Holy Eternal Flame Haste breakpoint (`3,506` / `7,170`) & Mastery weights, Prot RBG Flag Carrier survivability |
+| **Priest** | Discipline, Holy, Shadow | 15% PvE / 6% PvP Spell Hit cap (Shadow/CC), Shadow VT/DP Haste breakpoints (`8,085` / `10,124` / `14,873`), Disc Spirit/Crit/Mastery Atonement & Spirit Shell weights, Holy Renew tick cap (`4,721`) |
+| **Rogue** | Assassination, Combat, Subtlety | 7.5% PvE / 3% PvP Hit & Expertise caps, Energy regeneration Haste weights (Combat), Mastery poison/finisher scaling (Assa/Sub), Sub Arena burst & control priorities |
+| **Shaman** | Elemental, Enhancement, Restoration | 15% PvE / 6% PvP Spell Hit cap (Ele/CC), Enhancement 7.5% PvE / 3% PvP Dual-Wield Hit & Expertise caps, Elemental Flame Shock Haste breakpoints (`8,882` / `13,163`), Resto Riptide/Healing Rain Haste breakpoints (`3,764` / `7,613` / `11,227`) |
+| **Warlock** | Affliction, Demonology, Destruction | 15% PvE / 6% PvP Spell Hit cap, Affliction Agony/Corruption/UA Haste breakpoints (`4,717` / `6,637` / `9,778` / `13,737`), Demo Doom Haste breakpoint (`8,064`), Destro Mastery Chaos Bolt scaling |
+| **Warrior** | Arms, Fury, Protection | 7.5% PvE / 3% PvP Hit & Expertise caps (15% PvE Expertise hard cap for Prot), Crit Enrage scaling, Arms Arena/RBG cleave Crit vs. Mastery, Prot Shield Block/Barrier & RBG Flag Carrier survivability |
 
 ---
 
