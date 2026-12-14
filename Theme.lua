@@ -1,4 +1,4 @@
--- TwinGear 2.2.7 - Clean Symmetrical Slate & Gold Modern Theme
+-- TwinGear 2.2.8 - Clean Symmetrical Slate & Gold Modern Theme
 local _, TG = ...
 if not TG then return end
 
@@ -48,6 +48,7 @@ local function SkinButton(button)
     button:HookScript("OnMouseUp", function(self) self:SetBackdropColor(0.08, 0.10, 0.15, 0.95) end)
     label:SetTextColor(1.0, 0.86, 0.45); label:SetShadowColor(0, 0, 0, 1); label:SetShadowOffset(1, -1)
 end
+TG.SkinButton = SkinButton
 
 local function SkinAllButtonsInFrame(frame)
     if not frame or not frame.GetChildren then return end
@@ -55,7 +56,7 @@ local function SkinAllButtonsInFrame(frame)
 end
 
 local function CleanRow(row)
-    if not row or row.__TG_ModernRow then return end
+    if not row or row.__TG_ModernRow or row.__customHL then return end
     row.__TG_ModernRow = true
     for _, region in ipairs({ row:GetRegions() }) do
         if region:GetObjectType() == "Texture" and region ~= row.Icon then region:Hide() end
@@ -72,17 +73,27 @@ local function SkinHistMenu()
     ApplyModernBox(menu, 0.06, 0.07, 0.11, 0.98, 0.82, 0.65, 0.28, 1)
 end
 
-local function SkinPage4()
+local function SkinPage4() end
+
+local function AlignColumnsSymmetrically()
     local f = TG.Frame or _G["TwinGearFrame"]
-    if f and f.Page4 then
-        SkinAllButtonsInFrame(f.Page4)
-        for _, child in ipairs({ f.Page4:GetChildren() }) do
-            if child:GetObjectType() == "Button" then
-                local fs = child:GetFontString()
-                if fs and fs:GetText() and string.find(fs:GetText(), "Clear") then
-                    child:ClearAllPoints()
-                    child:SetPoint("BOTTOMRIGHT", f.Page4, "BOTTOMRIGHT", -18, 48)
-                end
+    if not f then return end
+    if f.StatRows then
+        for i, r in ipairs(f.StatRows) do
+            r:ClearAllPoints()
+            r:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 504, -54 - (i * 17))
+            r:SetSize(212, 16)
+            if r.L then
+                r.L:ClearAllPoints()
+                r.L:SetPoint("LEFT", r, "LEFT", 0, 0)
+                r.L:SetWidth(115)
+                r.L:SetJustifyH("LEFT")
+            end
+            if r.R then
+                r.R:ClearAllPoints()
+                r.R:SetPoint("RIGHT", r, "RIGHT", 0, 0)
+                r.R:SetWidth(95)
+                r.R:SetJustifyH("RIGHT")
             end
         end
     end
@@ -90,44 +101,38 @@ end
 
 local function AdjustModelCamera()
     local f = TG.Frame or _G["TwinGearFrame"]
-    if f and f.Model and f.Model.SetPosition then
-        f.Model:SetPosition(-0.75, 0, -0.36)
-        if TG.After then
-            TG:After(0.05, function()
-                if f.Model then f.Model:SetPosition(-0.75, 0, -0.36) end
-            end)
-        end
+    local isCat = (GetShapeshiftFormID and GetShapeshiftFormID() == 1)
+    local catY = (TwinGearDB and TwinGearDB.catOffsetY) or -0.2
+    local px, py = isCat and -0.22 or -0.18, isCat and catY or 0
+    if f and f.Model then
+        f.Model:SetPosition(px, py, -0.04)
+        if f.Model.SetPortraitZoom then f.Model:SetPortraitZoom(0) end
+    end
+    if f and f.Page5 and f.Page5.Model then
+        f.Page5.Model:SetPosition(px, py, -0.04)
+        if f.Page5.Model.SetPortraitZoom then f.Page5.Model:SetPortraitZoom(0) end
     end
 end
 
-local function AlignColumnsSymmetrically()
-    local f = TG.Frame or _G["TwinGearFrame"]
-    if not f or not f.Page1 then return end
-
-    if f.AuditHeader then f.AuditHeader:ClearAllPoints(); f.AuditHeader:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 28, -52) end
-    if f.AuditRows then
-        for i, r in ipairs(f.AuditRows) do
-            r:ClearAllPoints(); r:SetSize(204, 16); r:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 28, -54 - (i * 17))
-        end
+SLASH_TGCAT1 = "/tgcat"
+SlashCmdList["TGCAT"] = function(msg)
+    local val = tonumber(msg)
+    if val then
+        TwinGearDB = TwinGearDB or {}
+        TwinGearDB.catOffsetY = val
+        AdjustModelCamera()
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100TwinGear:|r Cat Form střed nastaven na |cff00ff00" .. val .. "|r")
+    else
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Použití:|r /tgcat -0.08  (záporné = doleva, kladné = doprava)")
     end
-    if f.RaidHeader then f.RaidHeader:ClearAllPoints(); f.RaidHeader:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 28, -206) end
-    if f.RaidRows then
-        for i, r in ipairs(f.RaidRows) do
-            r:ClearAllPoints(); r:SetSize(204, 16); r:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 28, -208 - (i * 17))
-        end
-    end
-    if f.CMRow then f.CMRow:ClearAllPoints(); f.CMRow:SetSize(204, 16); f.CMRow:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 28, -322) end
-
-    if f.StatsHeader then f.StatsHeader:ClearAllPoints(); f.StatsHeader:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 508, -52) end
-    if f.StatRows then
-        for i, r in ipairs(f.StatRows) do
-            r:ClearAllPoints(); r:SetSize(204, 16); r:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 508, -54 - (i * 17))
-            if r.L then r.L:ClearAllPoints(); r.L:SetPoint("LEFT", r, "LEFT", 0, 0) end
-            if r.R then r.R:ClearAllPoints(); r.R:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
-        end
-    end
-    if f.SyncNote then f.SyncNote:ClearAllPoints(); f.SyncNote:SetPoint("TOPLEFT", f.Page1, "TOPLEFT", 508, -353) end
 end
+
+local sfWatcher = CreateFrame("Frame")
+sfWatcher:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
+sfWatcher:SetScript("OnEvent", function()
+    AdjustModelCamera()
+    if TG.After then TG:After(0.05, AdjustModelCamera) end
+end)
 
 local function SkinTheme()
     local f = TG.Frame or _G["TwinGearFrame"]
@@ -144,6 +149,14 @@ local function SkinTheme()
     AddGeoCorner(f, "TOPRIGHT", 4, 4, 56, 1, 0, 0, 1)
     AddGeoCorner(f, "BOTTOMLEFT", -4, -4, 56, 0, 1, 1, 0)
     AddGeoCorner(f, "BOTTOMRIGHT", 4, -4, 56, 1, 0, 1, 0)
+    if f.ConfirmDlg and not f.ConfirmDlg.__themed then
+        f.ConfirmDlg.__themed = true
+        ApplyModernBox(f.ConfirmDlg, 0.05, 0.06, 0.09, 0.98, 0.82, 0.65, 0.28, 0.95)
+        AddGeoCorner(f.ConfirmDlg, "TOPLEFT", -3, 3, 28, 0, 1, 0, 1)
+        AddGeoCorner(f.ConfirmDlg, "TOPRIGHT", 3, 3, 28, 1, 0, 0, 1)
+        AddGeoCorner(f.ConfirmDlg, "BOTTOMLEFT", -3, -3, 28, 0, 1, 1, 0)
+        AddGeoCorner(f.ConfirmDlg, "BOTTOMRIGHT", 3, -3, 28, 1, 0, 1, 0)
+    end
 
     local crest = CreateFrame("Frame", nil, f)
     crest:SetSize(440, 46); crest:SetPoint("BOTTOM", f, "TOP", 0, 6); crest:SetFrameLevel(f:GetFrameLevel() + 4)
@@ -203,7 +216,7 @@ local function SkinTheme()
     topLine:SetVertexColor(0.82, 0.65, 0.28, 0.35)
 
     local botLine = f:CreateTexture(nil, "ARTWORK"); botLine:SetTexture(FLAT)
-    botLine:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 12, 42); botLine:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -12, 42); botLine:SetHeight(1)
+    botLine:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 12, 45); botLine:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -12, 45); botLine:SetHeight(1)
     botLine:SetVertexColor(0.82, 0.65, 0.28, 0.35)
 
     if f.Page1 then
@@ -220,25 +233,22 @@ local function SkinTheme()
 
     if f.GearRows then for _, row in ipairs(f.GearRows) do row:SetWidth(700); CleanRow(row) end end
     for _, region in ipairs({ f:GetRegions() }) do
-        if region:GetObjectType() == "FontString" and string.find(region:GetText() or "", "2%.2%.6") then
+        if region:GetObjectType() == "FontString" and (string.find(region:GetText() or "", "2%.2%.6") or string.find(region:GetText() or "", "2%.2%.7") or string.find(region:GetText() or "", "2%.2%.8")) then
             if not f.__TG_VerBadge then
                 local badge = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-                badge:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 12)
+                badge:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -24, 13)
                 badge:SetFrameLevel(f:GetFrameLevel() + 2)
                 badge:EnableMouse(false)
                 f.__TG_VerBadge = badge
+                badge:Show()
             end
-            region:SetParent(f.__TG_VerBadge)
-            region:SetFontObject("GameFontNormalSmall")
-            region:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cffffffffv2.2.7|r")
-            region:ClearAllPoints()
-            region:SetPoint("CENTER", f.__TG_VerBadge, "CENTER", 0, 0)
-            local w = math.max(96, (region:GetStringWidth() or 80) + 24)
-            f.__TG_VerBadge:SetSize(w, 22)
+            region:Hide()
+            f.__TG_VerBadge:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cffffffffv2.2.8|r")
+            local bFs = f.__TG_VerBadge:GetFontString(); local bw = (bFs and bFs:GetStringWidth() or 86) + 26; f.__TG_VerBadge:SetSize(98, 22); f.__TG_VerBadge:SetNormalFontObject("GameFontNormalSmall"); local vfs = f.__TG_VerBadge:GetFontString(); if vfs then vfs:SetFontObject("GameFontNormalSmall"); vfs:ClearAllPoints(); vfs:SetPoint("CENTER", 0, 0) end
         end
     end
     for _, child in ipairs({ f:GetChildren() }) do
-        if child:GetObjectType() == "Button" and child:GetWidth() < 30 then
+        if child ~= f.__TG_VerBadge and child:GetObjectType() == "Button" and child:GetWidth() < 30 then
             local fs = child:GetFontString()
             local t = fs and fs:GetText() or ""
             local pt = child:GetPoint()
@@ -292,11 +302,11 @@ local function SkinTheme()
 
     -- Sjednoceni vsech tlacitek a zvyrazneni vsech 4 spodnich zalozek + History + odezva Link/Re-Scan
     local function UpdateTabHighlight()
-        local pages = { f.Page1, f.Page2, f.Page3, f.Page4 }
+        local pages = { f.Page1, f.Page2, f.Page3, f.Page4, f.Page5 }
         local bottomTabs = {}
         local fBot = f:GetBottom() or 0
         for _, child in ipairs({ f:GetChildren() }) do
-            if child:GetObjectType() == "Button" and child.__TG_ModernSkinned then
+            if child:GetObjectType() == "Button" and child ~= f.__TG_VerBadge then
                 local cBot = child:GetBottom() or 9999
                 local fs = child:GetFontString()
                 local raw = (fs and fs:GetText() or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
@@ -318,7 +328,7 @@ local function SkinTheme()
                         end)
                     end
                 else
-                    if not child.__TG_Flashing then
+                    if not child.__TG_Flashing and not child.__TG_KeepRed then
                         child:SetBackdropColor(0.08, 0.10, 0.15, 0.95)
                         child:SetBackdropBorderColor(0.75, 0.60, 0.25, 0.45)
                     end
@@ -340,7 +350,14 @@ local function SkinTheme()
             end
         end
         table.sort(bottomTabs, function(a, b) return a.left < b.left end)
+        local curX = 24
         for idx, item in ipairs(bottomTabs) do
+            local tFs = item.btn:GetFontString()
+            local tw = (tFs and tFs:GetStringWidth() or 40) + 22
+            item.btn:SetSize(tw, 22)
+            item.btn:ClearAllPoints()
+            item.btn:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", curX, 13)
+            curX = curX + tw + 6
             local active = pages[idx] and pages[idx]:IsShown()
             if active then
                 item.btn:SetBackdropColor(0.22, 0.17, 0.06, 1.0)
@@ -366,13 +383,13 @@ local function SkinTheme()
     f.__TG_UpdateTabs = UpdateTabHighlight
     UpdateTabHighlight()
 
-    SkinHistMenu(); SkinPage4(); AlignColumnsSymmetrically(); AdjustModelCamera()
+    SkinHistMenu(); AlignColumnsSymmetrically(); AdjustModelCamera()
 end
 
 hooksecurefunc(TG, "InitUI", function() SkinTheme(); if TG.Frame then TG.Frame:HookScript("OnShow", SkinTheme) end end)
-if TG.UpdateUI then hooksecurefunc(TG, "UpdateUI", function() AlignColumnsSymmetrically(); AdjustModelCamera() end) end
-if TG.RefreshModel then hooksecurefunc(TG, "RefreshModel", AdjustModelCamera) end
-if TG.ApplyUnitModel then hooksecurefunc(TG, "ApplyUnitModel", AdjustModelCamera) end
-if TG.BuildPage4 then hooksecurefunc(TG, "BuildPage4", function() SkinPage4(); if TG.Frame and TG.Frame.__TG_UpdateTabs then TG.Frame.__TG_UpdateTabs() end end) end
+if TG.UpdateUI then hooksecurefunc(TG, "UpdateUI", function() if SkinPage4 then  end; AlignColumnsSymmetrically(); AdjustModelCamera(); if TG.After then TG:After(0.05, AlignColumnsSymmetrically) end end) end
+if TG.RefreshModel and AdjustModelCamera then hooksecurefunc(TG, "RefreshModel", AdjustModelCamera) end
+if TG.ApplyUnitModel and AdjustModelCamera then hooksecurefunc(TG, "ApplyUnitModel", AdjustModelCamera) end
+if TG.BuildPage4 then hooksecurefunc(TG, "BuildPage4", function() if TG.Frame and TG.Frame.__TG_UpdateTabs then TG.Frame.__TG_UpdateTabs() end end) end
 if TG.ToggleHistoryMenu then hooksecurefunc(TG, "ToggleHistoryMenu", SkinHistMenu) end
 SkinTheme()

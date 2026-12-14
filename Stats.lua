@@ -194,9 +194,13 @@ function TG:EstimateTargetStats(unit, class, specID, lines)
         rawHit = s.HIT, rawExp = s.EXP, rawDodge = s.DODGE, rawParry = s.PARRY,
         rawArmor = s.ARMOR, rawPvp = s.PVP, rawResil = s.RESIL,
         cat = cat, specID = specID, hp = UnitHealthMax(unit) or 0,
+        crit = string.format("%.2f%%", (s.CRIT or 0) / 600),
         haste = string.format("%.2f%%", hastePct),
+        mast = string.format("%.2f%%", 8.0 + ((s.MAST or 0) / 600) * GetMasteryMult(specID)),
         hit = string.format("%.2f%%", hitPct),
         exp = string.format("%.2f%%", expPct),
+        pvp = string.format("%.2f%%", (s.PVP or 0) / 400),
+        resil = string.format("%.2f%%", 72.0 + ((s.RESIL or 0) / 400)),
     }
 end
 

@@ -1,4 +1,4 @@
-BINDING_HEADER_TWINGEAR = "TwinGear 2.2.7"
+BINDING_HEADER_TWINGEAR = "TwinGear 2.2.8"
 BINDING_NAME_TWINGEAR_TOGGLE = "Toggle TwinGear Window"
 
 local addonName, TG = ...
@@ -545,7 +545,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         if TG.InitSync then TG:InitSync() end
 
     elseif event == "PLAYER_ENTERING_WORLD" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.7 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.8 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
         TG:ScanUnit("player", false)
         if TG.SaveCurrentAlt and TG.Cache[GetUnitName("player", true)] then
             TG:SaveCurrentAlt(TG.Cache[GetUnitName("player", true)])
@@ -662,11 +662,12 @@ GameTooltip:HookScript("OnTooltipSetUnit", function(self)
     if UnitIsUnit(unit, "player") then TG:ScanUnit("player", false) else TG:RequestInspect(unit, false) end
     local d = TG.Cache[GetUnitName(unit, true)]
     if d and d.ilvl > 0 then
-        local me = TG.Cache[GetUnitName("player", true)]
-        local diff = d.ilvl - (me and me.ilvl or d.ilvl)
-        local col = diff >= 10 and "|cffff3333" or (diff >= 3 and "|cffff9900" or (diff <= -10 and "|cff00ff00" or "|cffffff00"))
-        local spStr = (d.spec and d.spec ~= "") and (" |cffcccccc(" .. d.spec .. ")|r") or ""
-        self:AddDoubleLine("|cffffd100Twin|r|cff00ff00Gear|r iLvl:", col .. d.ilvl .. "|r" .. spStr .. (d.isSynced and " |cff00ccff[Sync]|r" or ""))
+        local col = (TG.GetIlvlColor and TG.GetIlvlColor(d.ilvl)) or "|cffffffff"
+        local _, cls = UnitClass(unit)
+        local cc = (cls and RAID_CLASS_COLORS and RAID_CLASS_COLORS[cls]) or { r = 0.8, g = 0.8, b = 0.8 }
+        local clsHex = string.format("|cff%02x%02x%02x", (cc.r or 0.8) * 255, (cc.g or 0.8) * 255, (cc.b or 0.8) * 255)
+        local spStr = (d.spec and d.spec ~= "") and (" " .. clsHex .. "(" .. d.spec .. ")|r") or ""
+        self:AddDoubleLine("|cffffd100Twin|r|cff00ff00Gear|r:", col .. d.ilvl .. " iLvl|r" .. spStr .. (d.isSynced and " |cff00ccff[Sync]|r" or ""))
         self:Show()
     end
 end)
@@ -676,7 +677,7 @@ SlashCmdList["TWINGEAR"] = function(msg)
     if not TG.Frame then return end
     local cmd = string.lower(strtrim(msg or ""))
     if cmd == "help" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.7 commands:")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.2.8 commands:")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg|r - Toggle main window")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg scan|r - Open Group Scan & scan party/raid")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg tooltip|r - Toggle iLvl in player tooltip")

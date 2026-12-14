@@ -1,4 +1,12 @@
 local _, TG = ...
+function TG.GetIlvlColor(ilvl)
+    ilvl = tonumber(ilvl) or 0
+    if ilvl >= 550 then return "|cffff8000"
+    elseif ilvl >= 522 then return "|cffa335ee"
+    elseif ilvl >= 496 then return "|cff0070dd"
+    else return "|cff00ff00" end
+end
+
 
 local function ShortName(name)
     return name and string.match(name, "^([^-]+)") or name
@@ -19,6 +27,11 @@ local function CreateHeader(parent, text, x, y)
     local h = parent:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     h:SetPoint("TOPLEFT", x, y)
     h:SetText("|cffffd100" .. text .. "|r")
+    local line = parent:CreateTexture(nil, "OVERLAY")
+    line:SetTexture("Interface\ChatFrame\ChatFrameBackground")
+    line:SetVertexColor(0.82, 0.65, 0.28, 0.32)
+    line:SetSize(204, 1)
+    line:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y - 16)
     return h
 end
 
@@ -30,8 +43,8 @@ function TG:ToggleHistoryMenu(anchor)
         hm:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -4)
         hm:SetFrameStrata("FULLSCREEN_DIALOG")
         hm:SetBackdrop({
-            bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
-            edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border",
+            bgFile = "Interface\DialogFrame\UI-DialogBox-Background-Dark",
+            edgeFile = "Interface\DialogFrame\UI-DialogBox-Gold-Border",
             tile = true, tileSize = 16, edgeSize = 12,
             insets = { left = 3, right = 3, top = 3, bottom = 3 }
         })
@@ -47,7 +60,7 @@ function TG:ToggleHistoryMenu(anchor)
             local r = CreateFrame("Button", nil, hm)
             r:SetSize(195, 16)
             r:SetPoint("TOPLEFT", 10, -10 - (i * 17))
-            r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+            r:SetHighlightTexture(nil)
             r.L = r:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
             r.L:SetPoint("LEFT"); r.L:SetWordWrap(false)
             r.R = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -112,8 +125,8 @@ function TG:InitUI()
     tinsert(UISpecialFrames, "TwinGearFrame")
 
     f:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border",
+        bgFile = "Interface\DialogFrame\UI-DialogBox-Background-Dark",
+        edgeFile = "Interface\DialogFrame\UI-DialogBox-Gold-Border",
         tile = true, tileSize = 32, edgeSize = 16,
         insets = { left = 4, right = 4, top = 4, bottom = 4 }
     })
@@ -192,7 +205,7 @@ function TG:InitUI()
 
     local ver = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     ver:SetPoint("BOTTOMRIGHT", -14, 16)
-    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.2.7")
+    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.2.8")
     f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
 
     local p1 = CreateFrame("Frame", nil, f)
@@ -203,7 +216,7 @@ function TG:InitUI()
     f.AuditRows = {}
     local aLabels = { TG:L("AUD_ILVL"), TG:L("AUD_CLOAK"), TG:L("AUD_SETS"), TG:L("AUD_UPG"), TG:L("AUD_GEMS"), TG:L("AUD_PVP"), TG:L("AUD_PROFS") }
     for i, lbl in ipairs(aLabels) do
-        local r = CreateRow(p1, 20, -55 - (i * 18), 210)
+        local r = CreateRow(p1, 20, -55 - ((i == 7 and 6 or i) * 18), 210)
         r.L:SetText(lbl)
         if i == 5 then
             r:EnableMouse(true)
@@ -246,7 +259,7 @@ function TG:InitUI()
         r.L:SetPoint("LEFT"); r.L:SetWordWrap(false)
         r.R = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         r.R:SetPoint("RIGHT")
-        r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+        r:SetHighlightTexture(nil)
         r:SetScript("OnEnter", function(self)
             local rd = self.raidData
             if not rd then return end
@@ -305,7 +318,7 @@ function TG:InitUI()
     f.StatsHeader = CreateHeader(p1, "Character Stats", 415, -52)
     f.StatRows = {}
     for i = 1, 12 do
-        local r = CreateRow(p1, 415, -54 - (i * 17), 205)
+        local r = CreateRow(p1, 415, -54 - (i * 17), 212)
         table.insert(f.StatRows, r)
     end
 
@@ -357,8 +370,8 @@ function TG:InitUI()
     f.GroupAvgText:SetText("|cffffd100Avg iLvl:|r |cff888888-|r")
 
     local h3 = p3:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    h3:SetPoint("BOTTOM", p3, "BOTTOM", 0, 47)
-    h3:SetText("|cff888888Supports up to 40 players (Use mouse wheel to scroll)|r")
+    h3:SetPoint("BOTTOM", p3, "BOTTOM", 0, 55)
+    h3:SetText("|cff888888Click any player to inspect  |  Supports up to 40 players (Scroll with mouse wheel)|r")
 
     local gScroll = CreateFrame("ScrollFrame", nil, p3)
     gScroll:SetSize(610, 316); gScroll:SetPoint("TOPLEFT", 18, -82); gScroll:EnableMouseWheel(true)
@@ -368,7 +381,7 @@ function TG:InitUI()
         self:SetVerticalScroll(math.max(0, math.min(170, self:GetVerticalScroll() - (delta * 36))))
     end)
 
-    local div = gChild:CreateTexture(nil, "ARTWORK"); div:SetSize(1, 480); div:SetPoint("TOP", gChild, "TOP", 0, -2); div:SetTexture(1, 0.82, 0, 0.25)
+    local div = gChild:CreateTexture(nil, "ARTWORK"); div:Hide()
 
     f.GroupRows = {}
     for i = 1, 40 do
@@ -453,7 +466,7 @@ local function BuildStatRows(d)
 
         return {
             { "Health:", s.hp or 0 },
-            { "Equipped iLvl:", d.ilvl or 0 },
+            { "Equipped iLvl:", TG.GetIlvlColor(d.ilvl) .. tostring(d.ilvl or 0) .. "|r", true },
             { "Weapons (MH/OH):", wepStr, true },
             { "Trinkets:", trkStr, true },
             { "Gemmed Sockets:", gemStr, true },
@@ -471,8 +484,8 @@ local function BuildStatRows(d)
 
     local rows = {
         { "Health:", s.hp or 0 },
-        { primLbl, primVal },
         { "Stamina:", s.sta or 0 },
+        { primLbl, primVal },
     }
     local sid = d.specID or s.specID or 0
     local map = {
@@ -524,12 +537,7 @@ local function BuildStatRows(d)
         local bp = TG:GetBreakpointSummary(s, d.unit)
         if bp then local l1, l2 = strsplit("\n", bp); if l1 and l1 ~= "" then table.insert(rows, { "Hit Advisor:", l1, true }) end; if l2 then table.insert(rows, { "Haste BP:", l2, true }) end end
     end
-    if (d.pvp and d.pvp > 0) or (s.pvp and s.pvp ~= "0.00%" and s.pvp ~= "0%") then
-        table.insert(rows, { "PvP Power:", s.pvp or "0%" })
-        if s.resil and s.resil ~= "0.00%" and s.resil ~= "0%" then
-            table.insert(rows, { "PvP Resilience:", s.resil })
-        end
-    end
+
     return rows
 end
 
@@ -554,8 +562,8 @@ function TG:UpdateUI(d)
     local cc = RAID_CLASS_COLORS[d.class] or { r = 1, g = 1, b = 1 }
     local hex = string.format("|cff%02x%02x%02x", cc.r * 255, cc.g * 255, cc.b * 255)
 
-    f.Title:SetText(string.format("%s%s|r - |cffffd100Lvl|r %s%d|r (|cff00ff00%d iLvl|r) %s%s %s|r",
-        hex, d.name, hex, d.level or 90, d.ilvl, hex, d.spec, d.class or ""))
+    f.Title:SetText(string.format("%s%s|r - |cffffd100Lvl|r %s%d|r (%s%d iLvl|r) %s%s %s|r",
+        hex, d.name, hex, d.level or 90, TG.GetIlvlColor(d.ilvl), d.ilvl, hex, d.spec, d.class or ""))
     f.Sub:SetText(d.guild == "No Guild" and "|cff777777No Guild|r" or ("|cffffd100<" .. d.guild .. ">|r"))
     if d.unit and UnitExists(d.unit) then
         local g = UnitGUID(d.unit)
@@ -566,7 +574,7 @@ function TG:UpdateUI(d)
     end
 
     local ar = f.AuditRows
-    ar[1].R:SetText("|cff00ff00" .. d.ilvl .. "|r")
+    ar[1].R:SetText(TG.GetIlvlColor(d.ilvl) .. d.ilvl .. "|r")
     local clk = d.cloak == "None" and ("|cff888888" .. TG:L("NONE") .. "|r") or ("|cffff8000" .. d.cloak .. "|r")
     if d.hasMeta then clk = clk .. " |cff00ff00+Meta|r" end
     ar[2].R:SetText(clk)
@@ -677,7 +685,17 @@ function TG:UpdateUI(d)
     local catTitle = catLabels[(d.stats and d.stats.cat) or "MELEE"] or "Character Stats"
     f.StatsHeader:SetText("|cffffd100" .. catTitle .. "|r " .. (d.isSynced and "|cff00ccff(Exact)|r" or "|cff00ccff(Gear Audit)|r"))
 
-    local stData = BuildStatRows(d)
+    local rawSt = BuildStatRows(d)
+    local stData = {}
+    for _, entry in ipairs(rawSt) do
+        if entry[1] ~= "PvP Gear:" then
+            if entry[1] == "Equipped iLvl:" then
+                entry[2] = TG.GetIlvlColor(d.ilvl) .. tostring(d.ilvl or 0) .. "|r"
+                entry[3] = true
+            end
+            table.insert(stData, entry)
+        end
+    end
     for i, row in ipairs(f.StatRows) do
         if stData[i] then
             local lbl, val, preColored = unpack(stData[i])
@@ -718,7 +736,7 @@ function TG:UpdateUI(d)
         local it = d.items[i]
         if it and not it.empty then
             r.link = it.link; r.Slot:SetText(it.slotName); r.Icon:SetTexture(it.icon or "Interface\\Icons\\INV_Misc_QuestionMark"); r.Name:SetText(it.link)
-            r.ILvl:SetText(it.ilvl .. (it.upg ~= "" and (" |cffffd100(" .. it.upg .. ")|r") or ""))
+            local iv = tonumber(it.ilvl) or 0; if iv >= 550 then r.ILvl:SetTextColor(1, 0.5, 0) elseif iv >= 522 then r.ILvl:SetTextColor(0.64, 0.21, 0.93) elseif iv >= 496 then r.ILvl:SetTextColor(0, 0.44, 0.87) else r.ILvl:SetTextColor(0, 1, 0) end; r.ILvl:SetText(it.ilvl .. (it.upg ~= "" and (" |cffffd100(" .. it.upg .. ")|r") or ""))
             local w = {}
             if it.isWrongArmor then table.insert(w, "|cffff3333Armor!|r") end
             if it.profTag then table.insert(w, "|cff00ccff" .. it.profTag .. "|r") end
@@ -728,7 +746,7 @@ function TG:UpdateUI(d)
             if it.missEnch then table.insert(w, "|cffff3333Ench|r") end
             r.Status:SetText(#w > 0 and table.concat(w, " ") or "|cff00ff00OK|r")
         elseif it then
-            r.link = nil; r.Slot:SetText(it.slotName); r.Icon:SetTexture(nil); r.Name:SetText("|cff555555Empty|r"); r.ILvl:SetText(""); r.Status:SetText("")
+            r.link = nil; r.Slot:SetText(it.slotName); r.Icon:SetTexture(nil); local mh = d.items[15]; local _,_,_,_,_,_,_,_,mhLoc = (mh and mh.link) and GetItemInfo(mh.link) or nil; r.Name:SetText((i == 16 and (mhLoc == "INVTYPE_2HWEAPON" or mhLoc == "INVTYPE_RANGED" or mhLoc == "INVTYPE_RANGEDRIGHT")) and "|cff888888(2H Equipped)|r" or "|cff555555Empty|r"); r.ILvl:SetText(""); r.Status:SetText("")
         end
     end
 end
@@ -767,12 +785,86 @@ function TG:RefreshGroupList()
     end)
 
     local roleTags = {
-        TANK = "|cff3399ff[T]|r ",
-        HEALER = "|cff00ff00[H]|r ",
-        DAMAGER = "|cffff6666[D]|r ",
+        TANK = "|cff999999[|r|cffff4d4dTank|r|cff999999]|r ",
+        HEALER = "|cff999999[|r|cff00ff00Heal|r|cff999999]|r ",
+        DAMAGER = "|cff999999[|r|cff33aaffDPS|r|cff999999]|r ",
     }
 
+    -- Skryti svisle oddelovaci cary na Page3 i jejích potomcích
+    if TG.Frame.Page3 and not TG.Frame.Page3.__cleanedDivider then
+        local function HideVerticalLines(frame)
+            for _, reg in ipairs({ frame:GetRegions() }) do
+                if reg:GetObjectType() == "Texture" and reg:GetWidth() <= 4 and reg:GetHeight() >= 150 then
+                    reg:Hide(); reg:SetAlpha(0)
+                end
+            end
+            for _, ch in ipairs({ frame:GetChildren() }) do
+                HideVerticalLines(ch)
+            end
+        end
+        HideVerticalLines(TG.Frame.Page3)
+        TG.Frame.Page3.__cleanedDivider = true
+    end
+
+    local scrollParent = TG.Frame.GroupRows[1] and TG.Frame.GroupRows[1]:GetParent()
+    if scrollParent then
+        scrollParent:SetWidth(682)
+        scrollParent:SetHeight(40 * 24 + 10)
+        local sf = scrollParent:GetParent()
+        if sf and sf:GetObjectType() == "ScrollFrame" then
+            for _, reg in ipairs({ sf:GetRegions() }) do if reg:GetObjectType() == "Texture" then reg:Hide() end end
+            sf:ClearAllPoints()
+            sf:SetPoint("TOPLEFT", TG.Frame.Page3, "TOPLEFT", 28, -112)
+            sf:SetSize(684, 305)
+        end
+    end
+
+    -- Zlate zahlavi sloupcu nad tabulkou (vycentrovane a sladene se zbytkem UI)
+    if TG.Frame.Page3 and not TG.Frame.Page3.__colHeaders then
+        local p3 = TG.Frame.Page3
+        local r1 = TG.Frame.GroupRows[1]
+        if r1 and not r1.__SpecCol then
+            r1.__SpecCol = r1:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        end
+        local cols = {
+            { "Player / Role", "LEFT", r1 and r1.Name or p3, 182 },
+            { "Specialization", "LEFT", r1 and r1.__SpecCol or p3, 95 },
+            { "Consumables", "LEFT", r1 and r1.Sub or p3, 145 },
+            { "Gear & Set Audit", "RIGHT", r1 and r1.Audit or p3, 165 },
+            { "Item Level", "RIGHT", r1 and r1.ILvl or p3, 75 },
+        }
+        for _, col in ipairs(cols) do
+            local fs = p3:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+            if col[2] == "LEFT" then
+                fs:SetPoint("BOTTOMLEFT", col[3], "TOPLEFT", 0, 14)
+            else
+                fs:SetPoint("BOTTOMRIGHT", col[3], "TOPRIGHT", 0, 14)
+            end
+            fs:SetWidth(col[4])
+            fs:SetJustifyH(col[2])
+            fs:SetText("|cffffd100" .. col[1] .. "|r")
+        end
+        local hLine = p3:CreateTexture(nil, "OVERLAY")
+        hLine:SetTexture("Interface\ChatFrame\ChatFrameBackground")
+        hLine:SetTexture(0.82, 0.65, 0.28, 0.35)
+        hLine:SetSize(682, 1)
+        hLine:SetPoint("TOPLEFT", p3, "TOPLEFT", 28, -106)
+        p3.__hLine = hLine
+        p3.__colHeaders = true
+    end
+    if TG.Frame.Page3 and TG.Frame.Page3.__hLine then TG.Frame.Page3.__hLine:SetTexture(0.82, 0.65, 0.28, 0.35) end
+
     for i, r in ipairs(TG.Frame.GroupRows) do
+        r:ClearAllPoints()
+        if scrollParent then
+            r:SetPoint("TOPLEFT", scrollParent, "TOPLEFT", 0, -((i - 1) * 24))
+        end
+        r:SetSize(682, 22)
+
+        if not r.__SpecCol then
+            r.__SpecCol = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        end
+
         local e = entries[i]
         if e then
             local shortName = ShortName(e.name)
@@ -783,37 +875,70 @@ function TG:RefreshGroupList()
             local rTag = roleTags[e.role] or ""
 
             r.playerName = e.name
-            r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-            r.Name:SetText(rTag .. hex .. shortName .. "|r")
+            for _, reg in ipairs({ r:GetRegions() }) do
+                if reg:GetObjectType() == "Texture" and reg ~= r.__goldBar then
+                    reg:Hide(); reg:SetAlpha(0)
+                end
+            end
+            r:SetHighlightTexture(nil)
+            if not r.__goldBar then
+                local bar = r:CreateTexture(nil, "OVERLAY")
+                bar:SetTexture(1.0, 0.82, 0.25, 0.80)
+                bar:SetSize(682, 1)
+                bar:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 0, 0)
+                bar:Hide()
+                r.__goldBar = bar
+                r:HookScript("OnEnter", function(self) if self.playerName and self.__goldBar then self.__goldBar:SetTexture(1.0, 0.82, 0.25, 0.80); self.__goldBar:Show() end end)
+                r:HookScript("OnLeave", function(self) if self.__goldBar then self.__goldBar:Hide() end end)
+            end
+
+            -- 5 rovnomerne rozlozenych sloupcu po cele sirce 682px
+            r.Name:ClearAllPoints();     r.Name:SetPoint("LEFT", r, "LEFT", 0, 0);    r.Name:SetWidth(182); r.Name:SetJustifyH("LEFT")
+            r.__SpecCol:ClearAllPoints(); r.__SpecCol:SetPoint("LEFT", r, "LEFT", 192, 0); r.__SpecCol:SetWidth(95); r.__SpecCol:SetJustifyH("LEFT")
+            r.Sub:ClearAllPoints();      r.Sub:SetPoint("LEFT", r, "LEFT", 294, 0);   r.Sub:SetWidth(145); r.Sub:SetJustifyH("LEFT")
+            r.Audit:ClearAllPoints();    r.Audit:SetPoint("RIGHT", r, "RIGHT", -86, 0); r.Audit:SetWidth(165); r.Audit:SetJustifyH("RIGHT")
+            r.ILvl:ClearAllPoints();     r.ILvl:SetPoint("RIGHT", r, "RIGHT", 0, 0);  r.ILvl:SetWidth(75); r.ILvl:SetJustifyH("RIGHT")
+
+            r.Name:SetText(string.format("|cff888888%d.|r %s%s%s|r", i, rTag, hex, shortName))
 
             if c and c.ilvl and c.ilvl > 0 then
-                r.ILvl:SetText("|cff00ff00" .. c.ilvl .. " iLvl|r")
-                local fl = c.hasFlask and "|cff00ff00F|r" or "|cffff3333NoF|r"
-                local fd = c.hasFood and "|cff00ff00W|r" or "|cffff3333NoW|r"
-                r.Sub:SetText((c.spec ~= "" and c.spec or "") .. " [" .. fl .. "/" .. fd .. "]")
-                local clk = (c.cloak ~= "None" and c.cloak ~= "Standard") and "|cffff8000[Leg]|r " or ""
+                local fl = c.hasFlask and "|cff00ff00Flask|r" or "|cffff4444No Flask|r"
+                local fd = c.hasFood and "|cff00ff00Food|r" or "|cffff4444No Food|r"
+                r.__SpecCol:SetText("|cffffffff" .. (c.spec ~= "" and c.spec or "-") .. "|r")
+                r.Sub:SetText("[" .. fl .. " / " .. fd .. "]")
+
+                local tierTag = ""
+                if (c.pvp or 0) >= 8 then
+                    tierTag = string.format("|cffffae42[%d PvP]|r  ", c.pvp)
+                elseif c.tiers and (c.tiers.T16 or 0) > 0 then
+                    tierTag = string.format("|cffa335ee[T16: %d/5]|r  ", c.tiers.T16)
+                elseif (c.t16 or 0) > 0 then
+                    tierTag = string.format("|cffa335ee[T16: %d/5]|r  ", c.t16)
+                end
+                local clk = (c.cloak ~= "None" and c.cloak ~= "Standard") and "|cffff8000[Leg]|r  " or ""
                 local arm = (c.wrongArmor and c.wrongArmor > 0) and ("|cffff3333-" .. c.wrongArmor .. "A|r ") or ""
                 local totalG = c.missGems + (c.missBuckle and 1 or 0)
                 local ge = (totalG == 0 and c.missEnch == 0 and (c.wrongArmor or 0) == 0) and "|cff00ff00OK|r" or (arm .. string.format("|cffff3333-%dG -%dE|r", totalG, c.missEnch))
-                r.Audit:SetText(clk .. ge)
+                r.Audit:SetText(tierTag .. clk .. ge)
+                r.ILvl:SetText(TG.GetIlvlColor(c.ilvl) .. c.ilvl .. "|r |cffffffffiLvl|r")
             elseif not UnitIsConnected(e.unit) then
-                r.ILvl:SetText("|cff666666Offline|r"); r.Sub:SetText(""); r.Audit:SetText("")
+                r.__SpecCol:SetText(""); r.ILvl:SetText("|cff666666Offline|r"); r.Sub:SetText(""); r.Audit:SetText("")
             else
-                r.ILvl:SetText("|cff888888Bot / Out of Range|r"); r.Sub:SetText(""); r.Audit:SetText("")
+                r.__SpecCol:SetText(""); r.ILvl:SetText("|cff888888Out of Range|r"); r.Sub:SetText(""); r.Audit:SetText("")
             end
         else
             r.playerName = nil; r:SetHighlightTexture(nil)
-            r.Name:SetText(""); r.ILvl:SetText(""); r.Sub:SetText(""); r.Audit:SetText("")
+            r.__SpecCol:SetText(""); r.Name:SetText(""); r.ILvl:SetText(""); r.Sub:SetText(""); r.Audit:SetText("")
         end
     end
 
     if not TG.IsScanningGroup then
-        local comp = string.format("|cff3399ff%dT|r/|cff00ff00%dH|r/|cffff6666%dD|r", tanks, heals, dps)
+        local comp = string.format("|cffff4d4d%d Tank|r  |cff00ff00%d Heal|r  |cff33aaff%d DPS|r", tanks, heals, dps)
         if scannedCount > 0 then
             local avg = math.floor((sumILvl / scannedCount) + 0.5)
-            TG.Frame.GroupAvgText:SetText(string.format("%s  |cffffd100Avg:|r |cff00ff00%d|r (%d/%d)", comp, avg, scannedCount, #entries))
+            TG.Frame.GroupAvgText:SetText(string.format("%s   |cffffd100Avg iLvl:|r %s%d|r (%d/%d)", comp, TG.GetIlvlColor(avg), avg, scannedCount, #entries))
         else
-            TG.Frame.GroupAvgText:SetText(comp .. "  |cffffd100Avg:|r |cff888888-|r")
+            TG.Frame.GroupAvgText:SetText(comp .. "   |cffffd100Avg iLvl:|r |cff888888-|r")
         end
     end
 end
@@ -887,9 +1012,9 @@ function TG:ReportGroupToChat()
         end
         if s ~= p then SendChatMessage(s, chan) end
     end
-    if #noFlask == 0 and #noFood == 0 then SendChatMessage("[TwinGear] Raid Check: Everyone has Flask & Food!", chan); return end
-    if #noFlask > 0 then SendSafe("[TwinGear] Missing Flask: ", noFlask) end
-    if #noFood > 0 then SendSafe("[TwinGear] Missing Food: ", noFood) end
+    if #noFlask == 0 and #noFood == 0 then SendChatMessage("Raid Check: Everyone has Flask & Food!", chan); return end
+    if #noFlask > 0 then SendSafe("Missing Flask: ", noFlask) end
+    if #noFood > 0 then SendSafe("Missing Food: ", noFood) end
 end
 
 local inspHook = CreateFrame("Frame")
@@ -953,7 +1078,7 @@ function TG:InitMinimap()
 
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.2.7")
+        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.2.8")
         GameTooltip:AddLine("|cffccccccLeft-Click:|r Toggle Window", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccRight-Click:|r Scan Group / Raid", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccDrag:|r Move Icon", 1, 1, 1)
@@ -987,37 +1112,109 @@ function TG:BuildPage4(f)
     if f.Page4 then return end
     local p4 = CreateFrame("Frame", nil, f); p4:SetAllPoints(); p4:Hide()
     f.Page4 = p4
+
+    local function AddGoldLine(yOff)
+        local ln = p4:CreateTexture(nil, "OVERLAY")
+        ln:SetTexture(0.82, 0.65, 0.28, 0.35)
+        ln:SetSize(684, 1)
+        ln:SetPoint("TOPLEFT", p4, "TOPLEFT", 28, yOff)
+        return ln
+    end
+
     p4.Title = p4:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    p4.Title:SetPoint("TOPLEFT", 22, -46); p4.Title:SetWidth(580); p4.Title:SetJustifyH("LEFT")
+    p4.Title:SetPoint("TOPLEFT", 28, -46); p4.Title:SetWidth(684); p4.Title:SetJustifyH("LEFT")
+    AddGoldLine(-62)
+
     p4.Curr = p4:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    p4.Curr:SetPoint("TOPLEFT", 22, -68); p4.Curr:SetWidth(605); p4.Curr:SetJustifyH("LEFT"); p4.Curr:SetSpacing(5)
+    p4.Curr:SetPoint("TOPLEFT", 28, -68); p4.Curr:SetWidth(684); p4.Curr:SetJustifyH("LEFT"); p4.Curr:SetSpacing(5)
+
+    p4.WBTitle = p4:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    p4.WBTitle:SetPoint("TOPLEFT", 28, -108); p4.WBTitle:SetWidth(684); p4.WBTitle:SetJustifyH("LEFT")
+    p4.WBTitle:SetText("|cffffd100Weekly World Bosses & Bonus Rolls|r")
+    AddGoldLine(-124)
+
     p4.WBHeader = p4:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    p4.WBHeader:SetPoint("TOPLEFT", 22, -118); p4.WBHeader:SetWidth(605); p4.WBHeader:SetJustifyH("LEFT"); p4.WBHeader:SetSpacing(4)
+    p4.WBHeader:SetPoint("TOPLEFT", 28, -130); p4.WBHeader:SetWidth(684); p4.WBHeader:SetJustifyH("LEFT"); p4.WBHeader:SetSpacing(4)
+
+    p4.AltTitle = p4:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    p4.AltTitle:SetPoint("TOPLEFT", 28, -158); p4.AltTitle:SetWidth(684); p4.AltTitle:SetJustifyH("LEFT")
+    p4.AltTitle:SetText("|cffffd100Account Characters (Sorted by iLvl)|r")
+    AddGoldLine(-174)
+
+    -- Zlate zahlavi sloupcu pro alty (1:1 styl jako Group Scan)
+    local altCols = {
+        { "Character / Spec", "LEFT", 28, 210 },
+        { "Item Level", "LEFT", 246, 70 },
+        { "Bosses / Seals", "LEFT", 322, 115 },
+        { "Raid Progress", "LEFT", 442, 95 },
+        { "Professions & Daily CDs", "RIGHT", -28, 195 },
+    }
+    for _, col in ipairs(altCols) do
+        local fs = p4:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        if col[2] == "LEFT" then
+            fs:SetPoint("TOPLEFT", p4, "TOPLEFT", col[3], -178)
+        else
+            fs:SetPoint("TOPRIGHT", p4, "TOPRIGHT", col[3], -178)
+        end
+        fs:SetWidth(col[4]); fs:SetJustifyH(col[2])
+        fs:SetText("|cffffd100" .. col[1] .. "|r")
+    end
+    AddGoldLine(-193)
+
     local aScroll = CreateFrame("ScrollFrame", nil, p4)
-    aScroll:SetSize(608, 225); aScroll:SetPoint("TOPLEFT", 20, -172); aScroll:EnableMouseWheel(true)
-    local aChild = CreateFrame("Frame", nil, aScroll); aChild:SetSize(605, 800)
+    aScroll:SetSize(684, 212); aScroll:SetPoint("TOPLEFT", 28, -198); aScroll:EnableMouseWheel(true)
+    local aChild = CreateFrame("Frame", nil, aScroll); aChild:SetSize(684, 1100)
     aScroll:SetScrollChild(aChild)
+    p4.AltRows = {}
+    for i = 1, 50 do
+        local row = CreateFrame("Frame", nil, aChild)
+        row:SetSize(684, 20)
+        row:SetPoint("TOPLEFT", aChild, "TOPLEFT", 0, -((i - 1) * 21))
+        row:EnableMouse(true)
+        local hBar = row:CreateTexture(nil, "OVERLAY")
+        hBar:SetTexture(1.0, 0.82, 0.25, 0.80)
+        hBar:SetSize(684, 1)
+        hBar:SetPoint("BOTTOMLEFT", row, "BOTTOMLEFT", 0, 0)
+        hBar:Hide()
+        row:SetScript("OnEnter", function() hBar:Hide() end)
+        row:SetScript("OnLeave", function() hBar:Hide() end)
+
+        row.c1 = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.c1:SetPoint("LEFT", 0, 0); row.c1:SetWidth(210); row.c1:SetJustifyH("LEFT")
+        row.c2 = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.c2:SetPoint("LEFT", 218, 0); row.c2:SetWidth(70); row.c2:SetJustifyH("LEFT")
+        row.c3 = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.c3:SetPoint("LEFT", 294, 0); row.c3:SetWidth(115); row.c3:SetJustifyH("LEFT")
+        row.c4 = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.c4:SetPoint("LEFT", 414, 0); row.c4:SetWidth(95); row.c4:SetJustifyH("LEFT")
+        row.c5 = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.c5:SetPoint("RIGHT", 0, 0); row.c5:SetWidth(195); row.c5:SetJustifyH("RIGHT")
+        p4.AltRows[i] = row
+    end
+    p4.AltChild = aChild
     aScroll:SetScript("OnMouseWheel", function(self, delta)
-        local maxS = math.max(0, (p4.Alts:GetStringHeight() or 200) - 210)
+        local maxS = math.max(0, (p4.AltContentHeight or 212) - 212)
         self:SetVerticalScroll(math.max(0, math.min(maxS, self:GetVerticalScroll() - (delta * 30))))
     end)
-    p4.Alts = aChild:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    p4.Alts:SetPoint("TOPLEFT", 2, -2); p4.Alts:SetWidth(600); p4.Alts:SetJustifyH("LEFT"); p4.Alts:SetSpacing(7)
+
     local h4 = p4:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    h4:SetPoint("BOTTOMLEFT", p4, "BOTTOMLEFT", 22, 47)
-    h4:SetText("|cff888888Supports up to 50 account alts (Use mouse wheel to scroll)|r")
+    h4:SetPoint("BOTTOMLEFT", p4, "BOTTOMLEFT", 28, 55)
+    h4:SetText("|cff888888Supports up to 50 account alts (Scroll with mouse wheel)|r")
 
     local confirmDlg = CreateFrame("Frame", nil, f)
-    confirmDlg:SetSize(330, 108)
+    f.ConfirmDlg = confirmDlg
+    confirmDlg:SetSize(340, 114)
     confirmDlg:SetPoint("CENTER", f, "CENTER", 0, 0)
     confirmDlg:SetFrameStrata("FULLSCREEN_DIALOG")
     confirmDlg:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border",
-        tile = true, tileSize = 16, edgeSize = 14,
-        insets = { left = 4, right = 4, top = 4, bottom = 4 }
+        bgFile = "Interface\\ChatFrame\\ChatFrameBackground",
+        edgeFile = "Interface\\ChatFrame\\ChatFrameBackground",
+        tile = false,
+        edgeSize = 1,
+        insets = { left = 1, right = 1, top = 1, bottom = 1 },
     })
-    confirmDlg:SetBackdropColor(0.05, 0.06, 0.09, 0.98)
+    confirmDlg:SetBackdropColor(0.06, 0.07, 0.11, 0.98)
+    confirmDlg:SetBackdropBorderColor(0.82, 0.65, 0.28, 0.95)
+    local texPath = "Interface\\AddOns\\TwinGear\\Textures\\TG_ModernCorner"
+    local t1 = confirmDlg:CreateTexture(nil, "OVERLAY", nil, 4); t1:SetTexture(texPath); t1:SetTexCoord(0, 1, 0, 1); t1:SetSize(28, 28); t1:SetPoint("TOPLEFT", -3, 3); t1:SetVertexColor(1, 0.85, 0.45, 1)
+    local t2 = confirmDlg:CreateTexture(nil, "OVERLAY", nil, 4); t2:SetTexture(texPath); t2:SetTexCoord(1, 0, 0, 1); t2:SetSize(28, 28); t2:SetPoint("TOPRIGHT", 3, 3); t2:SetVertexColor(1, 0.85, 0.45, 1)
+    local t3 = confirmDlg:CreateTexture(nil, "OVERLAY", nil, 4); t3:SetTexture(texPath); t3:SetTexCoord(0, 1, 1, 0); t3:SetSize(28, 28); t3:SetPoint("BOTTOMLEFT", -3, -3); t3:SetVertexColor(1, 0.85, 0.45, 1)
+    local t4 = confirmDlg:CreateTexture(nil, "OVERLAY", nil, 4); t4:SetTexture(texPath); t4:SetTexCoord(1, 0, 1, 0); t4:SetSize(28, 28); t4:SetPoint("BOTTOMRIGHT", 3, -3); t4:SetVertexColor(1, 0.85, 0.45, 1)
     confirmDlg:EnableMouse(true)
     confirmDlg:SetMovable(true)
     confirmDlg:SetClampedToScreen(true)
@@ -1039,9 +1236,14 @@ function TG:BuildPage4(f)
     noBtn:SetSize(96, 22); noBtn:SetPoint("BOTTOMLEFT", confirmDlg, "BOTTOM", 8, 14); noBtn:SetText(NO)
     noBtn:SetScript("OnClick", function() confirmDlg:Hide() end)
     local clrAlts = CreateFrame("Button", nil, p4, "UIPanelButtonTemplate")
-    clrAlts:SetSize(92, 20)
-    clrAlts:SetPoint("BOTTOMRIGHT", p4, "BOTTOMRIGHT", -22, 34)
+    clrAlts:SetSize(76, 22)
+    clrAlts:SetPoint("BOTTOMRIGHT", p4, "BOTTOMRIGHT", -28, 54)
+    clrAlts.SetPoint = function() end
+    clrAlts.ClearAllPoints = function() end
+    clrAlts:SetNormalFontObject("GameFontNormalSmall")
     clrAlts:SetText("Clear Alts")
+    local cFs = clrAlts:GetFontString()
+    if cFs then cFs:SetFontObject("GameFontNormalSmall"); cFs:ClearAllPoints(); cFs:SetPoint("CENTER", 0, 0) end
     clrAlts:SetScript("OnClick", function() confirmDlg:Show() end)
 end
 
@@ -1051,26 +1253,71 @@ function TG:RefreshPage4()
     TG:BuildPage4(f)
     if TG.CurrentData and TG.CurrentData.isSelf and TG.SaveCurrentAlt then TG:SaveCurrentAlt(TG.CurrentData) end
     local p4 = f.Page4
-    p4.Title:SetText("|cffffd100" .. TG:L("CURR_TITLE") .. "|r")
+    p4.Title:SetText("|cffffd100Currencies & Secondary Professions|r")
     local cParts = {}
     for _, item in ipairs(TG.GetMyCurrencies and TG:GetMyCurrencies() or {}) do
         local name, col, extraVal = item.label, "|cffaaaaaa", ""
-        if item.id == 777 then name = "Timeless Coins"; col = "|cff00e676"
+        if item.id == 777 then name = "Timeless"; col = "|cff00e676"
         elseif item.id == 396 then
             name = "Valor"; col = "|cffffd100"
             local wkCur = (item.wk and item.wk > 1000) and math.floor(item.wk / 100) or (item.wk or 0)
             local wkCap = (item.wkMax and item.wkMax > 1000) and math.floor(item.wkMax / 100) or ((item.wkMax and item.wkMax > 0) and item.wkMax or 1000)
             extraVal = string.format(" |cff999999(%d/%d)|r", wkCur, wkCap)
         elseif item.id == 395 then name = "Justice"; col = "|cff33aaff"
-        elseif item.id == 776 then name = "Warforged Seal"; col = "|cffa335ee"
+        elseif item.id == 776 then name = "Seals"; col = "|cffa335ee"
         elseif item.id == 738 then
-            name = "Lesser Charm"; col = "|cff00ccff"
-            if (UnitLevel("player") or 0) >= 90 and not (IsQuestFlaggedCompleted(33133) or IsQuestFlaggedCompleted(33134)) then extraVal = (item.amount >= 50) and " |cff00ff00(50+ OK)|r" or " |cffffaa00(/50)|r" end
+            name = "Charms"; col = "|cff00ccff"
+            if (UnitLevel("player") or 0) >= 90 and not (IsQuestFlaggedCompleted(33133) or IsQuestFlaggedCompleted(33134)) then extraVal = (item.amount >= 50) and " |cff00ff00(OK)|r" or " |cffffaa00(/50)|r" end
         end
         table.insert(cParts, col .. name .. ":|r |cffffffff" .. item.amount .. "|r" .. extraVal)
     end
+    -- Pridani Mogu Rune of Fate (752) a Elder Charm (697), pokud je postava ma
+    if GetCurrencyInfo then
+        local _, moguCur = GetCurrencyInfo(752)
+        if moguCur and moguCur > 0 then
+            table.insert(cParts, "|cffcc66ffMogu Rune:|r |cffffffff" .. tostring(moguCur) .. "|r")
+        end
+        local _, elderCur = GetCurrencyInfo(697)
+        if elderCur and elderCur > 0 then
+            table.insert(cParts, "|cffffcc00Elder Charm:|r |cffffffff" .. tostring(elderCur) .. "|r")
+        end
+        local _, bloodyCur = GetCurrencyInfo(789)
+        if bloodyCur and bloodyCur > 0 then
+            table.insert(cParts, "|cffff4444Bloody Coin:|r |cffffffff" .. tostring(bloodyCur) .. "|r")
+        end
+    end
+    -- Pridani PvP men (Honor + Conquest s tydennim capem) pro kompletni prehled
+    if GetCurrencyInfo then
+        local _, honCur = GetCurrencyInfo(392)
+        local _, conqCur, _, conqWk, conqMax = GetCurrencyInfo(390)
+        if honCur ~= nil then
+            table.insert(cParts, "|cff66d9ffHonor:|r |cffffffff" .. tostring(honCur) .. "|r")
+        end
+        if conqCur ~= nil then
+            if (UnitLevel("player") or 90) >= 90 then
+                local cWk = (conqWk and conqWk > 10000) and math.floor(conqWk / 100) or (conqWk or 0)
+                local cMx = (conqMax and conqMax > 10000) and math.floor(conqMax / 100) or ((conqMax and conqMax >= 1800) and conqMax or 2200)
+                table.insert(cParts, string.format("|cffffae42Conquest:|r |cffffffff%d|r |cff999999(%d/%d)|r", conqCur, cWk, cMx))
+            else
+                table.insert(cParts, string.format("|cffffae42Conquest:|r |cffffffff%d|r", conqCur))
+            end
+        end
+    end
     local secP = TG:GetSecondaryProfsString()
-    p4.Curr:SetText(table.concat(cParts, " |cff555555 • |r ") .. (secP and ("\n|cff888888Secondary:|r " .. secP) or ""))
+    if secP and secP ~= "" and secP ~= "None" then
+        local cleanSec = secP:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+        local sCols = { ["Cooking"] = "|cffffae42", ["Fishing"] = "|cff33aaff", ["Archaeology"] = "|cffa335ee", ["First Aid"] = "|cff00e676" }
+        local sParts = {}
+        for n, c, m in string.gmatch(cleanSec, "([A-Za-z ]+):%s*(%d+)/(%d+)") do
+            n = strtrim(n)
+            local nCol = sCols[n] or "|cffffd100"
+            local vCol = (tonumber(c) == tonumber(m) and tonumber(m) >= 600) and "|cff00ff00" or "|cffffffff"
+            table.insert(sParts, string.format("%s%s:|r %s%s|r|cff888888/%s|r", nCol, n, vCol, c, m))
+        end
+        secP = table.concat(sParts, " |cff555555•|r ")
+    end
+    p4.Curr:SetText(table.concat(cParts, " |cff555555•|r ") .. (secP and ("\n|cffffd100Secondary Profs:|r  " .. secP) or ""))
+
     local wbParts = {}
     for _, w in ipairs(TG.GetMyWorldBosses and TG:GetMyWorldBosses() or {}) do
         table.insert(wbParts, "|cffcccccc" .. w.name .. ":|r " .. (w.killed and "|cffff4444Killed|r" or "|cff00ff00Open|r"))
@@ -1078,44 +1325,70 @@ function TG:RefreshPage4()
     if #wbParts > 0 then
         local sealOk, _, cloakOk = false, false, false
         if TG.GetWeeklyExtras then sealOk, _, cloakOk = TG:GetWeeklyExtras() end
-        p4.WBHeader:SetText("|cffffd100" .. TG:L("WB_TITLE") .. "|r " .. table.concat(wbParts, "|cff555555 • |r") .. string.format(" |cff555555 • |r |cffccccccBonus Roll:|r %s |cff555555 • |r |cffccccccOrdos:|r %s", sealOk and "|cff00ff00Done|r" or "|cffffaa00Open|r", cloakOk and "|cffff8000Unlocked|r" or "|cff777777No Cloak|r"))
+        local wbLine = table.concat(wbParts, " |cff555555•|r ")
+        wbLine = wbLine:gsub("Sha of Anger", "Sha")
+        if not cloakOk then
+            wbLine = string.gsub(wbLine, "(|cffccccccOrdos:|r )[^|]+|r", "%1|cff777777No Cloak|r")
+        end
+        p4.WBHeader:SetText(wbLine .. string.format(" |cff555555•|r |cffccccccRoll:|r %s", sealOk and "|cff00ff00Done|r" or "|cffffaa00Open|r"))
     end
-    local lines, altList = { "|cff00e676" .. TG:L("ALT_HINT") .. "|r" }, {}
+
+    local altList = {}
     for _, a in pairs((TwinGearDB and TwinGearDB.alts) or {}) do table.insert(altList, a) end
     table.sort(altList, function(x, y) return (x.ilvl or 0) > (y.ilvl or 0) end)
-    for _, a in ipairs(altList) do
-        local tok = a.classToken or string.upper(string.match(a.spec or "", "(%S+)$") or "WARRIOR")
-        if tok == "KNIGHT" then tok = "DEATHKNIGHT" end
-        local cc = (RAID_CLASS_COLORS and rawget(RAID_CLASS_COLORS, tok)) or { r = 1, g = 0.82, b = 0 }
-        local ilvl = a.ilvl or 0
-        local iCol = (ilvl >= 550 and "|cffff8000") or (ilvl >= 510 and "|cffa335ee") or (ilvl >= 460 and "|cff0070dd") or "|cff1eff00"
-        local wbs = 0; for _, w in ipairs(a.wb or {}) do if w.killed then wbs = wbs + 1 end end
-        local pMap = { Engineering="Eng", Tailoring="Tailor", Inscription="Insc", Leatherworking="LW", Blacksmithing="BS", Jewelcrafting="JC", Enchanting="Ench", Alchemy="Alch", Herbalism="Herb", Mining="Mine", Skinning="Skin" }
-        local pr = {}; for _, x in ipairs(a.profs or {}) do local sk = string.match(x.skill or "", "^(%d+)") or x.skill; table.insert(pr, "|cffcccccc" .. (pMap[x.name] or string.sub(x.name, 1, 4)) .. "|r |cffffd100" .. sk .. "|r") end
-        local sealStr = ""
-        if a.seals ~= nil then
-            local sCol = a.seals > 0 and "|cffa335ee" or "|cffff4444"
-            sealStr = string.format("|cff555555 • |rSeals: %s%d|r", sCol, a.seals)
+
+    local pMap = { Engineering="Eng", Tailoring="Tailor", Inscription="Insc", Leatherworking="LW", Blacksmithing="BS", Jewelcrafting="JC", Enchanting="Ench", Alchemy="Alch", Herbalism="Herb", Mining="Mine", Skinning="Skin" }
+    for i = 1, 50 do
+        local row = p4.AltRows[i]
+        local a = altList[i]
+        if row and a then
+            row:Show()
+            local tok = a.classToken or string.upper(string.match(a.spec or "", "(%S+)$") or "WARRIOR")
+            if tok == "KNIGHT" then tok = "DEATHKNIGHT" end
+            local cc = (RAID_CLASS_COLORS and rawget(RAID_CLASS_COLORS, tok)) or { r = 1, g = 0.82, b = 0 }
+            local ilvl = a.ilvl or 0
+            local iCol = TG.GetIlvlColor(ilvl)
+            local shortSpec = string.match(a.spec or "", "^(%S+)") or (a.spec or "")
+
+            row.c1:SetText(string.format("|cff888888%d.|r |cff%02x%02x%02x%s|r |cff999999(%s, %d)|r", i, cc.r*255, cc.g*255, cc.b*255, a.name or "?", shortSpec, a.level or 90))
+            row.c2:SetText(iCol .. tostring(ilvl) .. " iLvl|r")
+
+            local wbs = 0; for _, w in ipairs(a.wb or {}) do if w.killed then wbs = wbs + 1 end end
+            local sealTxt = ""
+            if a.seals ~= nil then
+                local sCol = a.seals > 0 and "|cffa335ee" or "|cffff4444"
+                sealTxt = string.format(" |cff555555•|r %s%d Seals|r", sCol, a.seals)
+            end
+            row.c3:SetText(string.format("WB: %s%d/6|r%s", (wbs >= 6) and "|cffff4444" or "|cff00ff00", wbs, sealTxt))
+
+            local rStr = a.raid or "SoO 0/14"
+            local rDisp = "|cff33aaff" .. rStr .. "|r"
+            if rStr == "SoO 0/14" or rStr == "Lvl <90" then
+                rDisp = "|cff888888" .. rStr .. "|r"
+            elseif string.find(rStr, " HC", 1, true) then
+                rDisp = "|cff33aaff" .. string.gsub(rStr, " HC$", "|r |cffff8000HC|r")
+            elseif string.find(rStr, " Flex", 1, true) then
+                rDisp = "|cff33aaff" .. string.gsub(rStr, " Flex$", "|r |cff0099ffFlex|r")
+            elseif string.find(rStr, " LFR", 1, true) then
+                rDisp = "|cff33aaff" .. string.gsub(rStr, " LFR$", "|r |cff1eff00LFR|r")
+            elseif string.match(rStr, "^SoO %d+/14$") then
+                rDisp = "|cff33aaff" .. rStr .. "|r |cffa335eeN|r"
+            end
+            row.c4:SetText(rDisp)
+
+            local pr = {}
+            for _, x in ipairs(a.profs or {}) do
+                local sk = string.match(x.skill or "", "^(%d+)") or x.skill
+                table.insert(pr, "|cffcccccc" .. (pMap[x.name] or string.sub(x.name, 1, 4)) .. "|r |cffffd100" .. sk .. "|r")
+            end
+            local cdStr = (a.cds and #a.cds > 0) and (" |cff00ff00[" .. table.concat(a.cds, ", ") .. "]|r") or ""
+            row.c5:SetText((#pr > 0 and table.concat(pr, ", ") or "|cff777777No Profs|r") .. cdStr)
+        elseif row then
+            row:Hide()
         end
-        local rStr = a.raid or "SoO 0/14"
-        local rDisp = "|cff33aaff" .. rStr .. "|r"
-        if rStr == "SoO 0/14" or rStr == "Lvl <90" then
-            rDisp = "|cff888888" .. rStr .. "|r"
-        elseif string.find(rStr, " HC", 1, true) then
-            rDisp = "|cff33aaff" .. string.gsub(rStr, " HC$", "|r |cffff8000HC|r")
-        elseif string.find(rStr, " Flex", 1, true) then
-            rDisp = "|cff33aaff" .. string.gsub(rStr, " Flex$", "|r |cff0099ffFlex|r")
-        elseif string.find(rStr, " LFR", 1, true) then
-            rDisp = "|cff33aaff" .. string.gsub(rStr, " LFR$", "|r |cff1eff00LFR|r")
-        elseif string.match(rStr, "^SoO %d+/14$") then
-            rDisp = "|cff33aaff" .. rStr .. "|r |cffa335eeN|r"
-        end
-        local cdStr = (a.cds and #a.cds > 0) and (" |cff00ff00[" .. table.concat(a.cds, ", ") .. "]|r") or ""
-        table.insert(lines, string.format("• |cff%02x%02x%02x%s|r |cff999999(%s, Lvl %d)|r — iLvl: %s%d|r|cff555555 • |rWB: %s%d/6|r%s|cff555555 • |r%s|cff555555 • |r%s%s",
-            cc.r*255, cc.g*255, cc.b*255, a.name or "?", a.spec or "", a.level or 90, iCol, ilvl, (wbs >= 6) and "|cffff4444" or "|cff00ff00", wbs, sealStr, rDisp, #pr > 0 and table.concat(pr, ", ") or "|cff777777No Profs|r", cdStr))
     end
-    p4.Alts:SetText(table.concat(lines, "\n"))
-    if p4.Alts:GetParent() then p4.Alts:GetParent():SetHeight(math.max(225, (p4.Alts:GetStringHeight() or 200) + 25)) end
+    p4.AltContentHeight = math.max(212, #altList * 21 + 10)
+    if p4.AltChild then p4.AltChild:SetHeight(p4.AltContentHeight) end
 end
 
 local uiInitHook = CreateFrame("Frame")
@@ -1124,7 +1397,7 @@ uiInitHook:SetScript("OnEvent", function()
     if PaperDollFrame and not PaperDollFrame.tgCharBtn then
         local b = CreateFrame("Button", nil, PaperDollFrame)
         b:SetSize(66, 18); b:SetPoint("TOPRIGHT", CharacterFrame, "TOPRIGHT", -34, -4)
-        b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+        b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
         b:SetBackdropColor(0.06, 0.06, 0.08, 0.94); b:SetBackdropBorderColor(0.80, 0.65, 0.22, 0.95)
         local fs = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); fs:SetPoint("CENTER"); fs:SetText("|cffffd100Twin|r|cff00ff00Gear|r")
         b:SetScript("OnClick", function() if TG.Frame and TG.Frame:IsShown() then TG.Frame:Hide() else TG.InspectUnit = "player"; if TG.ScanUnit then TG:ScanUnit("player", true) end; if TG.Frame then TG.Frame:Show(); TG:SwitchTab(1) end end end)
