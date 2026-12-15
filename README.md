@@ -55,7 +55,7 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 
 ---
 
-##📋 Complete Tab-by-Tab Guide
+## 📋 Complete Tab-by-Tab Guide
 
 1. 📊 PvE: Primary and secondary stats, tank avoidance, interactive 3D character preview, and color-coded spec priorities.
 2. ⚔ PvP: Live PvP Power, PvP Resilience, 3% Hit/Exp caps, Arena and RBG stat weights, and hover tooltips explaining rating caps.
