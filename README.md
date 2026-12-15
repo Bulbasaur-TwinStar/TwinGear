@@ -55,14 +55,13 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 
 ---
 
-## 📋 Complete Tab-by-Tab Guide
+📋 Complete Tab-by-Tab Guide
 
-1. **📊 `Summary` (PvE Stat & Breakpoint Advisor):** Primary & secondary stats, Tank mitigation, interactive 3D model, and color-coded spec priority & breakpoint guide.
-2. **🛡️ `Equipment` (16-Slot Audit):** Color-coded item levels (`LFR`–`Heroic Warforged` & `PvP`), item upgrades (`2/2`), tier sets (`T14`–`T16`), Legendary Cloak & Meta Gem checks, plus missing gems, enchants, belt buckles, and profession perks.
-3. **👥 `Group` (5–40 Man Raid & BG Scanner):** Lag-free asynchronous group scanner with role tags (`[Tank]`, `[Heal]`, `[DPS]`), specializations, `[Flask / Food]` check, gear readiness audit, and one-click chat reporting.
-4. **🌟 `Alts` (Account Roster & Weekly Lockouts):** Tracks up to **50 characters** sorted by iLvl, *Valor/Conquest/Justice/Honor* points, *Warforged Seals*, *Lesser Charms*, *Siege of Orgrimmar* lockouts, professions/daily CDs, and weekly World Bosses (*Sha* through *Ordos*).
-5. **⚔️ `PvP` (34-Spec Arena & RBG Suite):** Live `PvP Power`, `PvP Resilience`, `3% Hit/Exp` caps, **Arena** vs. **BG / RBG** mode switcher, **Role Filter**, and PvP trinket set bonus audit.
-6. **ℹ️ `Info` (Commands & Sync Status):** Quick reference for slash commands, keybindings, and automatic P2P version update notifications.
+1. 📊 PvE: Primary and secondary stats, tank avoidance, interactive 3D character preview, and color-coded spec priorities.
+2. ⚔ PvP: Live PvP Power, PvP Resilience, 3% Hit/Exp caps, Arena and RBG stat weights, and hover tooltips explaining rating caps.
+3. 🛡 Equipment: Full 16-slot gear check with item upgrades, tier sets, legendary cloak, meta gem, and missing enchants or sockets.
+4. 👥 Group Scan: Fast 5–40 man raid and battleground scanner showing roles, specs, flask/food buffs, and gear readiness.
+5. 🌟 Alts & Currencies: Account overview for up to 50 characters tracking item levels, currencies, bonus rolls, weekly world bosses, and raid lockouts.
 
 ---
 
