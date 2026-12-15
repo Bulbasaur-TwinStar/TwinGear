@@ -8,7 +8,7 @@ Instead of relying on outdated retail formulas or generic GearScore numbers, Twi
 
 ## ✨ What's New in v2.2.8
 
-- **⚔ Dedicated 34-Spec PvP Tab (PvP.lua):** Tracks live PvP Power, PvP Resilience, 3% Hit/Expertise soft caps, and spell hit caps across all 11 classes and 34 specializations.
+- **⚔ Dedicated 34-Spec PvP Tab (PvP.lua):** Tracks live PvP Power, PvP Resilience, Hit/Expertise soft caps, and spell hit caps across all 11 classes and 34 specializations.
 - **🏟 Arena & RBG Priorities + Guide Tooltips:** Displays side-by-side stat priorities for Arena and RBG, recommended gems/enchants, and interactive hover tooltips explaining cap differences.
 - **🛡 PvP Gear & Rating Audit:** Checks equipped PvP items, CC Break / Proc trinkets, BG food/flasks, Arena/RBG ratings, and Honor/Conquest points.
 - **💬 Smart Mouseover Tooltips & P2P Sync:** Hover over players to view their specialization, equipped iLvl, and live synced stats.
