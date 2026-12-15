@@ -1328,7 +1328,7 @@ function TG:RefreshPage4()
         local wbLine = table.concat(wbParts, " |cff555555•|r ")
         wbLine = wbLine:gsub("Sha of Anger", "Sha")
         if not cloakOk then
-            wbLine = string.gsub(wbLine, "(|cffccccccOrdos:|r )[^|]+|r", "%1|cff777777No Cloak|r")
+            wbLine = string.gsub(wbLine, "(|cffccccccOrdos:|r )|c%x%x%x%x%x%x%x%x[^|]+|r", "%1|cff777777No Cloak|r")
         end
         p4.WBHeader:SetText(wbLine .. string.format(" |cff555555•|r |cffccccccRoll:|r %s", sealOk and "|cff00ff00Done|r" or "|cffffaa00Open|r"))
     end

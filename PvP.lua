@@ -641,10 +641,14 @@ function TG:RefreshPage5(unitOverride)
         table.insert(dynStats, { "Equipped iLvl:", ilvlCol .. tostring(eqIlvl) .. "|r", { { "Equipped Item Level:", ilvlCol .. tostring(eqIlvl) .. "|r" } } })
         local wpnTxt, mhTip, ohTip = "|cffff4444None|r", "|cffff4444Empty|r", "|cff888888None|r"
         local mhLink, ohLink = GetInventoryItemLink(unit, 16), GetInventoryItemLink(unit, 17)
-        if not mhLink and dCur and dCur.items then
+        if dCur and dCur.items then
             for _, it in pairs(dCur.items) do
-                if (it.slot == 16 or it.slotID == 16) and it.link then mhLink = it.link end
-                if (it.slot == 17 or it.slotID == 17) and it.link then ohLink = it.link end
+                if not mhLink and (it.slot == 16 or it.slotID == 16 or it.slotName == "Main Hand") and it.link then mhLink = it.link end
+                if not ohLink and (it.slot == 17 or it.slotID == 17 or it.slotName == "Off Hand") and it.link then ohLink = it.link end
+                if #trinketNames < 2 and (it.slotName == "Trinket 1" or it.slotName == "Trinket 2") and it.link then
+                    local tName = GetItemInfo(it.link) or string.match(it.link, "%[(.-)%]")
+                    if tName then table.insert(trinketNames, tName) end
+                end
             end
         end
         if mhLink then
