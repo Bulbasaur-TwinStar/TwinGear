@@ -8,11 +8,12 @@ Instead of relying on outdated retail formulas or generic GearScore numbers, Twi
 
 ## ✨ What's New in v2.2.8
 
-* **⚔️ Brand-New 34-Spec PvP Suite (`PvP.lua`):** A dedicated **PvP** tab built for all **11 classes and 34 specializations** with exact MoP 5.4.8 PvP combat math (`PvP Power`, `PvP Resilience`, `3% Hit` / `3% Expertise` soft caps, and caster spell hit/penetration rules).
-* **🏟️ Arena vs. BG / RBG Switcher:** Toggle stat priorities, breakpoint targets, and gearing advice between **Arena (2v2 / 3v3)** and **Rated Battlegrounds (RBG / BG)** with one click.
-* **🛡️ Role Filters & PvP Gear Readiness:** Filter players or guides by role (`All`, `DPS`, `Healer`, `Tank`, `Flag Carrier`) and verify PvP trinket set bonuses, PvP item levels, missing gems, and enchants.
-* **💬 Enhanced Smart Mouseover Tooltips:** Hover over any player in the world, sanctuary, raid, or battleground to instantly see their specialization, true equipped iLvl, PvE/PvP readiness, and live P2P synced stats.
-* **🎨 Pixel-Aligned Slate & Gold UI & Auto-Update Alerts:** Symmetrical 6-tab bottom bar (`Summary`, `Equipment`, `Group`, `Alts`, `PvP`, `Info`), precision-aligned columns in `Group` and `Alts`, unified World Boss & Ordos status display, and automatic in-game chat notifications when a newer release is available.
+- **⚔ Dedicated 34-Spec PvP Tab (PvP.lua):** Tracks live PvP Power, PvP Resilience, 3% Hit/Expertise soft caps, and spell hit caps across all 11 classes and 34 specializations.
+- **🏟 Arena & RBG Priorities + Guide Tooltips:** Displays side-by-side stat priorities for Arena and RBG, recommended gems/enchants, and interactive hover tooltips explaining cap differences.
+- **🛡 PvP Gear & Rating Audit:** Checks equipped PvP items, CC Break / Proc trinkets, BG food/flasks, Arena/RBG ratings, and Honor/Conquest points.
+- **💬 Smart Mouseover Tooltips & P2P Sync:** Hover over players to view their specialization, equipped iLvl, and live synced stats.
+- **🎨 Clean 5-Tab Interface:** Easy switching between **PvE**, **PvP**, **Equipment**, **Group Scan**, and **Alts & Currencies**, plus automatic update notices.
+
 
 ---
 
