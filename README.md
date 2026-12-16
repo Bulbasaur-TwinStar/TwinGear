@@ -1,12 +1,17 @@
-# ⚔️ TwinGear v2.3.0 — Complete PvE & PvP Character Analyzer, 34-Spec Stat & Breakpoint Advisor, Smart Tooltips, Raid Scanner & Account Roster (MoP 5.4.8)
+# ⚔️ TwinGear v2.3.1 — Complete PvE & PvP Character Analyzer, 34-Spec Stat & Breakpoint Advisor, Smart Tooltips, Raid Scanner & Account Roster (MoP 5.4.8)
 
-**TwinGear v2.3.0** is an all-in-one PvE & PvP gear auditor, real-time stat & breakpoint advisor, 5–40 man raid/BG scanner, smart mouseover tooltip enhancer, and multi-character account tracker built specifically for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
+**TwinGear v2.3.1** is an all-in-one PvE & PvP gear auditor, real-time stat & breakpoint advisor, 5–40 man raid/BG scanner, smart mouseover tooltip enhancer, and multi-character account tracker built specifically for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
 
 Instead of relying on outdated retail formulas or generic GearScore numbers, TwinGear uses **authentic MoP 5.4.8 combat rating conversions at Level 90**, class- and specialization-specific stat weights, dynamic racial/buff adjustments, and zero-blame peer-to-peer (P2P) synchronization.
 
 ---
 
-## ✨ What's New in v2.3.0
+## ✨ What's New in v2.3.1
+
+- **⚔ Dedicated `Weapon:` Audit Row (PvE & PvP):** Shows weapon type (`Bow`, `Crossbow`, `Gun`, `2H`, `MH / OH`) colored by item level directly beneath Item Level across all inspection modes, including hover weapon tooltips.
+- **💎 PvE / PvP Trinket Breakdown & Color Tooltips:** Displays `2 / 2 (PvE)`, `2 / 2 (PvP)`, or `2 / 2 (1 PvE / 1 PvP)` with item-quality tooltips in both PvE and PvP tabs.
+- **🎯 Role-Accurate PvP Hit Caps & Sync:** Tracks **3.0% (1,020)** PvP Hit for Melee/Hunters and **6.0% (2,040)** for Casters/Healers, with full P2P synced target stats in PvP.
+- **🧍 Centered 3D Models & UI Polish:** Unified 3D model framing across PvE and PvP (including Moonkin Form), plus Group Scan scroll clipping and Alts & Currencies layout fixes.
 
 - **⚔ Dedicated 34-Spec PvP Tab (PvP.lua):** Tracks live PvP Power, PvP Resilience, Hit/Expertise soft caps, and spell hit caps across all 11 classes and 34 specializations.
 - **🏟 Arena & RBG Priorities + Guide Tooltips:** Displays side-by-side stat priorities for Arena and RBG, recommended gems/enchants, and interactive hover tooltips explaining cap differences.
@@ -77,14 +82,14 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 | `/tg reset` | Reset window position and scale to default |
 | `/tgclearalts` | Clear all saved alt characters (or use the `Clear Alts` button in UI) |
 
-- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.3.0`.
+- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.3.1`.
 * **Quick Inspect:** Right-click any player name in chat or unit frames and select **TwinGear Inspect**, or click the integrated button on your Character (`C`) and Inspect frames.
 
 ---
 
 ## 📥 Download & Installation (Windows, Linux & macOS)
 
-1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.0) and download **`TwinGear.zip`** (`v2.3.0`).
+1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.0) and download **`TwinGear.zip`** (`v2.3.1`).
 2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `Textures/`, etc.).
 3. Copy the **`TwinGear`** folder into your `World of Warcraft/Interface/AddOns/` directory.
 4. Restart the game or type `/reload` in chat.
