@@ -1286,8 +1286,10 @@ function TG:BuildPage4(f)
     end
     AddGoldLine(-193)
 
+    AddGoldLine(-378)
     local aScroll = CreateFrame("ScrollFrame", nil, p4)
-    aScroll:SetSize(684, 212); aScroll:SetPoint("TOPLEFT", 28, -198); aScroll:EnableMouseWheel(true)
+    aScroll:SetSize(684, 174); aScroll:SetPoint("TOPLEFT", 28, -198); aScroll:EnableMouseWheel(true)
+    if aScroll.SetClipsChildren then aScroll:SetClipsChildren(true) end
     local aChild = CreateFrame("Frame", nil, aScroll); aChild:SetSize(684, 1100)
     aScroll:SetScrollChild(aChild)
     p4.AltRows = {}
@@ -1313,7 +1315,7 @@ function TG:BuildPage4(f)
     end
     p4.AltChild = aChild
     aScroll:SetScript("OnMouseWheel", function(self, delta)
-        local maxS = math.max(0, (p4.AltContentHeight or 212) - 212)
+        local maxS = math.max(0, (p4.AltContentHeight or 174) - 174)
         self:SetVerticalScroll(math.max(0, math.min(maxS, self:GetVerticalScroll() - (delta * 30))))
     end)
 
@@ -1413,7 +1415,7 @@ function TG:RefreshPage4()
         elseif item.id == 776 then name = "Seals"; col = "|cffa335ee"
         elseif item.id == 738 then
             name = "Charms"; col = "|cff00ccff"
-            if (UnitLevel("player") or 0) >= 90 and not (IsQuestFlaggedCompleted(33133) or IsQuestFlaggedCompleted(33134)) then extraVal = (item.amount >= 50) and " |cff00ff00(OK)|r" or " |cffffaa00(/50)|r" end
+            if (UnitLevel("player") or 0) >= 90 and not (IsQuestFlaggedCompleted(33133) or IsQuestFlaggedCompleted(33134)) then extraVal = (item.amount >= 50) and " |cff00ff00(50+ OK)|r" or string.format(" |cffffaa00(%d/50)|r", item.amount) end
         end
         table.insert(cParts, col .. name .. ":|r |cffffffff" .. item.amount .. "|r" .. extraVal)
     end
@@ -1425,7 +1427,7 @@ function TG:RefreshPage4()
         end
         local _, elderCur = GetCurrencyInfo(697)
         if elderCur and elderCur > 0 then
-            table.insert(cParts, "|cffffcc00Elder Charm:|r |cffffffff" .. tostring(elderCur) .. "|r")
+            table.insert(cParts, "|cffffcc00Elder:|r |cffffffff" .. tostring(elderCur) .. "|r")
         end
         local _, bloodyCur = GetCurrencyInfo(789)
         if bloodyCur and bloodyCur > 0 then
