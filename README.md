@@ -1,12 +1,12 @@
-# ⚔️ TwinGear v2.3.1 — Complete PvE & PvP Character Analyzer, 34-Spec Stat & Breakpoint Advisor, Smart Tooltips, Raid Scanner & Account Roster (MoP 5.4.8)
+# ⚔️ TwinGear v2.3.2 — Complete PvE & PvP Character Analyzer, 34-Spec Stat & Breakpoint Advisor, Smart Tooltips, Raid Scanner & Account Roster (MoP 5.4.8)
 
-**TwinGear v2.3.1** is an all-in-one PvE & PvP gear auditor, real-time stat & breakpoint advisor, 5–40 man raid/BG scanner, smart mouseover tooltip enhancer, and multi-character account tracker built specifically for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
+**TwinGear v2.3.2** is an all-in-one PvE & PvP gear auditor, real-time stat & breakpoint advisor, 5–40 man raid/BG scanner, smart mouseover tooltip enhancer, and multi-character account tracker built specifically for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
 
 Instead of relying on outdated retail formulas or generic GearScore numbers, TwinGear uses **authentic MoP 5.4.8 combat rating conversions at Level 90**, class- and specialization-specific stat weights, dynamic racial/buff adjustments, and zero-blame peer-to-peer (P2P) synchronization.
 
 ---
 
-## ✨ What's New in v2.3.1
+## ✨ What's New in v2.3.2
 
 - **⚔ Dedicated `Weapon:` Audit Row (PvE & PvP):** Shows weapon type (`Bow`, `Crossbow`, `Gun`, `2H`, `MH / OH`) colored by item level directly beneath Item Level across all inspection modes, including hover weapon tooltips.
 - **💎 PvE / PvP Trinket Breakdown & Color Tooltips:** Displays `2 / 2 (PvE)`, `2 / 2 (PvP)`, or `2 / 2 (1 PvE / 1 PvP)` with item-quality tooltips in both PvE and PvP tabs.
@@ -89,7 +89,7 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 
 ## 📥 Download & Installation (Windows, Linux & macOS)
 
-1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.1) and download **`TwinGear.zip`** (`v2.3.1`).
+1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.2) and download **`TwinGear.zip`** (`v2.3.2`).
 2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `Textures/`, etc.).
 3. Copy the **`TwinGear`** folder into your `World of Warcraft/Interface/AddOns/` directory.
 4. Restart the game or type `/reload` in chat.
