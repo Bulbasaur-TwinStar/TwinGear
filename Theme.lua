@@ -1,4 +1,4 @@
--- TwinGear 2.3.1 - Clean Symmetrical Slate & Gold Modern Theme
+-- TwinGear 2.3.2 - Clean Symmetrical Slate & Gold Modern Theme
 local _, TG = ...
 if not TG then return end
 
@@ -246,7 +246,7 @@ local function SkinTheme()
                 badge:Show()
             end
             region:Hide()
-            f.__TG_VerBadge:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cffffffffv2.3.1|r")
+            f.__TG_VerBadge:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cffffffffv2.3.2|r")
             local bFs = f.__TG_VerBadge:GetFontString(); local bw = (bFs and bFs:GetStringWidth() or 86) + 26; f.__TG_VerBadge:SetSize(98, 22); f.__TG_VerBadge:SetNormalFontObject("GameFontNormalSmall"); local vfs = f.__TG_VerBadge:GetFontString(); if vfs then vfs:SetFontObject("GameFontNormalSmall"); vfs:ClearAllPoints(); vfs:SetPoint("CENTER", 0, 0) end
         end
     end

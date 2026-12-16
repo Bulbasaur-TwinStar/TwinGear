@@ -227,7 +227,7 @@ function TG:InitUI()
 
     local ver = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     ver:SetPoint("BOTTOMRIGHT", -14, 16)
-    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.3.1")
+    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.3.2")
     f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
 
     local p1 = CreateFrame("Frame", nil, f)
@@ -643,17 +643,23 @@ function TG:UpdateUI(d)
     end
     local mhL, ohL, mhI, ohI = nil, nil, 0, 0
     for _, it in ipairs(d.items or {}) do
-        if not it.empty and it.slotName == "Main Hand" then mhL, mhI = it.link, it.ilvl or 0 end
-        if not it.empty and it.slotName == "Off Hand" then ohL, ohI = it.link, it.ilvl or 0 end
+        if not it.empty and it.slotName == "Main Hand" then
+            local linkIlvl = it.link and select(4, GetItemInfo(it.link)) or 0
+            mhL, mhI = it.link, math.max(it.ilvl or 0, linkIlvl or 0)
+        end
+        if not it.empty and it.slotName == "Off Hand" then
+            local linkIlvl = it.link and select(4, GetItemInfo(it.link)) or 0
+            ohL, ohI = it.link, math.max(it.ilvl or 0, linkIlvl or 0)
+        end
     end
     local wTxt, mhT, ohT = "|cffff3333None|r", "|cffff3333Empty|r", "|cff888888None|r"
     if mhL or (mhI or 0) > 0 then
         local _, _, _, il1, _, _, sub1, _, loc1 = GetItemInfo(mhL or "")
-        il1 = il1 or mhI or 0
+        il1 = math.max(il1 or 0, mhI or 0)
         mhT = mhL and (mhL .. " |cffffffff(" .. il1 .. ")|r") or ("iLvl " .. il1)
         if ohL or (ohI or 0) > 0 then
             local _, _, _, il2 = GetItemInfo(ohL or "")
-            il2 = il2 or ohI or 0
+            il2 = math.max(il2 or 0, ohI or 0)
             ohT = ohL and (ohL .. " |cffffffff(" .. il2 .. ")|r") or ("iLvl " .. il2)
             wTxt = string.format("%s%d / %d|r", TG.GetIlvlColor(math.max(il1, il2)), il1, il2)
         else
@@ -1266,7 +1272,7 @@ function TG:InitMinimap()
 
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.3.1")
+        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.3.2")
         GameTooltip:AddLine("|cffccccccLeft-Click:|r Toggle Window", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccRight-Click:|r Scan Group / Raid", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccDrag:|r Move Icon", 1, 1, 1)
@@ -1317,17 +1323,17 @@ function TG:BuildPage4(f)
     p4.Curr:SetPoint("TOPLEFT", 28, -68); p4.Curr:SetWidth(684); p4.Curr:SetJustifyH("LEFT"); p4.Curr:SetSpacing(5)
 
     p4.WBTitle = p4:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    p4.WBTitle:SetPoint("TOPLEFT", 28, -108); p4.WBTitle:SetWidth(684); p4.WBTitle:SetJustifyH("LEFT")
+    p4.WBTitle:SetPoint("TOPLEFT", 28, -122); p4.WBTitle:SetWidth(684); p4.WBTitle:SetJustifyH("LEFT")
     p4.WBTitle:SetText("|cffffd100Weekly World Bosses & Bonus Rolls|r")
-    AddGoldLine(-124)
+    AddGoldLine(-138)
 
     p4.WBHeader = p4:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    p4.WBHeader:SetPoint("TOPLEFT", 28, -130); p4.WBHeader:SetWidth(684); p4.WBHeader:SetJustifyH("LEFT"); p4.WBHeader:SetSpacing(4)
+    p4.WBHeader:SetPoint("TOPLEFT", 28, -144); p4.WBHeader:SetWidth(684); p4.WBHeader:SetJustifyH("LEFT"); p4.WBHeader:SetSpacing(4)
 
     p4.AltTitle = p4:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    p4.AltTitle:SetPoint("TOPLEFT", 28, -158); p4.AltTitle:SetWidth(684); p4.AltTitle:SetJustifyH("LEFT")
+    p4.AltTitle:SetPoint("TOPLEFT", 28, -172); p4.AltTitle:SetWidth(684); p4.AltTitle:SetJustifyH("LEFT")
     p4.AltTitle:SetText("|cffffd100Account Characters (Sorted by iLvl)|r")
-    AddGoldLine(-174)
+    AddGoldLine(-188)
 
     -- Zlate zahlavi sloupcu pro alty (1:1 styl jako Group Scan)
     local altCols = {
@@ -1340,18 +1346,18 @@ function TG:BuildPage4(f)
     for _, col in ipairs(altCols) do
         local fs = p4:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         if col[2] == "LEFT" then
-            fs:SetPoint("TOPLEFT", p4, "TOPLEFT", col[3], -178)
+            fs:SetPoint("TOPLEFT", p4, "TOPLEFT", col[3], -192)
         else
-            fs:SetPoint("TOPRIGHT", p4, "TOPRIGHT", col[3], -178)
+            fs:SetPoint("TOPRIGHT", p4, "TOPRIGHT", col[3], -192)
         end
         fs:SetWidth(col[4]); fs:SetJustifyH(col[2])
         fs:SetText("|cffffd100" .. col[1] .. "|r")
     end
-    AddGoldLine(-193)
+    AddGoldLine(-207)
 
     AddGoldLine(-378)
     local aScroll = CreateFrame("ScrollFrame", nil, p4)
-    aScroll:SetSize(684, 174); aScroll:SetPoint("TOPLEFT", 28, -198); aScroll:EnableMouseWheel(true)
+    aScroll:SetSize(684, 160); aScroll:SetPoint("TOPLEFT", 28, -212); aScroll:EnableMouseWheel(true)
     if aScroll.SetClipsChildren then aScroll:SetClipsChildren(true) end
     local aChild = CreateFrame("Frame", nil, aScroll); aChild:SetSize(684, 1100)
     aScroll:SetScrollChild(aChild)
@@ -1378,7 +1384,7 @@ function TG:BuildPage4(f)
     end
     p4.AltChild = aChild
     aScroll:SetScript("OnMouseWheel", function(self, delta)
-        local maxS = math.max(0, (p4.AltContentHeight or 174) - 174)
+        local maxS = math.max(0, (p4.AltContentHeight or 160) - 160)
         self:SetVerticalScroll(math.max(0, math.min(maxS, self:GetVerticalScroll() - (delta * 30))))
     end)
 
@@ -1482,36 +1488,23 @@ function TG:RefreshPage4()
         end
         table.insert(cParts, col .. name .. ":|r |cffffffff" .. item.amount .. "|r" .. extraVal)
     end
-    -- Pridani Mogu Rune of Fate (752) a Elder Charm (697), pokud je postava ma
+    local cParts2 = {}
     if GetCurrencyInfo then
         local _, moguCur = GetCurrencyInfo(752)
-        if moguCur and moguCur > 0 then
-            table.insert(cParts, "|cffcc66ffMogu Rune:|r |cffffffff" .. tostring(moguCur) .. "|r")
-        end
+        table.insert(cParts2, "|cffcc66ffMogu Rune:|r |cffffffff" .. tostring(moguCur or 0) .. "|r")
         local _, elderCur = GetCurrencyInfo(697)
-        if elderCur and elderCur > 0 then
-            table.insert(cParts, "|cffffcc00Elder:|r |cffffffff" .. tostring(elderCur) .. "|r")
-        end
+        table.insert(cParts2, "|cffffcc00Elder Charm:|r |cffffffff" .. tostring(elderCur or 0) .. "|r")
         local _, bloodyCur = GetCurrencyInfo(789)
-        if bloodyCur and bloodyCur > 0 then
-            table.insert(cParts, "|cffff4444Bloody Coin:|r |cffffffff" .. tostring(bloodyCur) .. "|r")
-        end
-    end
-    -- Pridani PvP men (Honor + Conquest s tydennim capem) pro kompletni prehled
-    if GetCurrencyInfo then
+        table.insert(cParts2, "|cffff4444Bloody Coin:|r |cffffffff" .. tostring(bloodyCur or 0) .. "|r")
         local _, honCur = GetCurrencyInfo(392)
+        table.insert(cParts2, "|cff66d9ffHonor:|r |cffffffff" .. tostring(honCur or 0) .. "|r")
         local _, conqCur, _, conqWk, conqMax = GetCurrencyInfo(390)
-        if honCur ~= nil then
-            table.insert(cParts, "|cff66d9ffHonor:|r |cffffffff" .. tostring(honCur) .. "|r")
-        end
-        if conqCur ~= nil then
-            if (UnitLevel("player") or 90) >= 90 then
-                local cWk = (conqWk and conqWk > 10000) and math.floor(conqWk / 100) or (conqWk or 0)
-                local cMx = (conqMax and conqMax > 10000) and math.floor(conqMax / 100) or ((conqMax and conqMax >= 1800) and conqMax or 2200)
-                table.insert(cParts, string.format("|cffffae42Conquest:|r |cffffffff%d|r |cff999999(%d/%d)|r", conqCur, cWk, cMx))
-            else
-                table.insert(cParts, string.format("|cffffae42Conquest:|r |cffffffff%d|r", conqCur))
-            end
+        if (UnitLevel("player") or 90) >= 90 then
+            local cWk = (conqWk and conqWk > 10000) and math.floor(conqWk / 100) or (conqWk or 0)
+            local cMx = (conqMax and conqMax > 10000) and math.floor(conqMax / 100) or ((conqMax and conqMax >= 1800) and conqMax or 2200)
+            table.insert(cParts2, string.format("|cffffae42Conquest:|r |cffffffff%d|r |cff999999(%d/%d)|r", conqCur or 0, cWk, cMx))
+        else
+            table.insert(cParts2, string.format("|cffffae42Conquest:|r |cffffffff%d|r", conqCur or 0))
         end
     end
     local secP = TG:GetSecondaryProfsString()
@@ -1527,7 +1520,9 @@ function TG:RefreshPage4()
         end
         secP = table.concat(sParts, " |cff555555•|r ")
     end
-    p4.Curr:SetText(table.concat(cParts, " |cff555555•|r ") .. (secP and ("\n|cffffd100Secondary Profs:|r  " .. secP) or ""))
+    local line1 = table.concat(cParts, " |cff555555•|r ")
+    local line2 = table.concat(cParts2, " |cff555555•|r ")
+    p4.Curr:SetText(line1 .. "\n" .. line2 .. (secP and ("\n|cffffd100Secondary Profs:|r  " .. secP) or ""))
 
     local wbParts = {}
     for _, w in ipairs(TG.GetMyWorldBosses and TG:GetMyWorldBosses() or {}) do
@@ -1541,7 +1536,7 @@ function TG:RefreshPage4()
         if not cloakOk then
             wbLine = string.gsub(wbLine, "(|cffccccccOrdos:|r )|c%x%x%x%x%x%x%x%x[^|]+|r", "%1|cff777777No Cloak|r")
         end
-        p4.WBHeader:SetText(wbLine .. string.format(" |cff555555•|r |cffccccccRoll:|r %s", sealOk and "|cff00ff00Done|r" or "|cffffaa00Open|r"))
+        p4.WBHeader:SetText(wbLine .. string.format(" |cff555555•|r |cffccccccSeals Quest:|r %s", sealOk and "|cff00ff00Done|r" or "|cffffaa00Open|r"))
     end
 
     local altList = {}

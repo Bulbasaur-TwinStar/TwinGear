@@ -1,4 +1,4 @@
--- TwinGear 2.3.1 - 100% Verified MoP Veins (5.4.8) Caps & Breakpoints
+-- TwinGear 2.3.2 - 100% Verified MoP Veins (5.4.8) Caps & Breakpoints
 local _, TG = ...
 if not TG then return end
 
@@ -21,7 +21,7 @@ local SPEC_CAPS = {
 
     -- Mage
     [62]  = { name = "Arcane Mage", hit = 15.0, bps = { 9762 } },
-    [63]  = { name = "Fire Mage", hit = 15.0, bps = { 3056, 5047, 13163 } },
+    [63]  = { name = "Fire Mage", hit = 15.0, bps = { 3056, 8096, 13163 } },
     [64]  = { name = "Frost Mage", hit = 15.0, bps = { 12490, 14242 } },
 
     -- Monk
@@ -31,7 +31,7 @@ local SPEC_CAPS = {
 
     -- Paladin
     [65]  = { name = "Holy Paladin", bps = { 3506, 7170 } },
-    [66]  = { name = "Prot Paladin", hit = 7.5, exp = 15.0 },
+    [66]  = { name = "Prot Paladin", hit = 7.5, exp = 15.0, bps = { 21250 } },
     [70]  = { name = "Retribution", hit = 7.5, exp = 7.5 },
 
     -- Priest
@@ -394,7 +394,7 @@ local function UpdateSpecBreakpoints()
             if hr >= target then highestIdx = idx end
         end
         local bpListStr = table.concat(adjBps, "/")
-        local bpLabel = (sid == 64) and "Haste (NT BP):" or "Haste BP:"
+        local bpLabel = (sid == 64) and "Haste (NT BP):" or ((sid == 63) and "Haste (LB BP):" or ((sid == 66) and "Haste (50% Cap):" or "Haste BP:"))
         if highestIdx > 0 then
             table.insert(lines, { bpLabel, string.format("|cff00ff00%d|r |cffdcdcdc(%s)|r", hr, bpListStr) })
         else
@@ -403,14 +403,26 @@ local function UpdateSpecBreakpoints()
     end
 
     -- Specificke treti capy jen tam, kde skutece existuji
-    if sid == 64 then
+    if sid == 63 then
+        local hr = GetAccurateHasteRating(d, s)
+        local pyroBps = { 4046, 5177, 9541 }
+        local adjPyro = {}
+        local hitPyro = false
+        for _, bp in ipairs(pyroBps) do
+            local target = (race == "Goblin") and math.floor((bp + 42500) / 1.01 - 42500) or bp
+            table.insert(adjPyro, tostring(target))
+            if hr >= target then hitPyro = true end
+        end
+        local col = hitPyro and "|cff00ff00" or "|cffffaa00"
+        table.insert(lines, { "Pyro/NT BP:", string.format("%s%d|r |cffdcdcdc(%s)|r", col, hr, table.concat(adjPyro, "/")) })
+    elseif sid == 64 then
         table.insert(lines, { "Shatter (24%):", FormatCapDiff(ParsePct(s.crit), 24.0, 600) })
     elseif sid == 250 or sid == 73 then
         table.insert(lines, { "Parry / Dodge:", string.format("|cff00ff00%.1f%%|r / |cffdcdcdc%.1f%%|r", ParsePct(s.parry), ParsePct(s.dodge)) })
     elseif sid == 268 or sid == 269 then
         local hr = GetAccurateHasteRating(d, s)
         table.insert(lines, { "Haste Soft:", string.format("|cff00ff00%d|r |cffdcdcdc(4k-8k)|r", hr) })
-    elseif sid == 66 or sid == 70 then
+    elseif sid == 70 then
         table.insert(lines, { "Haste (GCD):", string.format("|cff00ff00%s|r |cffdcdcdc(50%% Cap)|r", tostring(s.haste or "0%")) })
     elseif sid == 256 then
         table.insert(lines, { "Caps:", "|cffdcdcdcNone (Spirit > Crit)|r" })
