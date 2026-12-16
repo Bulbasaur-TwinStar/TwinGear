@@ -101,9 +101,12 @@ end
 
 local function AdjustModelCamera()
     local f = TG.Frame or _G["TwinGearFrame"]
-    local isCat = (GetShapeshiftFormID and GetShapeshiftFormID() == 1)
+    local formID = GetShapeshiftFormID and GetShapeshiftFormID() or 0
+    local isCat = (formID == 1)
+    local isMoonkin = (formID == 31)
     local catY = (TwinGearDB and TwinGearDB.catOffsetY) or -0.2
-    local px, py = isCat and -0.22 or -0.18, isCat and catY or 0
+    local px = isCat and -0.22 or -0.18
+    local py = isCat and catY or (isMoonkin and 0.11 or 0)
     if f and f.Model then
         f.Model:SetPosition(px, py, -0.04)
         if f.Model.SetPortraitZoom then f.Model:SetPortraitZoom(0) end

@@ -248,7 +248,7 @@ function TG:BuildPage5(f)
     local model = CreateFrame("PlayerModel", nil, p5)
     model:SetSize(236, 342)
     model:SetPoint("TOPLEFT", p5, "TOPLEFT", 252, -46)
-    TG:AttachModelZoom(model)
+    if TG.AttachModelZoom then TG:AttachModelZoom(model) end
     p5.Model = model
 
     local rightBox = CreateSummaryBox(p5, 492, -46, 236, 342)
@@ -324,12 +324,16 @@ function TG:RefreshPage5(unitOverride)
     end
 
     if p5.Model and UnitExists(unit) then
-        p5.Model:ClearModel()
-        p5.Model:SetUnit(unit)
-        if p5.Model.RefreshUnit then p5.Model:RefreshUnit() end
-        if p5.Model.SetPortraitZoom then p5.Model:SetPortraitZoom(0) end
-        p5.Model:SetPosition(p5.Model.__tgZoom or -0.18, 0, p5.Model.__tgZ or -0.04)
-        p5.Model:SetFacing(0)
+        if TG.ApplyUnitModel then
+            TG:ApplyUnitModel(p5.Model, unit)
+        else
+            p5.Model:ClearModel()
+            p5.Model:SetUnit(unit)
+            if p5.Model.RefreshUnit then p5.Model:RefreshUnit() end
+            if p5.Model.SetPortraitZoom then p5.Model:SetPortraitZoom(0) end
+            p5.Model:SetPosition(p5.Model.__tgZoom or -0.18, 0, p5.Model.__tgZ or -0.04)
+            p5.Model:SetFacing(0)
+        end
     end
 
     local lvl = UnitLevel(unit) or 90
@@ -584,7 +588,7 @@ function TG:RefreshPage5(unitOverride)
 
         maxHp = UnitHealthMax(unit) or (st and tonumber(st.hp) or 0)
         mainLabel = isCaster and "Intellect:" or ((class == "ROGUE" or class == "HUNTER" or class == "MONK" or specID == 103 or specID == 104 or specID == 263) and "Agility:" or "Strength:")
-        mainStat = (st and tonumber(st.main)) or 0
+        mainStat = (st and tonumber(st.main or (isCaster and st.int or ((class == "ROGUE" or class == "HUNTER" or class == "MONK" or specID == 103 or specID == 104 or specID == 263) and st.agi or st.str)))) or 0
         ap = (st and tonumber(st.ap)) or 0
         sp = (st and tonumber(st.sp)) or 0
         critPct = src and parsePct(src.crit) or 0
@@ -620,8 +624,8 @@ function TG:RefreshPage5(unitOverride)
 
     table.insert(dynStats, { "PvP Resilience:", string.format("|cff00ff00%.2f%%|r", totalResil), { { "Base Resilience (Lvl 90):", string.format("|cffffffff%.2f%%|r", (lvl >= 90) and 72.0 or 0.0) }, { "Gear Bonus:", string.format("|cff00ff00+%.2f%%|r (%d rating)", resilBonus, resilRating) } } })
 
-    if isSelf or (dCur and dCur.isSynced == 1 and dCur.unit == unit) then
-        local _, staVal = UnitStat("player", 3)
+    if isSelf or (dCur and dCur.isSynced and dCur.unit == unit) then
+        local staVal = isSelf and select(2, UnitStat("player", 3)) or (st and tonumber(st.sta) or 0)
         table.insert(dynStats, { "Health / Stam:", string.format("|cff00ff00%dk|r / |cffffffff%d|r", math.floor(maxHp / 1000 + 0.5), staVal or 0), { { "Max Health:", "|cff00ff00" .. tostring(maxHp) .. "|r" }, { "Stamina:", "|cffffffff" .. tostring(staVal or 0) .. "|r" } } })
         table.insert(dynStats, { mainLabel, "|cff00ff00" .. tostring(mainStat) .. "|r", { { mainLabel, "|cff00ff00" .. tostring(mainStat) .. "|r" } } })
         local pwrLabel = isCaster and "Spell Power:" or ((class == "HUNTER") and "Ranged AP:" or "Attack Power:")
