@@ -89,7 +89,7 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 
 ## 📥 Download & Installation (Windows, Linux & macOS)
 
-1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.0) and download **`TwinGear.zip`** (`v2.3.1`).
+1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.1) and download **`TwinGear.zip`** (`v2.3.1`).
 2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `Textures/`, etc.).
 3. Copy the **`TwinGear`** folder into your `World of Warcraft/Interface/AddOns/` directory.
 4. Restart the game or type `/reload` in chat.
