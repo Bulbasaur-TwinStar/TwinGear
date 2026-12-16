@@ -887,7 +887,7 @@ function TG:RefreshGroupList()
         end
     end
 
-    TG.GroupMaxScroll = math.max(0, (#entries * 24 + 10) - 305)
+    TG.GroupMaxScroll = math.max(0, (#entries * 24 + 10) - 272)
     local roleOrder = { TANK = 1, HEALER = 2, DAMAGER = 3 }
     table.sort(entries, function(a, b)
         if TG.GroupSortMode == "ROLE" then
@@ -929,7 +929,7 @@ function TG:RefreshGroupList()
             for _, reg in ipairs({ sf:GetRegions() }) do if reg:GetObjectType() == "Texture" then reg:Hide() end end
             sf:ClearAllPoints()
             sf:SetPoint("TOPLEFT", TG.Frame.Page3, "TOPLEFT", 28, -112)
-            sf:SetSize(684, 305)
+            sf:SetSize(684, 272)
             if sf.SetClipsChildren then sf:SetClipsChildren(true) end
         end
     end
