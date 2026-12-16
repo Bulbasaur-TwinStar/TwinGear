@@ -13,6 +13,7 @@ Instead of relying on outdated retail formulas or generic GearScore numbers, Twi
 - **🛡 PvP Gear & Rating Audit:** Checks equipped PvP items, CC Break / Proc trinkets, BG food/flasks, Arena/RBG ratings, and Honor/Conquest points.
 - **💬 Smart Mouseover Tooltips & P2P Sync:** Hover over players to view their specialization, equipped iLvl, and live synced stats.
 - **🎨 Clean 5-Tab Interface:** Easy switching between **PvE**, **PvP**, **Equipment**, **Group Scan**, and **Alts & Currencies**, plus automatic update notices.
+- **🔧 Core Data, Localization & Bindings Update:** Refined MoP 5.4.8 stat formulas, class guides, PvP tables, translations, and keybindings (`MoPData.lua`, `SpecGuide.lua`, `Stats.lua`, `PvP.lua`, `Locales.lua`, `Bindings.xml`).
 
 
 ---
@@ -76,7 +77,7 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 | `/tg reset` | Reset window position and scale to default |
 | `/tgclearalts` | Clear all saved alt characters (or use the `Clear Alts` button in UI) |
 
-* **Key Bindings:** Configurable in-game via `Esc` → `Key Bindings` → `TwinGear 2.2.8`.
+- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.3.0`.
 * **Quick Inspect:** Right-click any player name in chat or unit frames and select **TwinGear Inspect**, or click the integrated button on your Character (`C`) and Inspect frames.
 
 ---
