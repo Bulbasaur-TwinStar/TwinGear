@@ -1,4 +1,4 @@
--- TwinGear 2.2.8 - 100% Verified MoP Veins (5.4.8) Caps & Breakpoints
+-- TwinGear 2.3.0 - 100% Verified MoP Veins (5.4.8) Caps & Breakpoints
 local _, TG = ...
 if not TG then return end
 
@@ -112,7 +112,7 @@ local function UpdateSpecBreakpoints()
                 if string.find(lCheck, "Equipped iLvl") then
                     local rClean = (r.R:GetText() or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""); local iv = tonumber(rClean:match("(%d+)")) or 0
                     if iv > 0 then
-                        local iCol = iv >= 600 and "|cffff8000" or (iv >= 476 and "|cffa335ee" or (iv >= 417 and "|cff0070dd" or (iv >= 364 and "|cff1eff00" or "|cffffffff")))
+                        local iCol = TG.GetIlvlColor(iv)
                         r.R:SetText(iCol .. iv .. "|r")
                     end
                 end
@@ -225,7 +225,7 @@ local function UpdateSpecBreakpoints()
                     local rClean = (r.R:GetText() or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
                     local iv = tonumber(rClean:match("(%d+)")) or 0
                     if iv > 0 then
-                        local iCol = iv >= 600 and "|cffff8000" or (iv >= 476 and "|cffa335ee" or (iv >= 417 and "|cff0070dd" or (iv >= 364 and "|cff1eff00" or "|cffffffff")))
+                        local iCol = TG.GetIlvlColor(iv)
                         r.R:SetText(iCol .. iv .. "|r")
                     end
                 end
@@ -323,13 +323,13 @@ local function UpdateSpecBreakpoints()
                     if ilvlStr and curU and maxU then
                         local ilvl = tonumber(ilvlStr) or 0
                         local cU, mU = tonumber(curU) or 0, tonumber(maxU) or 0
-                        local iCol = ilvl >= 600 and "|cffff8000" or (ilvl >= 476 and "|cffa335ee" or (ilvl >= 417 and "|cff0070dd" or (ilvl >= 364 and "|cff1eff00" or "|cffffffff")))
+                        local iCol = TG.GetIlvlColor(ilvl)
                         local uCol = (cU >= mU and mU > 0) and "|cffffd100" or (cU > 0 and "|cff33ddff" or "|cff9d9d9d")
                         reg:SetText(string.format("%s%d|r %s(%d/%d)|r", iCol, ilvl, uCol, cU, mU))
                     elseif plainIlvl then
                         local ilvl = tonumber(plainIlvl) or 0
                         if ilvl >= 60 and ilvl <= 650 then
-                            local iCol = ilvl >= 600 and "|cffff8000" or (ilvl >= 476 and "|cffa335ee" or (ilvl >= 417 and "|cff0070dd" or (ilvl >= 364 and "|cff1eff00" or "|cffffffff")))
+                            local iCol = TG.GetIlvlColor(ilvl)
                             reg:SetText(string.format("%s%d|r", iCol, ilvl))
                         end
                     end

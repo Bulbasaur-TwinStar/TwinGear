@@ -1,12 +1,34 @@
 local _, TG = ...
 function TG.GetIlvlColor(ilvl)
     ilvl = tonumber(ilvl) or 0
-    if ilvl >= 550 then return "|cffff8000"
+    if ilvl >= 566 then return "|cffff8000"
     elseif ilvl >= 522 then return "|cffa335ee"
-    elseif ilvl >= 496 then return "|cff0070dd"
-    else return "|cff00ff00" end
+    elseif ilvl >= 463 then return "|cff0070dd"
+    elseif ilvl >= 410 then return "|cff1eff00"
+    else return "|cff9d9d9d" end
 end
 
+
+local function BindRichTooltip(frame, anchor)
+    if not frame or frame.__richTipBound then return end
+    frame.__richTipBound = true
+    frame:EnableMouse(true)
+    frame:HookScript("OnEnter", function(self)
+        if not self.richTipTitle or not self.richTipLines or #self.richTipLines == 0 then return end
+        GameTooltip:SetOwner(self, anchor or "ANCHOR_RIGHT")
+        GameTooltip:SetFrameStrata("TOOLTIP")
+        GameTooltip:AddLine("|cffffd100" .. self.richTipTitle .. "|r")
+        for _, line in ipairs(self.richTipLines) do
+            if type(line) == "table" then
+                GameTooltip:AddDoubleLine(line[1], line[2], 0.85, 0.85, 0.85, 1, 1, 1)
+            else
+                GameTooltip:AddLine(line, 0.90, 0.90, 0.90, true)
+            end
+        end
+        GameTooltip:Show()
+    end)
+    frame:HookScript("OnLeave", function() GameTooltip:Hide() end)
+end
 
 local function ShortName(name)
     return name and string.match(name, "^([^-]+)") or name
@@ -205,7 +227,7 @@ function TG:InitUI()
 
     local ver = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     ver:SetPoint("BOTTOMRIGHT", -14, 16)
-    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.2.8")
+    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.3.0")
     f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
 
     local p1 = CreateFrame("Frame", nil, f)
@@ -378,8 +400,24 @@ function TG:InitUI()
     local gChild = CreateFrame("Frame", nil, gScroll); gChild:SetSize(610, 485)
     gScroll:SetScrollChild(gChild)
     gScroll:SetScript("OnMouseWheel", function(self, delta)
-        self:SetVerticalScroll(math.max(0, math.min(170, self:GetVerticalScroll() - (delta * 36))))
+        local maxS = math.max(0, (TG.GroupMaxScroll or 665))
+        self:SetVerticalScroll(math.max(0, math.min(maxS, self:GetVerticalScroll() - (delta * 36))))
     end)
+
+    local sortBtn = CreateFrame("Button", nil, p3, "UIPanelButtonTemplate")
+    sortBtn:SetSize(82, 22)
+    sortBtn:SetPoint("LEFT", repBtn, "RIGHT", 6, 0)
+    sortBtn:SetNormalFontObject("GameFontNormalSmall")
+    sortBtn:SetText("Sort: iLvl")
+    local sFs = sortBtn:GetFontString()
+    if sFs then sFs:SetFontObject("GameFontNormalSmall"); sFs:ClearAllPoints(); sFs:SetPoint("CENTER", 0, 0) end
+    TG.GroupSortMode = "ILVL"
+    sortBtn:SetScript("OnClick", function(self)
+        TG.GroupSortMode = (TG.GroupSortMode == "ILVL") and "ROLE" or "ILVL"
+        self:SetText(TG.GroupSortMode == "ILVL" and "Sort: iLvl" or "Sort: Role")
+        TG:RefreshGroupList()
+    end)
+    f.SortGrpBtn = sortBtn
 
     local div = gChild:CreateTexture(nil, "ARTWORK"); div:Hide()
 
@@ -466,14 +504,12 @@ local function BuildStatRows(d)
 
         return {
             { "Health:", s.hp or 0 },
-            { "Equipped iLvl:", TG.GetIlvlColor(d.ilvl) .. tostring(d.ilvl or 0) .. "|r", true },
             { "Weapons (MH/OH):", wepStr, true },
             { "Trinkets:", trkStr, true },
-            { "Gemmed Sockets:", gemStr, true },
-            { "Enchanted Slots:", enchStr, true },
-            { "Valor Upgrades:", upgStr, true },
-            { "PvP Gear:", pvpStr, true },
             { "PvE Readiness:", rdyStr, true },
+            { "", "", true },
+            { "|cff888888Target:|r", "|cff666666No TwinGear|r", true },
+            { "|cff888888Sync:|r", "|cff666666Unavailable|r", true },
         }
     end
 
@@ -611,6 +647,37 @@ function TG:UpdateUI(d)
     if d.missEnchSlots and #d.missEnchSlots > 0 then table.insert(tipL, "|cffff3333Missing Enchants:|r " .. table.concat(d.missEnchSlots, ", ")) end
     ar[5].tipLines = tipL
     ar[6].R:SetText(d.pvp == 0 and "|cff00ff000 (Pure PvE)|r" or ("|cffff3333" .. d.pvp .. " PvP pcs|r"))
+    for idx = 1, 6 do
+        if idx ~= 5 and ar[idx] then BindRichTooltip(ar[idx], "ANCHOR_RIGHT") end
+    end
+    ar[1].richTipTitle = "Equipped Item Level"
+    ar[1].richTipLines = {
+        { "Current Equipped iLvl:", TG.GetIlvlColor(d.ilvl) .. tostring(d.ilvl or 0) .. "|r" },
+        { "SoO Heroic / BiS:", "|cffff8000566+ iLvl|r" },
+        { "ToT / SoO Flex & Normal:", "|cffa335ee522 - 565 iLvl|r" },
+        { "Heroic Dungeons / T14:", "|cff0070dd463 - 521 iLvl|r" },
+    }
+    ar[2].richTipTitle = "Legendary Cloak & Meta Gem"
+    ar[2].richTipLines = {
+        { "Cloak Status:", d.cloak == "None" and "|cff888888Not Equipped|r" or ("|cffff8000" .. tostring(d.cloak) .. "|r") },
+        { "Legendary Meta Gem:", d.hasMeta and "|cff00ff00Active|r" or "|cffff4444Missing|r" },
+        { "Ordos Sanctuary Access:", d.cloak ~= "None" and "|cff00ff00Unlocked|r" or "|cffffaa00Requires Cloak|r" },
+    }
+    ar[3].richTipTitle = "PvE Tier Set Bonuses"
+    ar[3].richTipLines = {
+        { "Active Tier Sets:", #tParts > 0 and table.concat(tParts, "  ") or "|cff888888None|r" },
+        "2-Piece and 4-Piece tier bonuses significantly boost PvE performance.",
+    }
+    ar[4].richTipTitle = "Valor Upgrades & Reforging"
+    ar[4].richTipLines = {
+        { "Valor Upgraded Slots:", string.format("|cff00ff00%d / %d|r", d.upgCur or 0, d.upgMax or 0) },
+        { "Reforged Pieces:", string.format("|cff00ccff%d pieces|r", d.reforged or 0) },
+    }
+    ar[6].richTipTitle = "PvP Gear Check"
+    ar[6].richTipLines = {
+        { "PvP Pieces Equipped:", d.pvp == 0 and "|cff00ff000 (Pure PvE)|r" or ("|cffff3333" .. tostring(d.pvp) .. " pieces|r") },
+        "PvP items sacrifice secondary PvE stats for PvP Power and Resilience.",
+    }
 
     local shortProfMap = {
         ["Engineering"] = "Eng", ["Tailoring"] = "Tailor", ["Inscription"] = "Insc",
@@ -696,14 +763,50 @@ function TG:UpdateUI(d)
             table.insert(stData, entry)
         end
     end
+    local pveStatTips = {
+        ["Melee Hit:"]     = { "Melee Hit Cap (Lvl 93 Boss)", { { "Current Hit:", "%VAL%" }, { "Raid Boss Cap:", "|cffffd1007.50% (2550 Rating)|r" }, "340 Hit Rating = 1% Hit at Level 90." } },
+        ["Spell Hit:"]     = { "Spell Hit Cap (Lvl 93 Boss)", { { "Current Spell Hit:", "%VAL%" }, { "Raid Boss Cap:", "|cffffd10015.00% (5100 Rating)|r" }, "Expertise contributes 1:1 to Spell Hit in MoP." } },
+        ["Expertise:"]     = { "Expertise Cap (Lvl 93 Boss)", { { "Current Expertise:", "%VAL%" }, { "Melee Soft Cap:", "|cffffd1007.50% (2550 Rating)|r" }, { "Tank Hard Cap:", "|cffffaa0015.00% (5100 Rating)|r" } } },
+        ["Haste:"]         = { "Haste & Breakpoints", { { "Current Haste:", "%VAL%" }, { "Conversion (Lvl 90):", "|cffffffff425 Rating = 1% Haste|r" }, "Increases attack/cast speed and DoT/HoT ticks." } },
+        ["Crit:"]          = { "Critical Strike", { { "Current Crit:", "%VAL%" }, { "Conversion (Lvl 90):", "|cffffffff600 Rating = 1% Crit|r" }, "Increases chance for critical hits and heals." } },
+        ["Mastery:"]       = { "Mastery", { { "Current Mastery:", "%VAL%" }, { "Conversion (Lvl 90):", "|cffffffff600 Rating = 1 Mastery pt|r" }, "Scales your spec passive mastery bonus." } },
+        ["Attack Power:"]  = { "Attack Power", { { "Current AP:", "%VAL%" }, "Increases physical melee and ranged damage." } },
+        ["Spell Power:"]   = { "Spell Power", { { "Current SP:", "%VAL%" }, "Increases spell damage and healing output." } },
+        ["Dodge / Parry:"] = { "Tank Avoidance", { { "Dodge / Parry:", "%VAL%" }, { "Conversion (Lvl 90):", "|cffffffff885 Rating = 1%|r" }, "Chance to avoid incoming melee attacks." } },
+        ["Health:"]        = { "Maximum Health", { { "Current Health:", "%VAL%" }, "Total hit points including raid buffs and Stamina." } },
+        ["Equipped iLvl:"] = { "Equipped Item Level", { { "Equipped iLvl:", "%VAL%" }, "Average item level of equipped gear." } },
+    }
     for i, row in ipairs(f.StatRows) do
+        BindRichTooltip(row, "ANCHOR_RIGHT")
         if stData[i] then
             local lbl, val, preColored = unpack(stData[i])
+            local valStr = preColored and tostring(val) or ("|cff00ff00" .. tostring(val) .. "|r")
+            row.L:ClearAllPoints()
+            row.L:SetPoint("LEFT", row, "LEFT", 0, 0)
+            if valStr == "" then
+                row.L:SetWidth(205)
+            else
+                row.L:SetPoint("RIGHT", row.R, "LEFT", -6, 0)
+            end
             row.L:SetText(lbl)
-            row.R:SetText(preColored and tostring(val) or ("|cff00ff00" .. tostring(val) .. "|r"))
+            row.R:SetText(valStr)
+            local tInfo = pveStatTips[lbl]
+            if tInfo then
+                row.richTipTitle = tInfo[1]
+                local linesCopy = {}
+                for _, ln in ipairs(tInfo[2]) do
+                    table.insert(linesCopy, type(ln) == "table" and { ln[1], ln[2] == "%VAL%" and valStr or ln[2] } or ln)
+                end
+                row.richTipLines = linesCopy
+            elseif valStr ~= "" then
+                row.richTipTitle = lbl:gsub(":", "")
+                row.richTipLines = { { "Current Value:", valStr } }
+            else
+                row.richTipTitle = nil
+                row.richTipLines = nil
+            end
         else
-            row.L:SetText("")
-            row.R:SetText("")
+            row.L:SetText(""); row.R:SetText(""); row.richTipTitle = nil; row.richTipLines = nil
         end
     end
 
@@ -716,7 +819,7 @@ function TG:UpdateUI(d)
         sn.Txt:SetJustifyH("LEFT")
         sn.Txt:SetJustifyV("TOP")
         sn:SetScript("OnEnter", function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetFrameStrata("TOOLTIP")
             GameTooltip:AddLine("|cffffd100TwinGear P2P Sync|r")
             GameTooltip:AddLine("• |cff00ccffWith TwinGear:|r Shares 100% exact character stats, raid progression, and Challenge Mode medals.", 0.9, 0.9, 0.9, true)
@@ -779,7 +882,13 @@ function TG:RefreshGroupList()
         end
     end
 
+    TG.GroupMaxScroll = math.max(0, (#entries * 24 + 10) - 305)
+    local roleOrder = { TANK = 1, HEALER = 2, DAMAGER = 3 }
     table.sort(entries, function(a, b)
+        if TG.GroupSortMode == "ROLE" then
+            local rA, rB = roleOrder[a.role] or 9, roleOrder[b.role] or 9
+            if rA ~= rB then return rA < rB end
+        end
         if a.ilvl ~= b.ilvl then return a.ilvl > b.ilvl end
         return (a.name or "") < (b.name or "")
     end)
@@ -816,29 +925,26 @@ function TG:RefreshGroupList()
             sf:ClearAllPoints()
             sf:SetPoint("TOPLEFT", TG.Frame.Page3, "TOPLEFT", 28, -112)
             sf:SetSize(684, 305)
+            if sf.SetClipsChildren then sf:SetClipsChildren(true) end
         end
     end
 
-    -- Zlate zahlavi sloupcu nad tabulkou (vycentrovane a sladene se zbytkem UI)
+    -- Zlate zahlavi sloupcu pevne ukotvene k Page3 (neujizdi pri scrollovani)
     if TG.Frame.Page3 and not TG.Frame.Page3.__colHeaders then
         local p3 = TG.Frame.Page3
-        local r1 = TG.Frame.GroupRows[1]
-        if r1 and not r1.__SpecCol then
-            r1.__SpecCol = r1:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        end
         local cols = {
-            { "Player / Role", "LEFT", r1 and r1.Name or p3, 182 },
-            { "Specialization", "LEFT", r1 and r1.__SpecCol or p3, 95 },
-            { "Consumables", "LEFT", r1 and r1.Sub or p3, 145 },
-            { "Gear & Set Audit", "RIGHT", r1 and r1.Audit or p3, 165 },
-            { "Item Level", "RIGHT", r1 and r1.ILvl or p3, 75 },
+            { "Player / Role",    "LEFT",  28 + 0,   182 },
+            { "Specialization",   "LEFT",  28 + 192, 95  },
+            { "Consumables",      "LEFT",  28 + 294, 145 },
+            { "Gear & Set Audit", "RIGHT", 28 + 596, 165 },
+            { "Item Level",       "RIGHT", 28 + 682, 75  },
         }
         for _, col in ipairs(cols) do
             local fs = p3:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
             if col[2] == "LEFT" then
-                fs:SetPoint("BOTTOMLEFT", col[3], "TOPLEFT", 0, 14)
+                fs:SetPoint("TOPLEFT", p3, "TOPLEFT", col[3], -90)
             else
-                fs:SetPoint("BOTTOMRIGHT", col[3], "TOPRIGHT", 0, 14)
+                fs:SetPoint("TOPRIGHT", p3, "TOPLEFT", col[3], -90)
             end
             fs:SetWidth(col[4])
             fs:SetJustifyH(col[2])
@@ -900,6 +1006,20 @@ function TG:RefreshGroupList()
             r.ILvl:ClearAllPoints();     r.ILvl:SetPoint("RIGHT", r, "RIGHT", 0, 0);  r.ILvl:SetWidth(75); r.ILvl:SetJustifyH("RIGHT")
 
             r.Name:SetText(string.format("|cff888888%d.|r %s%s%s|r", i, rTag, hex, shortName))
+            BindRichTooltip(r, "ANCHOR_RIGHT")
+            r.richTipTitle = hex .. shortName .. "|r"
+            if c and c.ilvl and c.ilvl > 0 then
+                local totalG = (c.missGems or 0) + (c.missBuckle and 1 or 0)
+                r.richTipLines = {
+                    { "Specialization:", "|cffffffff" .. (c.spec ~= "" and c.spec or "Unknown") .. "|r" },
+                    { "Equipped iLvl:", TG.GetIlvlColor(c.ilvl) .. tostring(c.ilvl) .. "|r" },
+                    { "Flask / Food:", (c.hasFlask and "|cff00ff00Flask|r" or "|cffff4444No Flask|r") .. " / " .. (c.hasFood and "|cff00ff00Food|r" or "|cffff4444No Food|r") },
+                    { "Gems & Enchants:", (totalG == 0 and (c.missEnch or 0) == 0) and "|cff00ff00Complete|r" or string.format("|cffff3333-%d Gems, -%d Enchants|r", totalG, c.missEnch or 0) },
+                    "|cff00ccffClick row to inspect full gear in TwinGear|r"
+                }
+            else
+                r.richTipLines = { "Player not yet scanned or out of range.", "|cff00ccffClick row to attempt inspect|r" }
+            end
 
             if c and c.ilvl and c.ilvl > 0 then
                 local fl = c.hasFlask and "|cff00ff00Flask|r" or "|cffff4444No Flask|r"
@@ -1078,7 +1198,7 @@ function TG:InitMinimap()
 
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.2.8")
+        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.3.0")
         GameTooltip:AddLine("|cffccccccLeft-Click:|r Toggle Window", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccRight-Click:|r Scan Group / Raid", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccDrag:|r Move Icon", 1, 1, 1)
@@ -1195,6 +1315,9 @@ function TG:BuildPage4(f)
     local h4 = p4:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     h4:SetPoint("BOTTOMLEFT", p4, "BOTTOMLEFT", 28, 55)
     h4:SetText("|cff888888Supports up to 50 account alts (Scroll with mouse wheel)|r")
+    p4.ResetText = p4:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    p4.ResetText:SetPoint("RIGHT", p4, "BOTTOMRIGHT", -112, 65)
+    p4.ResetText:SetText("")
 
     local confirmDlg = CreateFrame("Frame", nil, f)
     f.ConfirmDlg = confirmDlg
@@ -1247,7 +1370,24 @@ function TG:BuildPage4(f)
     clrAlts:SetScript("OnClick", function() confirmDlg:Show() end)
 end
 
+local function GetWeeklyResetText()
+    local secToDaily = GetQuestResetTime and GetQuestResetTime() or 0
+    if secToDaily <= 0 then return "" end
+    local now = time()
+    local resetTs = now + secToDaily
+    local wday = tonumber(date("%w", resetTs)) or 3
+    local daysUntilWed = (3 - wday + 7) % 7
+    local totalSec = secToDaily + (daysUntilWed * 86400)
+    local d = math.floor(totalSec / 86400)
+    local h = math.floor((totalSec % 86400) / 3600)
+    local m = math.floor((totalSec % 3600) / 60)
+    return string.format("|cff888888Weekly Reset:|r |cffffd100%dd %dh %dm|r", d, h, m)
+end
+
 function TG:RefreshPage4()
+    if TG.Frame and TG.Frame.Page4 and TG.Frame.Page4.ResetText then
+        TG.Frame.Page4.ResetText:SetText(GetWeeklyResetText())
+    end
     if TG.CurrentData and TG.CurrentData.isSelf and TG.SaveCurrentAlt then TG:SaveCurrentAlt(TG.CurrentData) end
     local f = TG.Frame; if not f then return end
     TG:BuildPage4(f)
@@ -1262,7 +1402,8 @@ function TG:RefreshPage4()
             name = "Valor"; col = "|cffffd100"
             local wkCur = (item.wk and item.wk > 1000) and math.floor(item.wk / 100) or (item.wk or 0)
             local wkCap = (item.wkMax and item.wkMax > 1000) and math.floor(item.wkMax / 100) or ((item.wkMax and item.wkMax > 0) and item.wkMax or 1000)
-            extraVal = string.format(" |cff999999(%d/%d)|r", wkCur, wkCap)
+            local isCapped = (wkCap > 0 and wkCur >= wkCap)
+            extraVal = isCapped and string.format(" |cffff4444(%d/%d FULL)|r", wkCur, wkCap) or string.format(" |cff999999(%d/%d)|r", wkCur, wkCap)
         elseif item.id == 395 then name = "Justice"; col = "|cff33aaff"
         elseif item.id == 776 then name = "Seals"; col = "|cffa335ee"
         elseif item.id == 738 then
@@ -1383,6 +1524,21 @@ function TG:RefreshPage4()
             end
             local cdStr = (a.cds and #a.cds > 0) and (" |cff00ff00[" .. table.concat(a.cds, ", ") .. "]|r") or ""
             row.c5:SetText((#pr > 0 and table.concat(pr, ", ") or "|cff777777No Profs|r") .. cdStr)
+            BindRichTooltip(row, "ANCHOR_RIGHT")
+            row.richTipTitle = string.format("|cff%02x%02x%02x%s|r (%s iLvl)", cc.r*255, cc.g*255, cc.b*255, a.name or "?", tostring(ilvl))
+            local altTip = {
+                { "Specialization:", "|cffffffff" .. tostring(a.spec or "Unknown") .. "|r" },
+                { "Warforged Seals:", string.format("|cffa335ee%d|r", a.seals or 0) },
+                { "Raid Lockout:", rDisp },
+                "|cffffd100Weekly World Bosses:|r",
+            }
+            for _, w in ipairs(a.wb or {}) do
+                table.insert(altTip, { "  " .. (w.name or "Boss") .. ":", w.killed and "|cffff4444Defeated|r" or "|cff00ff00Available|r" })
+            end
+            if a.cds and #a.cds > 0 then
+                table.insert(altTip, { "Ready Daily CDs:", "|cff00ff00" .. table.concat(a.cds, ", ") .. "|r" })
+            end
+            row.richTipLines = altTip
         elseif row then
             row:Hide()
         end

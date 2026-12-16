@@ -1,4 +1,4 @@
--- TwinGear 2.2.8 - Clean Symmetrical Slate & Gold Modern Theme
+-- TwinGear 2.3.0 - Clean Symmetrical Slate & Gold Modern Theme
 local _, TG = ...
 if not TG then return end
 
@@ -233,7 +233,7 @@ local function SkinTheme()
 
     if f.GearRows then for _, row in ipairs(f.GearRows) do row:SetWidth(700); CleanRow(row) end end
     for _, region in ipairs({ f:GetRegions() }) do
-        if region:GetObjectType() == "FontString" and (string.find(region:GetText() or "", "2%.2%.6") or string.find(region:GetText() or "", "2%.2%.7") or string.find(region:GetText() or "", "2%.2%.8")) then
+        if region:GetObjectType() == "FontString" and string.find(region:GetText() or "", "v%d+%.%d+%.%d+") then
             if not f.__TG_VerBadge then
                 local badge = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
                 badge:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -24, 13)
@@ -243,7 +243,7 @@ local function SkinTheme()
                 badge:Show()
             end
             region:Hide()
-            f.__TG_VerBadge:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cffffffffv2.2.8|r")
+            f.__TG_VerBadge:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cffffffffv2.3.0|r")
             local bFs = f.__TG_VerBadge:GetFontString(); local bw = (bFs and bFs:GetStringWidth() or 86) + 26; f.__TG_VerBadge:SetSize(98, 22); f.__TG_VerBadge:SetNormalFontObject("GameFontNormalSmall"); local vfs = f.__TG_VerBadge:GetFontString(); if vfs then vfs:SetFontObject("GameFontNormalSmall"); vfs:ClearAllPoints(); vfs:SetPoint("CENTER", 0, 0) end
         end
     end

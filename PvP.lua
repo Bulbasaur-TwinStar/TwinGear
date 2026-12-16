@@ -150,10 +150,11 @@ end
 
 local function GetIlvlColor(ilvl)
     ilvl = tonumber(ilvl) or 0
-    if ilvl >= 550 then return "|cffff8000"
+    if ilvl >= 566 then return "|cffff8000"
     elseif ilvl >= 522 then return "|cffa335ee"
-    elseif ilvl >= 496 then return "|cff0070dd"
-    else return "|cff00ff00" end
+    elseif ilvl >= 463 then return "|cff0070dd"
+    elseif ilvl >= 410 then return "|cff1eff00"
+    else return "|cff9d9d9d" end
 end
 
 local function FormatPvPCap(cur, req, mult, lvl)
@@ -287,7 +288,7 @@ function TG:BuildPage5(f)
     sn.Txt:SetAllPoints()
     sn.Txt:SetJustifyH("LEFT")
     sn:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_LEFT", -8, 0)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT", 8, 0)
         GameTooltip:SetText("TwinGear P2P Sync", 1, 0.82, 0)
         GameTooltip:AddLine("|cff00ccff• With TwinGear:|r Shares 100% exact PvP Power, Resilience, Hit/Expertise caps, and active buffs.", 0.9, 0.9, 0.9, true)
         GameTooltip:AddLine("|cff888888• Without TwinGear:|r Shows verified PvP gear audit, set bonuses & trinket checks only (WoW API hides remote player stats).", 0.9, 0.9, 0.9, true)
@@ -379,9 +380,11 @@ function TG:RefreshPage5(unitOverride)
         { "Trinket Slot 2:", "|cffffffff" .. (trinketNames[2] or "Empty") .. "|r" },
     }
 
+    local hasTrkSet = hasMed and hasProc
     p5.AuditRows[4].R:SetText(hasProc and "|cff00ff00OK|r" or "|cffff4444Missing|r")
     p5.AuditRows[4].tipLines = {
         { "Secondary PvP Trinket:", hasProc and "|cff00ff00Equipped|r" or "|cffffaa00Not Equipped|r" },
+        { "2-Set Trinket Bonus:", hasTrkSet and "|cff00ff00Active (+2600 PvP Power)|r" or "|cffff4444Inactive (Requires 2 PvP Trinkets)|r" },
         { "Recommended:", "|cffffd100Badge of Conquest / Insignia|r" },
     }
 
@@ -638,7 +641,6 @@ function TG:RefreshPage5(unitOverride)
         end
     else
         table.insert(dynStats, { "Health:", "|cff00ff00" .. tostring(maxHp) .. "|r", { { "Max Health:", "|cff00ff00" .. tostring(maxHp) .. "|r" } } })
-        table.insert(dynStats, { "Equipped iLvl:", ilvlCol .. tostring(eqIlvl) .. "|r", { { "Equipped Item Level:", ilvlCol .. tostring(eqIlvl) .. "|r" } } })
         local wpnTxt, mhTip, ohTip = "|cffff4444None|r", "|cffff4444Empty|r", "|cff888888None|r"
         local mhLink, ohLink = GetInventoryItemLink(unit, 16), GetInventoryItemLink(unit, 17)
         if dCur and dCur.items then
@@ -665,12 +667,9 @@ function TG:RefreshPage5(unitOverride)
         end
         table.insert(dynStats, { "Weapons (MH/OH):", wpnTxt, { { "Main Hand:", mhTip }, { "Off Hand:", ohTip } } })
         table.insert(dynStats, { "Trinkets:", string.format("|cff00ff00%d / 2 Equipped|r", #trinketNames), { { "Trinket 1:", "|cffffffff" .. (trinketNames[1] or "Empty") .. "|r" }, { "Trinket 2:", "|cffffffff" .. (trinketNames[2] or "Empty") .. "|r" } } })
-        local sFil, sTot = (dCur and dCur.socFilled) or 0, (dCur and dCur.socTotal) or 0
-        local sCol = (sFil == sTot and sTot > 0) and "|cff00ff00" or "|cffff4444"
-        table.insert(dynStats, { "Gemmed Sockets:", string.format("%s%d / %d|r", sCol, sFil, sTot), { { "Gemmed Sockets:", string.format("%s%d / %d|r", sCol, sFil, sTot) }, { "Meta Gem:", (dCur and dCur.hasMeta) and "|cff00ff00Active|r" or "|cffff4444Missing|r" } } })
-        local eCur, eMax = (dCur and dCur.enchCur) or 0, (dCur and dCur.enchMax) or 0
-        local eCol = (eCur == eMax and eMax > 0) and "|cff00ff00" or "|cffff4444"
-        table.insert(dynStats, { "Enchanted Slots:", string.format("%s%d / %d|r", eCol, eCur, eMax), { { "Enchanted PvP Slots:", string.format("%s%d / %d|r", eCol, eCur, eMax) } } })
+        table.insert(dynStats, { "", "", nil })
+        table.insert(dynStats, { "|cff888888Target:|r", "|cff666666No TwinGear|r", nil })
+        table.insert(dynStats, { "|cff888888Sync:|r", "|cff666666Unavailable|r", nil })
     end
     for i = 1, 8 do
         local row = p5.StatRows[i]
