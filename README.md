@@ -8,6 +8,7 @@ Instead of relying on outdated retail formulas or generic GearScore numbers, Twi
 
 ## ✨ What's New in v2.3.2
 
+- **🐛 Bug Fixes & Stability:** Fixed minor UI issues and updated addon version to v2.3.2
 - **⚔ Dedicated `Weapon:` Audit Row (PvE & PvP):** Shows weapon type (`Bow`, `Crossbow`, `Gun`, `2H`, `MH / OH`) colored by item level directly beneath Item Level across all inspection modes, including hover weapon tooltips.
 - **💎 PvE / PvP Trinket Breakdown & Color Tooltips:** Displays `2 / 2 (PvE)`, `2 / 2 (PvP)`, or `2 / 2 (1 PvE / 1 PvP)` with item-quality tooltips in both PvE and PvP tabs.
 - **🎯 Role-Accurate PvP Hit Caps & Sync:** Tracks **3.0% (1,020)** PvP Hit for Melee/Hunters and **6.0% (2,040)** for Casters/Healers, with full P2P synced target stats in PvP.
@@ -82,7 +83,7 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 | `/tg reset` | Reset window position and scale to default |
 | `/tgclearalts` | Clear all saved alt characters (or use the `Clear Alts` button in UI) |
 
-- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.3.1`.
+- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.3.2`.
 * **Quick Inspect:** Right-click any player name in chat or unit frames and select **TwinGear Inspect**, or click the integrated button on your Character (`C`) and Inspect frames.
 
 ---
