@@ -227,7 +227,7 @@ function TG:InitUI()
 
     local ver = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     ver:SetPoint("BOTTOMRIGHT", -14, 16)
-    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.3.0")
+    ver:SetText("|cffffd100Twin|r|cff00ff00Gear|r v2.3.1")
     f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
 
     local p1 = CreateFrame("Frame", nil, f)
@@ -238,7 +238,8 @@ function TG:InitUI()
     f.AuditRows = {}
     local aLabels = { TG:L("AUD_ILVL"), TG:L("AUD_CLOAK"), TG:L("AUD_SETS"), TG:L("AUD_UPG"), TG:L("AUD_GEMS"), TG:L("AUD_PVP"), TG:L("AUD_PROFS") }
     for i, lbl in ipairs(aLabels) do
-        local r = CreateRow(p1, 20, -55 - ((i == 7 and 6 or i) * 18), 210)
+        local slotIdx = (i == 1) and 1 or (i == 7 and 7 or (i + 1))
+        local r = CreateRow(p1, 20, -55 - (slotIdx * 18), 210)
         r.L:SetText(lbl)
         if i == 5 then
             r:EnableMouse(true)
@@ -480,14 +481,21 @@ local function BuildStatRows(d)
     local lvl = d.level or 90
 
     if not d.isSynced then
-        local mhLvl, ohLvl, is2H = 0, 0, false
-        local trkCount = 0
+        local mhLvl, ohLvl, twoHandTag = 0, 0, nil
+        local trkCount, pveT, pvpT = 0, 0, 0
         for _, it in ipairs(d.items or {}) do
             if not it.empty then
+                if it.slotName == "Trinket 1" or it.slotName == "Trinket 2" then
+                    if it.isPvP or (it.link and (string.find(it.link, "Gladiator", 1, true) or string.find(it.link, "Combatant", 1, true))) then pvpT = pvpT + 1 else pveT = pveT + 1 end
+                end
                 if it.slotName == "Main Hand" then
                     mhLvl = it.ilvl or 0
-                    local loc = it.link and select(9, GetItemInfo(it.link))
-                    is2H = (loc == "INVTYPE_2HWEAPON" or loc == "INVTYPE_RANGED" or loc == "INVTYPE_RANGEDRIGHT")
+                    local _, _, _, _, _, _, subType, _, loc = GetItemInfo(it.link or "")
+                    if loc == "INVTYPE_RANGED" or loc == "INVTYPE_RANGEDRIGHT" then
+                        twoHandTag = (subType == "Bows" and "Bow" or subType == "Crossbows" and "Crossbow" or subType == "Guns" and "Gun" or "Ranged")
+                    elseif loc == "INVTYPE_2HWEAPON" then
+                        twoHandTag = "2H"
+                    end
                 elseif it.slotName == "Off Hand" then
                     ohLvl = it.ilvl or 0
                 elseif it.slotName == "Trinket 1" or it.slotName == "Trinket 2" then
@@ -495,8 +503,11 @@ local function BuildStatRows(d)
                 end
             end
         end
-        local wepStr = (mhLvl > 0) and (is2H and ("2H " .. mhLvl) or (mhLvl .. " / " .. (ohLvl > 0 and ohLvl or "None"))) or "|cffff3333None|r"
-        local trkStr = (trkCount == 2) and "|cff00ff002 / 2 Equipped|r" or ("|cffff3333" .. trkCount .. " / 2 Equipped|r")
+        local maxWep = math.max(mhLvl, ohLvl)
+        local wCol = (maxWep >= 566 and "|cffff8000" or (maxWep >= 522 and "|cffa335ee" or (maxWep >= 463 and "|cff0070dd" or (maxWep >= 410 and "|cff1eff00" or "|cff9d9d9d"))))
+        local wepStr = (mhLvl > 0) and (wCol .. (twoHandTag and (twoHandTag .. " " .. mhLvl) or (mhLvl .. " / " .. (ohLvl > 0 and ohLvl or "None"))) .. "|r") or "|cffff3333None|r"
+        local tTag = (trkCount == 0) and "" or ((pvpT == 0) and " |cff00ff00(PvE)|r" or ((pveT == 0) and " |cff00ccff(PvP)|r" or string.format(" |cffffaa00(%d PvE / %d PvP)|r", pveT, pvpT)))
+        local trkStr = ((trkCount == 2) and "|cff00ff002 / 2|r" or ("|cffff3333" .. trkCount .. " / 2|r")) .. tTag
         local gTot, gFil = d.socTotal or 0, d.socFilled or 0
         local gemStr = (gFil == gTot) and ("|cff00ff00" .. gFil .. " / " .. gTot .. "|r") or ("|cffff3333" .. gFil .. " / " .. gTot .. "|r")
         local eTot, eCur = d.enchMax or 0, d.enchCur or 0
@@ -616,6 +627,42 @@ function TG:UpdateUI(d)
 
     local ar = f.AuditRows
     ar[1].R:SetText(TG.GetIlvlColor(d.ilvl) .. d.ilvl .. "|r")
+    if not f.WeaponRowPvE then
+        local wr = CreateRow(f.Page1, 20, -55 - (2 * 18), 210)
+        wr.L:SetText("Weapon:")
+        wr:EnableMouse(true)
+        wr:SetScript("OnEnter", function(self)
+            if not self.tipLines then return end
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:SetFrameStrata("TOOLTIP")
+            GameTooltip:AddLine("|cffffd100Equipped Weapons|r")
+            for _, ln in ipairs(self.tipLines) do GameTooltip:AddDoubleLine(ln[1], ln[2], 0.85, 0.85, 0.85, 1, 1, 1) end
+            GameTooltip:Show()
+        end)
+        wr:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        f.WeaponRowPvE = wr
+    end
+    local mhL, ohL, mhI, ohI = nil, nil, 0, 0
+    for _, it in ipairs(d.items or {}) do
+        if not it.empty and it.slotName == "Main Hand" then mhL, mhI = it.link, it.ilvl or 0 end
+        if not it.empty and it.slotName == "Off Hand" then ohL, ohI = it.link, it.ilvl or 0 end
+    end
+    local wTxt, mhT, ohT = "|cffff3333None|r", "|cffff3333Empty|r", "|cff888888None|r"
+    if mhL or (mhI or 0) > 0 then
+        local _, _, _, il1, _, _, sub1, _, loc1 = GetItemInfo(mhL or "")
+        il1 = il1 or mhI or 0
+        mhT = mhL and (mhL .. " |cffffffff(" .. il1 .. ")|r") or ("iLvl " .. il1)
+        if ohL or (ohI or 0) > 0 then
+            local _, _, _, il2 = GetItemInfo(ohL or "")
+            il2 = il2 or ohI or 0
+            ohT = ohL and (ohL .. " |cffffffff(" .. il2 .. ")|r") or ("iLvl " .. il2)
+            wTxt = string.format("%s%d / %d|r", TG.GetIlvlColor(math.max(il1, il2)), il1, il2)
+        else
+            local tg = (loc1 == "INVTYPE_RANGED" or loc1 == "INVTYPE_RANGEDRIGHT") and (sub1 == "Bows" and "Bow" or sub1 == "Crossbows" and "Crossbow" or sub1 == "Guns" and "Gun" or "Ranged") or (loc1 == "INVTYPE_2HWEAPON" and "2H" or "MH")
+            wTxt = string.format("%s%s %d|r", TG.GetIlvlColor(il1), tg, il1)
+        end
+    end
+    f.WeaponRowPvE.R:SetText(wTxt)
+    f.WeaponRowPvE.tipLines = { { "Main Hand:", mhT }, { "Off Hand:", ohT } }
     local clk = d.cloak == "None" and ("|cff888888" .. TG:L("NONE") .. "|r") or ("|cffff8000" .. d.cloak .. "|r")
     if d.hasMeta then clk = clk .. " |cff00ff00+Meta|r" end
     ar[2].R:SetText(clk)
@@ -796,7 +843,23 @@ function TG:UpdateUI(d)
             row.L:SetText(lbl)
             row.R:SetText(valStr)
             local tInfo = pveStatTips[lbl]
-            if tInfo then
+            if lbl == "Trinkets:" then
+                local t1, t2 = "|cff888888Empty|r", "|cff888888Empty|r"
+                for _, it in ipairs(d.items or {}) do
+                    if not it.empty and it.slotName == "Trinket 1" then t1 = it.link or ("|cffffffff" .. (it.name or "Equipped") .. "|r") end
+                    if not it.empty and it.slotName == "Trinket 2" then t2 = it.link or ("|cffffffff" .. (it.name or "Equipped") .. "|r") end
+                end
+                row.richTipTitle = "Equipped Trinkets"
+                row.richTipLines = { { "Trinket 1:", t1 }, { "Trinket 2:", t2 } }
+            elseif lbl == "Weapons (MH/OH):" then
+                local w1, w2 = "|cff888888Empty|r", "|cff888888None|r"
+                for _, it in ipairs(d.items or {}) do
+                    if not it.empty and it.slotName == "Main Hand" then w1 = it.link and (it.link .. " |cffffffff(" .. (it.ilvl or 0) .. ")|r") or ("iLvl " .. (it.ilvl or 0)) end
+                    if not it.empty and it.slotName == "Off Hand" then w2 = it.link and (it.link .. " |cffffffff(" .. (it.ilvl or 0) .. ")|r") or ("iLvl " .. (it.ilvl or 0)) end
+                end
+                row.richTipTitle = "Equipped Weapons"
+                row.richTipLines = { { "Main Hand:", w1 }, { "Off Hand:", w2 } }
+            elseif tInfo then
                 row.richTipTitle = tInfo[1]
                 local linesCopy = {}
                 for _, ln in ipairs(tInfo[2]) do
@@ -1203,7 +1266,7 @@ function TG:InitMinimap()
 
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.3.0")
+        GameTooltip:AddLine("|cffffd100Twin|r|cff00ff00Gear|r v2.3.1")
         GameTooltip:AddLine("|cffccccccLeft-Click:|r Toggle Window", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccRight-Click:|r Scan Group / Raid", 1, 1, 1)
         GameTooltip:AddLine("|cffccccccDrag:|r Move Icon", 1, 1, 1)

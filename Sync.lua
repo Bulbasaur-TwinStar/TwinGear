@@ -139,7 +139,7 @@ function TG:RequestSyncData(unit)
     elseif UnitFactionGroup(unit) == UnitFactionGroup("player") then
         suppressErrorUntil = GetTime() + 1.5
         SendAddonMessage(PREFIX, "REQ", "WHISPER", fullName)
-        SendAddonMessage(PREFIX, "VER:" .. (GetAddOnMetadata("TwinGear", "Version") or "2.3.0"), "WHISPER", fullName)
+        SendAddonMessage(PREFIX, "VER:" .. (GetAddOnMetadata("TwinGear", "Version") or "2.3.1"), "WHISPER", fullName)
     end
 end
 
@@ -172,7 +172,7 @@ function TG:InitSync()
     end)
 end
 
-local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.3.0"
+local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.3.1"
 local verNotified = false
 local lastVerBroadcast = 0
 local verSentThisSession = false

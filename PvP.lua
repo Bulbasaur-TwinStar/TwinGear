@@ -206,7 +206,7 @@ local function ScanPvPFull(unit)
                         end
                     end
                 end
-                if (slot == 13 or slot == 14) and itemName then table.insert(trinketNames, itemName) end
+                if (slot == 13 or slot == 14) and (link or itemName) then table.insert(trinketNames, link or itemName) end
                 if isPvP then pvpPieces = pvpPieces + 1 end
             end
         end
@@ -228,9 +228,9 @@ function TG:BuildPage5(f)
     CreateSummaryHeader(leftBox, "PvP Equipment Audit", 16, -10, 204)
 
     p5.AuditRows = {}
-    local auditLabels = { "PvP Gear Pieces:", "Average Item Level:", "CC Break Trinket:", "PvP Proc Trinket:", "PvP Food (BG):", "PvP Flask (BG):" }
+    local auditLabels = { "PvP Gear Pieces:", "Average Item Level:", "Weapon:", "CC Break Trinket:", "PvP Proc Trinket:", "PvP Food (BG):", "PvP Flask (BG):" }
     for i, lbl in ipairs(auditLabels) do
-        local r = CreateSummaryRow(leftBox, 16, -14 - (i * 17), 204, lbl)
+        local r = CreateSummaryRow(leftBox, 16, -15 - (i * 15), 204, lbl)
         r.L:SetText(lbl)
         table.insert(p5.AuditRows, r)
     end
@@ -377,16 +377,41 @@ function TG:RefreshPage5(unitOverride)
         { "Tyrannical Gladiator (S13):", "|cff0070ddiLvl 496|r" },
     }
 
-    p5.AuditRows[3].R:SetText(hasMed and "|cff00ff00OK|r" or "|cffff4444Missing|r")
-    p5.AuditRows[3].tipLines = {
+    local mhL5, ohL5 = GetInventoryItemLink(unit, 16), GetInventoryItemLink(unit, 17)
+    local mhI5, ohI5 = 0, 0
+    if d and d.items then
+        for _, it in pairs(d.items) do
+            if (it.slot == 16 or it.slotID == 16 or it.slotName == "Main Hand") then mhL5 = mhL5 or it.link; mhI5 = it.ilvl or mhI5 end
+            if (it.slot == 17 or it.slotID == 17 or it.slotName == "Off Hand") then ohL5 = ohL5 or it.link; ohI5 = it.ilvl or ohI5 end
+        end
+    end
+    local wTxt, mhT, ohT = "|cffff3333None|r", "|cffff3333Empty|r", "|cff888888None|r"
+    if mhL5 or (mhI5 or 0) > 0 then
+        local _, _, _, il1, _, _, sub1, _, loc1 = GetItemInfo(mhL5 or "")
+        il1 = il1 or mhI5 or 0
+        mhT = mhL5 and (mhL5 .. " |cffffffff(" .. il1 .. ")|r") or ("iLvl " .. il1)
+        if ohL5 or (ohI5 or 0) > 0 then
+            local _, _, _, il2 = GetItemInfo(ohL5 or "")
+            il2 = il2 or ohI5 or 0
+            ohT = ohL5 and (ohL5 .. " |cffffffff(" .. il2 .. ")|r") or ("iLvl " .. il2)
+            wTxt = string.format("%s%d / %d|r", GetIlvlColor(math.max(il1, il2)), il1, il2)
+        else
+            local tg = (loc1 == "INVTYPE_RANGED" or loc1 == "INVTYPE_RANGEDRIGHT") and (sub1 == "Bows" and "Bow" or sub1 == "Crossbows" and "Crossbow" or sub1 == "Guns" and "Gun" or "Ranged") or (loc1 == "INVTYPE_2HWEAPON" and "2H" or "MH")
+            wTxt = string.format("%s%s %d|r", GetIlvlColor(il1), tg, il1)
+        end
+    end
+    p5.AuditRows[3].R:SetText(wTxt)
+    p5.AuditRows[3].tipLines = { { "Main Hand:", mhT }, { "Off Hand:", ohT } }
+    p5.AuditRows[4].R:SetText(hasMed and "|cff00ff00OK|r" or "|cffff4444Missing|r")
+    p5.AuditRows[7].tipLines = {
         { "CC Break Status:", hasMed and "|cff00ff00Active (Medallion / Human)|r" or "|cffff4444Missing CC Break!|r" },
         { "Trinket Slot 1:", "|cffffffff" .. (trinketNames[1] or "Empty") .. "|r" },
         { "Trinket Slot 2:", "|cffffffff" .. (trinketNames[2] or "Empty") .. "|r" },
     }
 
     local hasTrkSet = hasMed and hasProc
-    p5.AuditRows[4].R:SetText(hasProc and "|cff00ff00OK|r" or "|cffff4444Missing|r")
-    p5.AuditRows[4].tipLines = {
+    p5.AuditRows[5].R:SetText(hasProc and "|cff00ff00OK|r" or "|cffff4444Missing|r")
+    p5.AuditRows[7].tipLines = {
         { "Secondary PvP Trinket:", hasProc and "|cff00ff00Equipped|r" or "|cffffaa00Not Equipped|r" },
         { "2-Set Trinket Bonus:", hasTrkSet and "|cff00ff00Active (+2600 PvP Power)|r" or "|cffff4444Inactive (Requires 2 PvP Trinkets)|r" },
         { "Recommended:", "|cffffd100Badge of Conquest / Insignia|r" },
@@ -400,15 +425,15 @@ function TG:RefreshPage5(unitOverride)
         if PVP_FLASKS[sId] then activeFlask = PVP_FLASKS[sId] end
         if bName == "Well Fed" and not activeFood then activeFood = "Well Fed" end
     end
-    p5.AuditRows[5].R:SetText(activeFood and ("|cff00ff00" .. activeFood .. "|r") or "|cffffffffNone|r")
-    p5.AuditRows[5].tipLines = {
+    p5.AuditRows[6].R:SetText(activeFood and ("|cff00ff00" .. activeFood .. "|r") or "|cffffffffNone|r")
+    p5.AuditRows[7].tipLines = {
         { "Active Buff:", activeFood and ("|cff00ff00" .. activeFood .. "|r") or "|cffffffffNone|r" },
         { "Best for Spec:", "|cffffd100" .. (info and info.food or "+300 Primary Stat Food") .. "|r" },
         { "Arena Rule (5.4.8):", "|cffaaaaaaDisabled inside Rated Arenas|r" },
     }
 
-    p5.AuditRows[6].R:SetText(activeFlask and ("|cff00ff00" .. activeFlask .. "|r") or "|cffffffffNone|r")
-    p5.AuditRows[6].tipLines = {
+    p5.AuditRows[7].R:SetText(activeFlask and ("|cff00ff00" .. activeFlask .. "|r") or "|cffffffffNone|r")
+    p5.AuditRows[7].tipLines = {
         { "Active Flask:", activeFlask and ("|cff00ff00" .. activeFlask .. "|r") or "|cffffffffNone|r" },
         { "Best for Spec:", "|cffffd100" .. (info and info.flask or "+1000 Primary Stat Flask") .. "|r" },
         { "Arena Rule (5.4.8):", "|cffaaaaaaDisabled inside Rated Arenas|r" },
@@ -658,19 +683,23 @@ function TG:RefreshPage5(unitOverride)
             end
         end
         if mhLink then
-            local _, _, _, mhIlvl, _, _, _, _, mhLoc = GetItemInfo(mhLink)
+            local _, _, _, mhIlvl, _, _, mhSub, _, mhLoc = GetItemInfo(mhLink)
             mhIlvl = mhIlvl or 0; mhTip = mhLink .. " |cffffffff(" .. mhIlvl .. ")|r"
             if ohLink then
                 local _, _, _, ohIlvl = GetItemInfo(ohLink)
                 ohIlvl = ohIlvl or 0; ohTip = ohLink .. " |cffffffff(" .. ohIlvl .. ")|r"
-                wpnTxt = string.format("|cff00ff00%d / %d|r", mhIlvl, ohIlvl)
+                wpnTxt = string.format("%s%d / %d|r", GetIlvlColor(math.max(mhIlvl, ohIlvl)), mhIlvl, ohIlvl)
             else
-                local tag = (mhLoc == "INVTYPE_2HWEAPON" or mhLoc == "INVTYPE_RANGED" or mhLoc == "INVTYPE_RANGEDRIGHT") and "2H" or "MH"
-                wpnTxt = string.format("|cff00ff00%s %d|r", tag, mhIlvl)
+                local tag = (mhLoc == "INVTYPE_RANGED" or mhLoc == "INVTYPE_RANGEDRIGHT") and (mhSub == "Bows" and "Bow" or mhSub == "Crossbows" and "Crossbow" or mhSub == "Guns" and "Gun" or "Ranged") or (mhLoc == "INVTYPE_2HWEAPON" and "2H" or "MH")
+                wpnTxt = string.format("%s%s %d|r", GetIlvlColor(mhIlvl), tag, mhIlvl)
             end
         end
-        table.insert(dynStats, { "Weapons (MH/OH):", wpnTxt, { { "Main Hand:", mhTip }, { "Off Hand:", ohTip } } })
-        table.insert(dynStats, { "Trinkets:", string.format("|cff00ff00%d / 2 Equipped|r", #trinketNames), { { "Trinket 1:", "|cffffffff" .. (trinketNames[1] or "Empty") .. "|r" }, { "Trinket 2:", "|cffffffff" .. (trinketNames[2] or "Empty") .. "|r" } } })
+        table.insert(dynStats, { "Weapons (MH/OH):", wpnTxt, { { "Main Hand:", mhTip }, { "Off Hand:", ohTip } }, "Equipped Weapons" })
+        local pveT5 = (hasMed and 1 or 0) + (hasProc and 1 or 0)
+        local pvpCnt5 = math.min(#trinketNames, pveT5)
+        local pveCnt5 = math.max(0, #trinketNames - pvpCnt5)
+        local tTag5 = (#trinketNames == 0) and "" or ((pvpCnt5 == 0) and " |cff00ff00(PvE)|r" or ((pveCnt5 == 0) and " |cff00ccff(PvP)|r" or string.format(" |cffffaa00(%d PvE / %d PvP)|r", pveCnt5, pvpCnt5)))
+        table.insert(dynStats, { "Trinkets:", string.format("%s%d / 2|r%s", (#trinketNames == 2) and "|cff00ff00" or "|cffff3333", #trinketNames, tTag5), { { "Trinket 1:", trinketNames[1] or "|cff888888Empty|r" }, { "Trinket 2:", trinketNames[2] or "|cff888888Empty|r" } }, "Equipped Trinkets" })
         table.insert(dynStats, { "", "", nil })
         table.insert(dynStats, { "|cff888888Target:|r", "|cff666666No TwinGear|r", nil })
         table.insert(dynStats, { "|cff888888Sync:|r", "|cff666666Unavailable|r", nil })
@@ -683,6 +712,7 @@ function TG:RefreshPage5(unitOverride)
             row.L:SetText(item[1])
             row.R:SetText(item[2])
             row.tipLines = item[3]
+            row.dynTitle = item[4]
         elseif row then
             row:Hide()
         end
@@ -713,12 +743,14 @@ function TG:RefreshPage5(unitOverride)
     local gemStr = (info and (info.gems or info.gemStr)) or "Meta: Tyrannical Primal | Red: Primary / PvP Power | Yellow: Secondary / PvP Power | Blue: PvP Power"
 
     local dynCaps = {}
+    local hitCapVal = isCaster and 6.0 or 3.0
+    local hitCapRat = isCaster and 2040 or 1020
     table.insert(dynCaps, {
-        "PvP Hit (6.0%):",
-        FormatSummaryStyleCap(hitPct, 6.0, 340),
+        string.format("PvP Hit (%.1f%%):", hitCapVal),
+        FormatSummaryStyleCap(hitPct, hitCapVal, 340),
         {
-            { "Current Melee / Spell Hit:", string.format("|cff00ff00%.2f%%|r", hitPct) },
-            { "MoP 5.4.8 PvP Hit Cap:", "|cffffd1006.00% (2040 Rating)|r" },
+            { isCaster and "Current Spell Hit:" or "Current Melee / Ranged Hit:", string.format("|cff00ff00%.2f%%|r", hitPct) },
+            { "MoP 5.4.8 PvP Hit Cap:", string.format("|cffffd100%.2f%% (%d Rating)|r", hitCapVal, hitCapRat) },
             { "Note:", "|cffccccccPrevents misses against level 90 players.|r" },
         }
     })

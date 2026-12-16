@@ -1,4 +1,4 @@
--- TwinGear 2.3.0 - 100% Verified MoP Veins (5.4.8) Caps & Breakpoints
+-- TwinGear 2.3.1 - 100% Verified MoP Veins (5.4.8) Caps & Breakpoints
 local _, TG = ...
 if not TG then return end
 
