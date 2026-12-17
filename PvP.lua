@@ -29,12 +29,16 @@ local function ScanPvPFull(unit)
                 totalItems = totalItems + 1
                 local itemName, _, _, ilvl = GetItemInfo(link)
                 sumIlvl = sumIlvl + (ilvl or 0)
+                local isPvP = false
+                local st = GetItemStats and GetItemStats(link) or {}
+                if (st["ITEM_MOD_PVP_POWER_RATING_SHORT"] or 0) > 0 or (st["ITEM_MOD_PVP_RESILIENCE_RATING_SHORT"] or 0) > 0 then
+                    isPvP = true
+                end
                 tip:ClearLines()
                 tip:SetInventoryItem(unit, slot)
-                local isPvP = false
                 for l = 1, tip:NumLines() do
                     local txt = _G["TwinGearPvPScanTipTextLeft" .. l] and _G["TwinGearPvPScanTipTextLeft" .. l]:GetText() or ""
-                    if string.find(txt, "PvP Power", 1, true) or string.find(txt, "PvP Resilience", 1, true) or string.find(txt, "Gladiator", 1, true) then
+                    if not string.find(txt, "Transmogrified", 1, true) and string.find(txt, "Gladiator's", 1, true) then
                         isPvP = true
                     end
                     local setMatch = string.match(txt, "^([A-Za-z'%- ]+Gladiator's [A-Za-z ]+) %(")
