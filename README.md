@@ -100,10 +100,13 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 
 ## 📸 Screenshots
 
-<img width="1992" height="1236" alt="Snímek obrazovky_20261214_223629" src="https://github.com/user-attachments/assets/779dd05f-ae2d-4d2a-8a97-feb4dd5035bd" />
-<img width="1972" height="1237" alt="Snímek obrazovky_20261214_225853" src="https://github.com/user-attachments/assets/309ddd30-2a55-4f89-b75f-7f4ebc45507b" />
-<img width="1981" height="1236" alt="Snímek obrazovky_20261214_224434" src="https://github.com/user-attachments/assets/47b2199c-14e1-4c7d-9bb6-325e25962f05" />
-<img width="1978" height="1234" alt="Snímek obrazovky_20261214_224005" src="https://github.com/user-attachments/assets/c0ad669b-c9f1-4372-aaa1-bf81a9d1d5ac" />
-<img width="1974" height="1235" alt="Snímek obrazovky_20261214_224219" src="https://github.com/user-attachments/assets/9c213907-7524-4526-ae18-86ec6d17055c" />
-<img width="1992" height="1236" alt="Snímek obrazovky_20261214_223838" src="https://github.com/user-attachments/assets/de127b4f-a303-4b88-a7cd-70963012e074" />
+<img width="2335" height="1363" alt="1" src="https://github.com/user-attachments/assets/23104024-542c-4822-88c8-2d1c9150f09e" />
+<img width="2353" height="1369" alt="2" src="https://github.com/user-attachments/assets/ab30d906-f659-4249-b745-bcb6155f26ae" />
+<img width="2353" height="1367" alt="3" src="https://github.com/user-attachments/assets/1f634d9d-f2ef-4061-8591-199bf13bcb68" />
+<img width="2353" height="1367" alt="4" src="https://github.com/user-attachments/assets/8cdc2b3c-86c4-4f54-aa9e-dfc72352f4c6" />
+<img width="2509" height="1416" alt="5" src="https://github.com/user-attachments/assets/613c38f8-e325-4a1c-986b-2a172ec702fd" />
+<img width="4096" height="2160" alt="6" src="https://github.com/user-attachments/assets/909d4c33-c931-40e2-8f7d-b0ce3ca9bcf4" />
+<img width="487" height="253" alt="7" src="https://github.com/user-attachments/assets/0b483770-595c-442f-a9df-2dc60b6e5da1" />
+<img width="550" height="216" alt="8" src="https://github.com/user-attachments/assets/40f9fa0a-e4ba-419f-9b1a-54a7719913c3" />
+
 
