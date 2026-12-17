@@ -1,4 +1,4 @@
-BINDING_HEADER_TWINGEAR = "TwinGear 2.3.2"
+BINDING_HEADER_TWINGEAR = "TwinGear 2.3.3"
 BINDING_NAME_TWINGEAR_TOGGLE = "Toggle TwinGear Window"
 
 local addonName, TG = ...
@@ -176,28 +176,58 @@ function TG:GetMyRaids()
     return out
 end
 
+if RequestChallengeModeMapInfo then
+    local cmReqFrame = CreateFrame("Frame")
+    cmReqFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+    cmReqFrame:RegisterEvent("CHALLENGE_MODE_MAPS_UPDATE")
+    cmReqFrame:SetScript("OnEvent", function(_, event)
+        if event == "PLAYER_ENTERING_WORLD" then
+            RequestChallengeModeMapInfo()
+        elseif event == "CHALLENGE_MODE_MAPS_UPDATE" and TG.Frame and TG.Frame:IsShown() and TG.CurrentData and TG.CurrentData.isSelf then
+            TG:UpdateUI(TG.CurrentData)
+        end
+    end)
+end
+
 function TG:GetMyChallengeMode()
     local dungs = {
-        { name = "Temple of the Jade Serpent", map = 960 },
-        { name = "Stormstout Brewery",         map = 961 },
-        { name = "Gate of the Setting Sun",    map = 962 },
-        { name = "Shado-Pan Monastery",        map = 959 },
-        { name = "Siege of Niuzao Temple",     map = 1011 },
-        { name = "Mogu'shan Palace",           map = 994 },
-        { name = "Scholomance",                map = 1007 },
-        { name = "Scarlet Halls",              map = 1001 },
-        { name = "Scarlet Monastery",          map = 1004 },
+        { name = "Temple of the Jade Serpent", map = 960,  ach = { 6884, 6885, 6886 } },
+        { name = "Stormstout Brewery",         map = 961,  ach = { 6888, 6889, 6890 } },
+        { name = "Gate of the Setting Sun",    map = 962,  ach = { 6894, 6895, 6896 } },
+        { name = "Shado-Pan Monastery",        map = 959,  ach = { 6892, 6893, 6897 } },
+        { name = "Siege of Niuzao Temple",     map = 1011, ach = { 6917, 6918, 6919 } },
+        { name = "Mogu'shan Palace",           map = 994,  ach = { 6899, 6900, 6901 } },
+        { name = "Scholomance",                map = 1007, ach = { 6914, 6915, 6916 } },
+        { name = "Scarlet Halls",              map = 1001, ach = { 6905, 6906, 6907 } },
+        { name = "Scarlet Monastery",          map = 1004, ach = { 6908, 6909, 6910 } },
     }
     local g, s, b = 0, 0, 0
     local list = {}
+    if RequestChallengeModeMapInfo and not TG.cmRequested then
+        TG.cmRequested = true
+        RequestChallengeModeMapInfo()
+    end
     for _, d in ipairs(dungs) do
         local tier, bestTime = 0, nil
-        if (UnitLevel("player") or 0) >= 90 and GetChallengeBestTime then
-            local timeMS, medal = GetChallengeBestTime(d.map)
-            if medal and medal > 0 then tier = medal end
-            if timeMS and timeMS > 0 then
-                local sec = math.floor(timeMS / 1000)
-                bestTime = string.format("%d:%02d", math.floor(sec / 60), sec % 60)
+        if (UnitLevel("player") or 0) >= 90 then
+            if GetChallengeModeMapPlayerStats then
+                local timeMS, medal = GetChallengeModeMapPlayerStats(d.map)
+                if type(medal) == "number" and medal >= 1 and medal <= 3 then
+                    tier = medal
+                end
+                if type(timeMS) == "number" and timeMS > 0 then
+                    local sec = math.floor(timeMS / 1000)
+                    bestTime = string.format("%d:%02d", math.floor(sec / 60), sec % 60)
+                end
+            end
+            if tier == 0 and GetAchievementInfo and d.ach then
+                for t = 3, 1, -1 do
+                    local _, _, _, completed = GetAchievementInfo(d.ach[t])
+                    if completed then
+                        tier = t
+                        break
+                    end
+                end
             end
             if tier == 3 then g = g + 1; s = s + 1; b = b + 1
             elseif tier == 2 then s = s + 1; b = b + 1
@@ -588,7 +618,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
         if TG.InitSync then TG:InitSync() end
 
     elseif event == "PLAYER_ENTERING_WORLD" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.2 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.3 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
         TG:ScanUnit("player", false)
         if TG.SaveCurrentAlt and TG.Cache[GetUnitName("player", true)] then
             TG:SaveCurrentAlt(TG.Cache[GetUnitName("player", true)])
@@ -720,7 +750,7 @@ SlashCmdList["TWINGEAR"] = function(msg)
     if not TG.Frame then return end
     local cmd = string.lower(strtrim(msg or ""))
     if cmd == "help" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.2 commands:")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.3 commands:")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg|r - Toggle main window")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg scan|r - Open Group Scan & scan party/raid")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg tooltip|r - Toggle iLvl in player tooltip")

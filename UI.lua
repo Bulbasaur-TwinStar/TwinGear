@@ -1,4 +1,4 @@
--- TwinGear 2.3.2 - Symmetrical 880x510 Modern UI Engine
+-- TwinGear 2.3.3 - Symmetrical 880x510 Modern UI Engine
 local _, TG = ...
 if not TG then return end
 
@@ -187,20 +187,57 @@ function TG:InitUI()
     local verBadge = TG:CreateBox(f, 134, 22, 0.98); verBadge:SetPoint("BOTTOMRIGHT", -16, 13)
     verBadge:SetBackdropBorderColor(0.88, 0.70, 0.28, 0.95)
     local vTxt = verBadge:CreateFontString(nil, "OVERLAY", "GameFontNormal"); vTxt:SetPoint("CENTER", 0, 0)
-    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.3.2|r")
+    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.3.3|r")
 
-    local grip = CreateFrame("Frame", nil, f); grip:SetSize(24, 24); grip:SetPoint("BOTTOMRIGHT", 0, 0); grip:EnableMouse(true)
-    grip:SetScript("OnMouseDown", function(_, btn)
-        if btn ~= "LeftButton" then return end
-        local sx, sy = GetCursorPosition(); local ss = f:GetScale() or 1
-        grip:SetScript("OnUpdate", function()
-            local cx, cy = GetCursorPosition()
-            local ns = math.max(0.7, math.min(1.4, ss + (((cx - sx) - (cy - sy)) * 0.8) / 880))
-            f:SetScale(ns); if TwinGearDB then TwinGearDB.scale = ns end
-        end)
-    end)
-    grip:SetScript("OnMouseUp", function() grip:SetScript("OnUpdate", nil) end)
-    f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
+    local grip = CreateFrame("Button", nil, f)
+   grip:SetSize(20, 20)
+   grip:SetPoint("BOTTOMRIGHT", -3, 3)
+   grip:SetFrameLevel(f:GetFrameLevel() + 10)
+   grip:EnableMouse(true)
+
+   local gTex = grip:CreateTexture(nil, "OVERLAY")
+   gTex:SetAllPoints()
+   gTex:SetTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+   grip:SetNormalTexture(gTex)
+   grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+   grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+
+   grip:SetScript("OnMouseDown", function(_, btn)
+       if btn ~= "LeftButton" then return end
+       local sx, sy = GetCursorPosition()
+       local ss = f:GetScale() or 1
+       local left, top = f:GetLeft(), f:GetTop()
+       grip:SetScript("OnUpdate", function()
+           local cx, cy = GetCursorPosition()
+           local ns = math.max(0.65, math.min(1.45, ss + (((cx - sx) - (cy - sy)) * 0.8) / 880))
+           if left and top then
+               local ratio = ss / ns
+               f:ClearAllPoints()
+               f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left * ratio, top * ratio)
+           end
+           f:SetScale(ns)
+           if TwinGearDB then TwinGearDB.scale = ns end
+       end)
+   end)
+   grip:SetScript("OnMouseUp", function(_, btn)
+       grip:SetScript("OnUpdate", nil)
+       if btn == "RightButton" then
+           f:SetScale(1.0)
+           if TwinGearDB then TwinGearDB.scale = 1.0 end
+       end
+       grip.tipLines[3][2] = string.format("|cff00ff00%d%%|r", math.floor((f:GetScale() or 1) * 100 + 0.5))
+       if grip:GetScript("OnEnter") and MouseIsOver(grip) then
+           grip:GetScript("OnEnter")(grip)
+       end
+   end)
+   grip.tipTitle = "Resize Window"
+   grip.tipLines = {
+       { "Left-Drag:", "|cffffffffResize window|r" },
+       { "Right-Click:", "|cffccccccReset to 100%|r" },
+       { "Current Scale:", string.format("|cff00ff00%d%%|r", math.floor((TwinGearDB and TwinGearDB.scale or 1) * 100 + 0.5)) },
+   }
+   TG:BindTooltip(grip, "ANCHOR_TOPLEFT")
+   f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
 
     -- PAGE 1: PvE (312px levy + 200px 3D model + 312px pravy)
     local p1 = CreateFrame("Frame", nil, f); p1:SetAllPoints(); f.Page1 = p1
@@ -575,7 +612,7 @@ function TG:UpdateUI(d)
             local labels = { [0] = "|cff888888None|r", [1] = "|cffcd7f32Bronze|r", [2] = "|cffccccccSilver|r", [3] = "|cffffd100Gold|r" }
             local cmLines = {}
             for _, item in ipairs(list or {}) do
-                local tStr = labels[item.tier or 0] .. (item.time and (" |cff00ccff(" .. item.time .. ")|r") or "")
+                local tStr = (labels[item.tier or 0] or "|cffffd100Completed|r") .. (item.time and (" |cff00ccff(" .. item.time .. ")|r") or "")
                 table.insert(cmLines, { "|cffffffff" .. item.name .. ":|r", tStr })
             end
             table.insert(cmLines, { "Gold Rewards:", "|cff00ccff9/9 Gold unlocks Class Transmog Set, Ancestral Phoenix Mount & Dungeon Teleports.|r" })
@@ -587,7 +624,7 @@ function TG:UpdateUI(d)
                 local labels = { [0] = "|cff888888None|r", [1] = "|cffcd7f32Bronze|r", [2] = "|cffccccccSilver|r", [3] = "|cffffd100Gold|r" }
                 local cmLines = {}
                 for _, item in ipairs(d.syncedCMList) do
-                    table.insert(cmLines, { "|cffffffff" .. item.name .. ":|r", labels[item.tier or 0] })
+                    table.insert(cmLines, { "|cffffffff" .. item.name .. ":|r", (labels[item.tier or 0] or "|cffffd100Completed|r") })
                 end
                 table.insert(cmLines, { "Gold Rewards:", "|cff00ccff9/9 Gold unlocks Class Transmog Set, Ancestral Phoenix Mount & Dungeon Teleports.|r" })
                 f.CMRow.tipTitle = "MoP Challenge Modes (9 Dungeons)"; f.CMRow.tipLines = cmLines
