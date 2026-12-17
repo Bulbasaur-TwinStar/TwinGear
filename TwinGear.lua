@@ -91,65 +91,86 @@ local function HasKilledStat(ids)
 end
 
 function TG:GetMyRaids()
+    -- Presna MoP 5.4.8 Statistic IDs: { lfr, flex, n10, n25, h10, h25 } pro SoO; { lfr, n10, n25, h10, h25 } pro T14/T15
     local list = {
         { name = "Siege of Orgrimmar", total = 14, hasFlex = true,
-          lfrWings = { {8458, 4}, {8459, 4}, {8461, 3}, {8462, 3} },
+          names = { "Immerseus","Fallen Protectors","Norushen","Sha of Pride","Galakras","Iron Juggernaut","Kor'kron Dark Shaman","General Nazgrim","Malkorok","Spoils of Pandaria","Thok","Siegecrafter Blackfuse","Paragons of the Klaxxi","Garrosh Hellscream" },
           bosses = {
-              {8551,8552,8553,8554}, {8557,8558,8559,8560}, {8563,8564,8565,8566}, {8569,8570,8571,8573},
-              {8576,8577,8578,8579}, {8582,8583,8584,8585}, {8588,8589,8590,8591}, {8594,8595,8596,8597},
-              {8600,8601,8602,8603}, {8606,8607,8608,8609}, {8612,8613,8614,8615}, {8618,8619,8620,8621},
-              {8624,8625,8626,8627}, {8630,8631,8632,8633}
+              {8549,8550,8551,8552,8553,8554}, {8555,8556,8557,8558,8559,8560},
+              {8561,8562,8563,8564,8565,8566}, {8567,8568,8569,8570,8571,8573},
+              {8574,8575,8576,8577,8578,8579}, {8580,8581,8582,8583,8584,8585},
+              {8586,8587,8588,8589,8590,8591}, {8593,8594,8595,8596,8597,8598},
+              {8599,8600,8601,8602,8603,8604}, {8605,8606,8607,8608,8609,8610},
+              {8614,8615,8616,8617,8618,8619}, {8620,8621,8622,8623,8624,8625},
+              {8626,8627,8628,8629,8630,8631}, {8632,8633,8634,8635,8636,8637}
           } },
         { name = "Throne of Thunder", total = 12,
-          lfrWings = { {8069, 3}, {8070, 3}, {8071, 3}, {8072, 3} },
+          names = { "Jin'rokh","Horridon","Council of Elders","Tortos","Megaera","Ji-Kun","Durumu","Primordius","Dark Animus","Iron Qon","Twin Consorts","Lei Shen" },
           bosses = {
-              {8142,8143,8144}, {8149,8150,8151}, {8154,8155,8156}, {8159,8160,8162},
-              {8164,8165,8166}, {8169,8170,8171}, {8174,8175,8176}, {8179,8180,8181},
-              {8184,8185,8186}, {8189,8190,8191}, {8194,8195,8196}, {8199,8200,8201}
+              {8141,8142,8143,8144,8145}, {8148,8149,8150,8151,8152},
+              {8153,8154,8155,8156,8157}, {8158,8159,8160,8161,8162},
+              {8163,8164,8165,8166,8167}, {8168,8169,8170,8171,8172},
+              {8173,8174,8175,8176,8177}, {8178,8179,8180,8181,8182},
+              {8183,8184,8185,8186,8187}, {8188,8189,8190,8191,8192},
+              {8193,8194,8195,8196,8197}, {8198,8199,8200,8201,8202}
           } },
         { name = "Terrace of Endless Spring", total = 4,
-          lfrWings = { {6689, 4} },
-          bosses = { {6933,7967,7968}, {6934,7969,7970}, {6935,7971,7972}, {6936,7973,7974} } },
+          names = { "Protectors of the Endless","Tsulong","Lei Shi","Sha of Fear" },
+          bosses = {
+              {6997,6933,7965,7967,7968}, {6998,6934,7966,7969,7970},
+              {6999,6935,7971,7971,7972}, {7000,6936,7973,7973,7974}
+          } },
         { name = "Heart of Fear", total = 6,
-          lfrWings = { {6718, 3}, {6845, 3} },
-          bosses = { {6927,7954,7955}, {6928,7956,7957}, {6929,7958,7960}, {6930,7961,7962}, {6931,7963,7964}, {6932,7965,7966} } },
+          names = { "Imperial Vizier Zor'lok","Blade Lord Ta'yak","Garalon","Wind Lord Mel'jarak","Amber-Shaper Un'sok","Grand Empress Shek'zeer" },
+          bosses = {
+              {6991,6927,7954,7954,7955}, {6992,6928,7956,7956,7957},
+              {6993,6929,7958,7959,7960}, {6994,6930,7961,7961,7962},
+              {6995,6931,7963,7963,7964}, {6996,6932,7965,7965,7966}
+          } },
         { name = "Mogu'shan Vaults", total = 6,
-          lfrWings = { {6458, 3}, {6844, 3} },
-          bosses = { {6921,7914,7915}, {6922,7917,7918}, {6923,7919,7920}, {6924,7921,7922}, {6925,7923,7924}, {6926,7926,7927} } },
+          names = { "The Stone Guard","Feng the Accursed","Gara'jal the Spiritbinder","The Spirit Kings","Elegon","Will of the Emperor" },
+          bosses = {
+              {6983,6921,7914,7914,7915}, {6984,6922,7917,7917,7918},
+              {6985,6923,7919,7919,7920}, {6986,6924,7921,7921,7922},
+              {6987,6925,7923,7923,7924}, {6988,6926,7926,7926,7927}
+          } },
     }
+    local function StatKilled(statId)
+        if not statId then return false end
+        local raw = GetStatistic(statId)
+        local n = (type(raw) == "string" or type(raw) == "number") and tonumber(raw) or 0
+        return n > 0
+    end
     local out = {}
     local is90 = (UnitLevel("player") or 0) >= 90
     for _, r in ipairs(list) do
-        local clr, lfrStat, flx, norm, hc = 0, 0, 0, 0, 0
+        local clr, lfr, flx, norm, hc = 0, 0, 0, 0, 0
+        local hcNames, normNames = {}, {}
         if is90 then
-            for _, bStats in ipairs(r.bosses) do
-                if HasKilledStat(bStats) then clr = clr + 1 end
-                local s1, s2, s3, s4 = unpack(bStats)
+            for idx, b in ipairs(r.bosses) do
+                local bName = r.names and r.names[idx] or ("Boss #" .. idx)
+                local kLfr, kFlx, kNorm, kHc = false, false, false, false
                 if r.hasFlex then
-                    if (tonumber((GetStatistic(s1))) or 0) > 0 then lfrStat = lfrStat + 1 end
-                    if (tonumber((GetStatistic(s2))) or 0) > 0 then flx = flx + 1 end
-                    if (tonumber((GetStatistic(s3))) or 0) > 0 then norm = norm + 1 end
-                    if (tonumber((GetStatistic(s4))) or 0) > 0 then hc = hc + 1 end
+                    kLfr  = StatKilled(b[1])
+                    kFlx  = StatKilled(b[2])
+                    kNorm = StatKilled(b[3]) or StatKilled(b[4])
+                    kHc   = StatKilled(b[5]) or StatKilled(b[6])
                 else
-                    if (tonumber((GetStatistic(s1))) or 0) > 0 then lfrStat = lfrStat + 1 end
-                    if (tonumber((GetStatistic(s2))) or 0) > 0 then norm = norm + 1 end
-                    if (tonumber((GetStatistic(s3))) or 0) > 0 then hc = hc + 1 end
+                    kLfr  = StatKilled(b[1])
+                    kNorm = StatKilled(b[2]) or StatKilled(b[3])
+                    kHc   = StatKilled(b[4]) or StatKilled(b[5])
                 end
+                if kLfr then lfr = lfr + 1 end
+                if kFlx then flx = flx + 1 end
+                if kNorm then norm = norm + 1; table.insert(normNames, bName) end
+                if kHc then hc = hc + 1; table.insert(hcNames, bName) end
+                if kLfr or kFlx or kNorm or kHc then clr = clr + 1 end
             end
         end
-        local lfrAch = 0
-        if is90 then
-            for _, w in ipairs(r.lfrWings or {}) do
-                local achId, bossCnt = unpack(w)
-                local _, _, _, done, _, _, _, _, _, _, _, _, wasEarnedByMe = GetAchievementInfo(achId)
-                if done and wasEarnedByMe then lfrAch = lfrAch + bossCnt end
-            end
-        end
-        local lfr = math.max(lfrStat, lfrAch)
-        clr = math.max(clr, lfr, flx, norm, hc)
         table.insert(out, {
             name = r.name, clr = clr, hc = hc, total = r.total,
-            lfr = lfr, flx = flx, norm = norm, hasFlex = r.hasFlex
+            lfr = lfr, flx = flx, norm = norm, hasFlex = r.hasFlex,
+            hcNames = hcNames, normNames = normNames
         })
     end
     return out
@@ -157,26 +178,32 @@ end
 
 function TG:GetMyChallengeMode()
     local dungs = {
-        { name = "Temple of the Jade Serpent", b = 6885, s = 6886, g = 6887 },
-        { name = "Stormstout Brewery",         b = 6889, s = 6890, g = 6891 },
-        { name = "Gate of the Setting Sun",    b = 6896, s = 6897, g = 6898 },
-        { name = "Shado-Pan Monastery",        b = 6899, s = 6900, g = 6901 },
-        { name = "Siege of Niuzao Temple",     b = 6902, s = 6903, g = 6904 },
-        { name = "Mogu'shan Palace",           b = 6905, s = 6906, g = 6907 },
-        { name = "Scholomance",                b = 6908, s = 6909, g = 6910 },
-        { name = "Scarlet Halls",              b = 6911, s = 6912, g = 6913 },
-        { name = "Scarlet Monastery",          b = 6914, s = 6915, g = 6916 },
+        { name = "Temple of the Jade Serpent", map = 960 },
+        { name = "Stormstout Brewery",         map = 961 },
+        { name = "Gate of the Setting Sun",    map = 962 },
+        { name = "Shado-Pan Monastery",        map = 959 },
+        { name = "Siege of Niuzao Temple",     map = 1011 },
+        { name = "Mogu'shan Palace",           map = 994 },
+        { name = "Scholomance",                map = 1007 },
+        { name = "Scarlet Halls",              map = 1001 },
+        { name = "Scarlet Monastery",          map = 1004 },
     }
     local g, s, b = 0, 0, 0
     local list = {}
     for _, d in ipairs(dungs) do
-        local tier = 0
-        if (UnitLevel("player") or 0) >= 90 then
-            if select(4, GetAchievementInfo(d.g)) then g = g + 1; s = s + 1; b = b + 1; tier = 3
-            elseif select(4, GetAchievementInfo(d.s)) then s = s + 1; b = b + 1; tier = 2
-            elseif select(4, GetAchievementInfo(d.b)) then b = b + 1; tier = 1 end
+        local tier, bestTime = 0, nil
+        if (UnitLevel("player") or 0) >= 90 and GetChallengeBestTime then
+            local timeMS, medal = GetChallengeBestTime(d.map)
+            if medal and medal > 0 then tier = medal end
+            if timeMS and timeMS > 0 then
+                local sec = math.floor(timeMS / 1000)
+                bestTime = string.format("%d:%02d", math.floor(sec / 60), sec % 60)
+            end
+            if tier == 3 then g = g + 1; s = s + 1; b = b + 1
+            elseif tier == 2 then s = s + 1; b = b + 1
+            elseif tier == 1 then b = b + 1 end
         end
-        table.insert(list, { name = d.name, tier = tier })
+        table.insert(list, { name = d.name, tier = tier, time = bestTime })
     end
     local summary = "|cff8888880/9 None|r"
     if g == 9 then summary = "|cffffd1009/9 Gold|r"
@@ -356,13 +383,29 @@ function TG:ScanUnit(unit, showUI)
                 end
             end
 
-            if slot == 15 then d.cloak = GetCloakName(id) or (qual == 5 and "Legendary Cloak" or "Standard") end
-            if slot == 1 and GetItemGem then
-                local PRIMAL_METAS = { [76879]=true,[76884]=true,[76885]=true,[76886]=true,[76888]=true,[76890]=true,[76895]=true,[76897]=true,[95344]=true,[95345]=true,[95346]=true,[95347]=true }
-                for g = 1, 3 do
-                    local _, gLink = GetItemGem(link, g)
-                    local gId = gLink and tonumber(string.match(gLink, "item:(%d+)"))
-                    if gId and PRIMAL_METAS[gId] then d.hasMeta = true end
+            if slot == 15 then d.cloak = GetCloakName(id) or (qual == 5 and "Legendary Cloak" or (iName or "Standard")); d.cloakName = iName end
+            if slot == 1 then
+                local PRIMAL_METAS = { [95344]=true, [95345]=true, [95346]=true, [95347]=true }
+                local _, _, gem1 = strsplit(":", link)
+                local g1Id = tonumber(gem1)
+                if g1Id and g1Id > 0 then
+                    local gName = GetItemInfo(g1Id) or (GetItemGem and select(1, GetItemGem(link, 1)))
+                    if PRIMAL_METAS[g1Id] then
+                        d.hasMeta = true
+                        d.metaName = gName or "Legendary Meta"
+                    else
+                        d.metaName = gName or ("Meta Gem #" .. g1Id)
+                    end
+                elseif GetItemGem then
+                    for g = 1, 3 do
+                        local gName, gLink = GetItemGem(link, g)
+                        local gId = gLink and tonumber(string.match(gLink, "item:(%d+)"))
+                        if gId then
+                            local infoName = (gName and gName ~= "" and gName) or (gLink and GetItemInfo(gLink))
+                            if PRIMAL_METAS[gId] then d.hasMeta = true; d.metaName = infoName or "Legendary Meta"
+                            elseif not d.metaName and infoName then d.metaName = infoName end
+                        end
+                    end
                 end
             end
             local tCode = GetTierInfo(iName, id)

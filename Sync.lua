@@ -23,7 +23,7 @@ local function SerializeData(d)
         s.cat or "MELEE", s.hp or 0, s.str or 0, s.agi or 0, s.sta or 0, s.int or 0, s.spi or 0,
         s.ap or 0, s.sp or 0, s.crit or "0%", s.haste or "0%", s.mast or "0%",
         s.hit or "0%", s.exp or "0%", s.dodge or "0%", s.parry or "0%", s.armor or 0,
-        s.pvp or "0%", s.mp5 or 0, s.resil or "0%"
+        s.pvp or "0%", s.mp5 or 0, s.resil or "0%", string.format("%.2f%%", GetBlockChance and GetBlockChance() or 0)
     }, ",")
 
     local raids = TG:GetMyRaids()
@@ -42,11 +42,19 @@ local function SerializeData(d)
         table.insert(pParts, p.name .. ":" .. p.rank .. "/" .. p.max)
     end
 
-    return "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|" .. cmStr .. "|" .. table.concat(cmTiers, ",") .. "|" .. table.concat(pParts, ";")
+    local r2, sb2 = GetPersonalRatedInfo and GetPersonalRatedInfo(1) or 0, 0
+    local r3, sb3 = GetPersonalRatedInfo and GetPersonalRatedInfo(2) or 0, 0
+    local r5, sb5 = GetPersonalRatedInfo and GetPersonalRatedInfo(3) or 0, 0
+    local rbg, sbr = GetPersonalRatedInfo and GetPersonalRatedInfo(4) or 0, 0
+    local bestSeason = math.max(sb2 or 0, sb3 or 0, sb5 or 0, sbr or 0)
+    local hks = GetPVPLifetimeStats and (GetPVPLifetimeStats() or 0) or 0
+    local pvpStr = table.concat({ r2 or 0, r3 or 0, r5 or 0, rbg or 0, bestSeason, hks }, ",")
+
+    return "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|" .. cmStr .. "|" .. table.concat(cmTiers, ",") .. "|" .. table.concat(pParts, ";") .. "|" .. pvpStr
 end
 
 local function DeserializeAndApply(sender, payload)
-    local stStr, rStr, cmStr, cmTierStr, pStr = string.match(payload, "^DATA2|([^|]+)|([^|]+)|([^|]+)|([^|]*)|?(.*)$")
+    local stStr, rStr, cmStr, cmTierStr, pStr, pvpStr = string.match(payload, "^DATA2|([^|]+)|([^|]+)|([^|]+)|([^|]*)|([^|]*)|?(.*)$")
     if not stStr then return end
 
     local v = { strsplit(",", stStr) }
@@ -57,7 +65,7 @@ local function DeserializeAndApply(sender, payload)
         sta = tonumber(v[5]) or 0, int = tonumber(v[6]) or 0, spi = tonumber(v[7]) or 0,
         ap = tonumber(v[8]) or 0, sp = tonumber(v[9]) or 0, crit = v[10], haste = v[11],
         mast = v[12], hit = v[13], exp = v[14], dodge = v[15], parry = v[16],
-        armor = tonumber(v[17]) or 0, pvp = v[18], mp5 = tonumber(v[19]) or 0, resil = v[20] or "0%"
+        armor = tonumber(v[17]) or 0, pvp = v[18], mp5 = tonumber(v[19]) or 0, resil = v[20] or "0%", block = v[21] or "0%"
     }
 
     local rNames = { "Siege of Orgrimmar", "Throne of Thunder", "Terrace of Endless Spring", "Heart of Fear", "Mogu'shan Vaults" }
@@ -115,31 +123,53 @@ local function DeserializeAndApply(sender, payload)
         end
         cached.syncedProfs = sProfs
     end
+    if pvpStr and pvpStr ~= "" then
+        local pv = { strsplit(",", pvpStr) }
+        cached.syncedPvP = {
+            r2 = tonumber(pv[1]) or 0, r3 = tonumber(pv[2]) or 0,
+            r5 = tonumber(pv[3]) or 0, rbg = tonumber(pv[4]) or 0,
+            best = tonumber(pv[5]) or 0, hks = tonumber(pv[6]) or 0
+        }
+    end
 
     TG.Cache[targetKey] = cached
 
     if TG.Frame and TG.Frame:IsShown() and TG.CurrentData then
         if TG.CurrentData.name == targetKey or ShortName(TG.CurrentData.name) == shortSender then
+            cached.unit = TG.CurrentData.unit or TG.InspectUnit
+            cached.ilvl = (cached.ilvl and cached.ilvl > 0) and cached.ilvl or TG.CurrentData.ilvl
+            cached.specID = (cached.specID and cached.specID > 0) and cached.specID or TG.CurrentData.specID
+            cached.role = cached.role or TG.CurrentData.role
+            cached.reforged = cached.reforged or TG.CurrentData.reforged
+            cached.socFilled = cached.socFilled or TG.CurrentData.socFilled
+            cached.socTotal = cached.socTotal or TG.CurrentData.socTotal
+            cached.enchCur = cached.enchCur or TG.CurrentData.enchCur
+            cached.enchMax = cached.enchMax or TG.CurrentData.enchMax
             TG:UpdateUI(cached)
         end
     end
 end
 
-function TG:RequestSyncData(unit)
+function TG:RequestSyncData(unit, force)
     if not UnitExists(unit) or not UnitIsPlayer(unit) or UnitIsUnit(unit, "player") then return end
     local rawName, realm = UnitName(unit)
-    local fullName = (realm and realm ~= "") and (rawName .. "-" .. realm) or GetUnitName(unit, true)
-    if not fullName or (GetTime() - (lastReq[fullName] or 0)) < 15 then return end
-    lastReq[fullName] = GetTime()
+    if not rawName or rawName == "" then return end
+    local fullName = (realm and realm ~= "") and (rawName .. "-" .. realm) or rawName
+    if not force and (GetTime() - (lastReq[rawName] or 0)) < 5 then return end
+    lastReq[rawName] = GetTime()
 
     if UnitInRaid(unit) then
-        SendAddonMessage(PREFIX, "REQ:" .. ShortName(fullName), "RAID")
+        SendAddonMessage(PREFIX, "REQ:" .. rawName, "RAID")
     elseif UnitInParty(unit) then
-        SendAddonMessage(PREFIX, "REQ:" .. ShortName(fullName), "PARTY")
+        SendAddonMessage(PREFIX, "REQ:" .. rawName, "PARTY")
+    elseif UnitIsInMyGuild and UnitIsInMyGuild(unit) then
+        SendAddonMessage(PREFIX, "REQ:" .. rawName, "GUILD")
     elseif UnitFactionGroup(unit) == UnitFactionGroup("player") then
-        suppressErrorUntil = GetTime() + 1.5
-        SendAddonMessage(PREFIX, "REQ", "WHISPER", fullName)
-        SendAddonMessage(PREFIX, "VER:" .. (GetAddOnMetadata("TwinGear", "Version") or "2.3.2"), "WHISPER", fullName)
+        suppressErrorUntil = GetTime() + 2.0
+        SendAddonMessage(PREFIX, "REQ", "WHISPER", rawName)
+        if fullName ~= rawName then
+            SendAddonMessage(PREFIX, "REQ", "WHISPER", fullName)
+        end
     end
 end
 
