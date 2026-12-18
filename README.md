@@ -37,7 +37,7 @@ TwinGear calculates exact Level 90 rating conversions from your gear, reforges, 
 * **Instant Mouseover Tooltips (`/tg tooltip`):** Hover your cursor over any player to immediately see their active **Specialization & Role**, true **Equipped Item Level**, **PvE/PvP Readiness** (missing gems/enchants, PvP gear count, tier set status), and **Live P2P Synced Data** (exact stats, raid progression, and Challenge Mode medals).
 * **Dual Inspection Modes (`Exact Stats` vs. `Gear Audit`):**
   * **Exact Stats:** Uses hidden addon channels (`GUILD`, `RAID`, `PARTY`, `BATTLEGROUND`, `WHISPER`) to share 100% accurate character sheet percentages and active buffs between TwinGear users.
-  * **Gear Audit (Universal Fallback):** Works seamlessly even on players who **do not** have TwinGear installed / Only with limitations, if the player does not have the addon ) — auditing their gear, item upgrades, tier bonuses, and missing enhancements without lag or inspect locks.
+  * **Gear Audit (Universal Fallback):** Works seamlessly even on players who **do not** have TwinGear installed ( Only with limitations, if the player does not have the addon ) — auditing their gear, item upgrades, tier bonuses, and missing enhancements without lag or inspect locks.
 
 ---
 ## ⚔️ Complete 11-Class & 34-Specialization Coverage (PvE & PvP)
