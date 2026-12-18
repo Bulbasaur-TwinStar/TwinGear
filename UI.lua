@@ -557,14 +557,25 @@ function TG:InitUI()
     local gbLine = TG:CreateLine(grpBox, 816, 0.30); gbLine:SetPoint("BOTTOMLEFT", 16, 26)
     local h3 = grpBox:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); h3:SetPoint("BOTTOM", 0, 9)
     h3:SetText("|cff888888Left-Click row to inspect gear  •  Right-Click to link in chat  •  Scroll with mouse wheel|r")
-    TG.SetMiniMode = SetMiniMode
-    if TwinGearDB and TwinGearDB.pos and TwinGearDB.pos[1] == "TOP" then
-        ApplyTopCenterScreen(TwinGearDB.pos[3], TwinGearDB.pos[4])
-    else
+    local function RestorePos()
+        if TwinGearDB and TwinGearDB.pos and TwinGearDB.pos[1] == "TOP" and TwinGearDB.pos[3] and TwinGearDB.pos[4] then
+            ApplyTopCenterScreen(TwinGearDB.pos[3], TwinGearDB.pos[4])
+            return
+        end
         f:ClearAllPoints()
         f:SetPoint("TOP", UIParent, "TOP", 0, -18)
     end
+    TG.RestoreWindowPos = RestorePos
+    TG.SetMiniMode = SetMiniMode
+    RestorePos()
     SetMiniMode(true)
+    local posEv = CreateFrame("Frame")
+    posEv:RegisterEvent("ADDON_LOADED")
+    posEv:SetScript("OnEvent", function(_, _, name)
+        if name == "TwinGear" then
+            RestorePos()
+        end
+    end)
     f:Show()
 end
 
