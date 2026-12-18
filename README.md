@@ -1,39 +1,37 @@
-# ⚔️ TwinGear v2.3.3 — Complete PvE & PvP Character Analyzer, 34-Spec Stat & Breakpoint Advisor, Smart Tooltips, Raid Scanner & Account Roster (MoP 5.4.8)
+# ⚔️ TwinGear v2.3.4 — MoP 5.4.8 Character Analyzer, 34-Spec Guide & Raid Scanner
 
-**TwinGear v2.3.3** is an all-in-one PvE & PvP gear auditor, real-time stat & breakpoint advisor, 5–40 man raid/BG scanner, smart mouseover tooltip enhancer, and multi-character account tracker built specifically for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
+**TwinGear v2.3.4** is an all-in-one PvE and PvP gear auditor, real-time stat advisor, raid and battleground scanner, mouseover tooltip enhancer, and account roster tracker built for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
 
-Instead of relying on outdated retail formulas or generic GearScore numbers, TwinGear uses **authentic MoP 5.4.8 combat rating conversions at Level 90**, class- and specialization-specific stat weights, dynamic racial/buff adjustments, and zero-blame peer-to-peer (P2P) synchronization.
+It calculates authentic Level 90 combat rating conversions, dynamic racial and raid buff adjustments, specialization stat priorities, and peer-to-peer (P2P) stat synchronization.
 
 ---
 
-## ✨ What's New in v2.3.3
+## ✨ What's New in v2.3.4
 
-- **📐 Corner Window Resizing & Reset:** Added a visible bottom-right resize grip that locks the top-left corner while dragging, complete with a clean tooltip and Right-Click reset to 100%.
-- **🏆 100% Personal Raid & Challenge Mode Tracking:** Rebuilt raid kill statistics (`GetStatistic`) and MoP Challenge Mode detection (`GetChallengeModeMapPlayerStats` + achievement fallback) so every character shows strictly its own kills, medals, and best times without account-wide bleed-over.
-- **📊 Dynamic 34-Spec Stat Sorting & Tank/Healer Depth:** Secondary stats automatically sort by each specialization's priority independently in PvE and PvP, including live **Armor**, **Shield Block** (Prot Warrior/Paladin), **Dodge/Parry**, and **Combat Mana Regen (MP5)** for Healers.
-- **🛡️ Verified-Only Mode (`[No TwinGear Detected]`):** Removed unverified stat guesses when inspecting players without the addon — displaying strictly 100% verified gear audits, active buffs, and target spec caps with clear P2P sync indicators (`[Local Character]` vs. `[Sync Active]`).
-- **💎 Dedicated Meta Gem & Quality Cloak Audit:** Added a separate **Meta Gem** row distinguishing standard gems from the 4 Wrathion Legendary Primal Diamonds, instant quality coloring for Legendary/Epic cloaks, and unified color-coded tooltips across all PvE and PvP panels.
-- **🔄 Symmetrical Header & v2.3.3 Sync Broadcast:** Centered character titles above the 3D model, moved **History** to the top-right, and updated addon metadata across all modules for automatic update alerts.
+- **📌 Persistent Mini-Bar (200×20 px):** Starts cleanly in a compact bar showing your name, equipped iLvl, and spec while saving its screen position across reloads and logins.
+- **🖱️ Window Controls & Position Lock:** Double-click the bar or header to expand or collapse the window directly beneath it, right-click the bar to lock or unlock its position, and right-click the resize grip to maximize to 145%.
+- **📖 Complete 34-Spec How to Play Guides:** Hovering over **Sec. Priority** reveals accurate SoO BiS gems, enchants, consumables, openers, single-target and AoE rotations, and talent-aware tips for every specialization.
+- **🛡️ Accurate PvP Gear Audit:** Ignores Gladiator transmogs and socketed PvP gems when counting equipped PvP items.
+- **🏆 Personal Raid & Challenge Mode Stats:** Tracks strictly per-character raid kills, medals, and best times alongside 5-tab navigation (**PvE**, **PvP**, **Equipment**, **Group Scan**, **Alts & Currencies**).
 
-- **⚔ Dedicated 34-Spec PvP Tab (PvP.lua):** Tracks live PvP Power, PvP Resilience, Hit/Expertise soft caps, and spell hit caps across all 11 classes and 34 specializations.
-- **🏟 Arena & RBG Priorities + Guide Tooltips:** Displays side-by-side stat priorities for Arena and RBG, recommended gems/enchants, and interactive hover tooltips explaining cap differences.
-- **🛡 PvP Gear & Rating Audit:** Checks equipped PvP items, CC Break / Proc trinkets, BG food/flasks, Arena/RBG ratings, and Honor/Conquest points.
+- **⚔️ Dedicated 34-Spec PvP Tab (`PvP.lua`):** Tracks live PvP Power, PvP Resilience, Hit/Expertise soft caps, and spell hit caps across all 11 classes and 34 specializations.
+- **🏟️ Arena & RBG Priorities + Guide Tooltips:** Displays side-by-side stat priorities for Arena and RBG, recommended gems/enchants, and interactive hover tooltips explaining cap differences.
+- **🛡️ PvP Gear & Rating Audit:** Checks equipped PvP items, CC Break / Proc trinkets, BG food/flasks, Arena/RBG ratings, and Honor/Conquest points.
 - **💬 Smart Mouseover Tooltips & P2P Sync:** Hover over players to view their specialization, equipped iLvl, and live synced stats.
 - **🎨 Clean 5-Tab Interface:** Easy switching between **PvE**, **PvP**, **Equipment**, **Group Scan**, and **Alts & Currencies**, plus automatic update notices.
-- **🔧 Core Data, Localization & Bindings Update:** Refined MoP 5.4.8 stat formulas, class guides, PvP tables, translations, and keybindings (`MoPData.lua`, `SpecGuide.lua`, `Stats.lua`, `PvP.lua`, `Locales.lua`, `Bindings.xml`).
-
+- **🔧 Core Data, Localization & Bindings Update:** Refined MoP 5.4.8 stat formulas, class guides, rotation tables, PvP tables, translations, and keybindings (`MoPData.lua`, `SpecGuide.lua`, `SpecTooltips.lua`, `Stats.lua`, `PvP.lua`, `Locales.lua`, `Bindings.xml`).
 
 ---
 
 ## 🧠 Smart Stats, Breakpoints, Tooltips & Live Gearing Advice
 
-### 1. Authentic MoP 5.4.8 Stat & Breakpoint Engine (`Stats.lua` & `SpecGuide.lua`)
+### 1. Authentic MoP 5.4.8 Stat & Breakpoint Engine (`Stats.lua`, `SpecGuide.lua` & `SpecTooltips.lua`)
 TwinGear calculates exact Level 90 rating conversions from your gear, reforges, gems, enchants, racials, and raid buffs:
 * **Dynamic Hit & Expertise Caps:**
   * **PvE:** Tracks `7.50%` (`2,550` rating) Melee/Ranged Hit, `15.00%` (`5,100` rating) Caster Spell Hit, and `7.50%` / `15.00%` Expertise caps, automatically adjusting for **Draenei (`+1%` Hit)**, **Weapon Expertise Racials** (*Human*, *Dwarf*, *Orc*, *Gnome*, *Troll*), and **Spirit/Expertise-to-Hit** caster conversions.
   * **PvP:** Tracks `3.00%` (`1,020` rating) Melee/Ranged Hit & Expertise soft caps and `6.00%` (`2,040` rating) Caster Spell Hit so you never waste secondary stats on overcapped ratings in Arenas or RBGs.
 * **Haste Breakpoints & Crit Caps:** Calculates exact Haste rating thresholds for extra DoT/HoT ticks and GCD reductions (factoring in **Goblin `+1%` Haste** and the **5% Raid Haste aura**), plus **Shatter** soft caps for *Frost Mages*.
-* **Actionable Color-Coded Advice:** Every stat and cap is highlighted in **Green** (optimal/capped), **Yellow** (near cap), or **Red** (under/overcapped) with the exact rating difference needed to optimize your reforging and gemming.
+* **Actionable Color-Coded Advice & How to Play Guides:** Every stat and cap is highlighted in **Green** (optimal/capped), **Yellow** (near cap), or **Red** (under/overcapped), while hovering over **Sec. Priority** reveals complete MoP 5.4.8 openers, single-target/AoE rotations, and talent-aware tips.
 
 ### 2. Smart Mouseover Tooltips & Zero-Blame P2P Sync (`TwinGear.lua` & `Sync.lua`)
 * **Instant Mouseover Tooltips (`/tg tooltip`):** Hover your cursor over any player to immediately see their active **Specialization & Role**, true **Equipped Item Level**, **PvE/PvP Readiness** (missing gems/enchants, PvP gear count, tier set status), and **Live P2P Synced Data** (exact stats, raid progression, and Challenge Mode medals).
@@ -44,7 +42,7 @@ TwinGear calculates exact Level 90 rating conversions from your gear, reforges, 
 ---
 ## ⚔️ Complete 11-Class & 34-Specialization Coverage (PvE & PvP)
 
-TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds, and tailored **Arena (2v2/3v3)** vs. **BG/RBG** gearing advice for every single class and specialization in *Mists of Pandaria 5.4.8*:
+TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds, complete **How to Play** rotation guides (Opener, Single-Target, AoE/Cleave & Key Mechanics), and tailored **Arena (2v2/3v3)** vs. **BG/RBG** gearing advice for every single class and specialization in *Mists of Pandaria 5.4.8*:
 
 | **Class** | **Specializations Covered (34 Total)** | **Key PvE & PvP Breakpoints / Priorities Tracked** |
 |---|---|---|
@@ -60,39 +58,42 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 | **Warlock** | Affliction, Demonology, Destruction | 15% PvE / 6% PvP Spell Hit cap, Affliction Agony/Corruption/UA Haste breakpoints (`4,717` / `6,637` / `9,778` / `13,737`), Demo Doom Haste breakpoint (`8,064`), Destro Mastery Chaos Bolt scaling |
 | **Warrior** | Arms, Fury, Protection | 7.5% PvE / 3% PvP Hit & Expertise caps (15% PvE Expertise hard cap for Prot), Crit Enrage scaling, Arms Arena/RBG cleave Crit vs. Mastery, Prot Shield Block/Barrier & RBG Flag Carrier survivability |
 
-
 ---
 
 ## 📋 Complete Tab-by-Tab Guide
 
-1. 📊 PvE: Primary and secondary stats, tank avoidance, interactive 3D character preview, and color-coded spec priorities.
-2. ⚔ PvP: Live PvP Power, PvP Resilience, 3% Hit/Exp caps, Arena and RBG stat weights, and hover tooltips explaining rating caps.
-3. 🛡 Equipment: Full 16-slot gear check with item upgrades, tier sets, legendary cloak, meta gem, and missing enchants or sockets.
-4. 👥 Group Scan: Fast 5–40 man raid and battleground scanner showing roles, specs, flask/food buffs, and gear readiness.
-5. 🌟 Alts & Currencies: Account overview for up to 50 characters tracking item levels, currencies, bonus rolls, weekly world bosses, and raid lockouts.
+1. **📌 Compact Mini-Bar:** Shows your name, equipped iLvl, and spec at a glance. **Left Double-Click** expands/collapses the full analyzer window; **Right-Click** locks or unlocks its screen position.
+2. **📊 PvE:** Primary and secondary stats, tank avoidance, interactive 3D character preview, and color-coded spec priorities with full **How to Play** tooltips.
+3. **⚔️ PvP:** Live PvP Power, PvP Resilience, 3% Hit/Exp caps, Arena and RBG stat weights, and hover tooltips explaining rating caps.
+4. **🛡️ Equipment:** Full 16-slot gear check with item upgrades, tier sets, legendary cloak, meta gem, and missing enchants or sockets.
+5. **👥 Group Scan:** Fast 5–40 man raid and battleground scanner showing roles, specs, flask/food buffs, and gear readiness.
+6. **🌟 Alts & Currencies:** Account overview for up to 50 characters tracking item levels, currencies, bonus rolls, weekly world bosses, and raid lockouts.
 
 ---
 
-## 🎮 Slash Commands & Keybindings
+## 🎮 Slash Commands, Mouse Controls & Keybindings
 
-| Command | Action |
+| Command / Control | Action |
 | :--- | :--- |
-| `/tg` or `/twingear` | Toggle the main TwinGear window |
+| `/tg` or `/twingear` | Toggle the TwinGear mini-bar / main window |
 | `/tg scan` | Start a full Party / Raid / BG scan |
 | `/tg tooltip` | Toggle mouseover iLvl & specialization tooltips |
 | `/tg minimap` | Toggle the minimap button |
-| `/tg reset` | Reset window position and scale to default |
+| `/tg reset` | Reset window position, lock state, and scale to default |
 | `/tgclearalts` | Clear all saved alt characters (or use the `Clear Alts` button in UI) |
+| **Left Double-Click (Bar / Header)** | Smoothly expand or collapse the full analyzer window |
+| **Right-Click (Bar / Header)** | Lock or unlock the window's screen position |
+| **Right-Click (Bottom-Right Grip)** | Instantly maximize the window to **145%** |
 
-- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.3.3`.
-* **Quick Inspect:** Right-click any player name in chat or unit frames and select **TwinGear Inspect**, or click the integrated button on your Character (`C`) and Inspect frames.
+- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.3.4`.
+- **Quick Inspect:** Right-click any player name in chat or unit frames and select **TwinGear Inspect**, or click the integrated button on your Character (`C`) and Inspect frames.
 
 ---
 
 ## 📥 Download & Installation (Windows, Linux & macOS)
 
-1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.3) and download **`TwinGear.zip`** (`v2.3.3`).
-2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `Textures/`, etc.).
+1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.3.4) and download **`TwinGear.zip`** (`v2.3.4`).
+2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `SpecGuide.lua`, `SpecTooltips.lua`, `Textures/`, etc.).
 3. Copy the **`TwinGear`** folder into your `World of Warcraft/Interface/AddOns/` directory.
 4. Restart the game or type `/reload` in chat.
 
