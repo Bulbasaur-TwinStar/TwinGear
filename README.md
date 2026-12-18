@@ -1,3 +1,15 @@
+<img width="1267" height="1006" alt="Snímek obrazovky_20261218_133217" src="https://github.com/user-attachments/assets/f8b77331-86fc-433e-ad7a-5596cbeae6db" />
+<img width="1302" height="995" alt="Snímek obrazovky_20261218_133252" src="https://github.com/user-attachments/assets/29af3276-a480-4b0e-a49f-80048cb86c1e" />
+<img width="1259" height="1048" alt="Snímek obrazovky_20261218_144121" src="https://github.com/user-attachments/assets/5a816b3d-7458-4f7a-9bda-c4ddc2b46cfc" />
+<img width="1248" height="985" alt="Snímek obrazovky_20261218_144824" src="https://github.com/user-attachments/assets/fff34d58-927e-4f72-9b8d-93e66dc99967" />
+<img width="2336" height="1357" alt="Snímek obrazovky_20261218_144841" src="https://github.com/user-attachments/assets/6f5d9898-4c41-4c86-894d-64f28ddb59ca" />
+<img width="2338" height="1356" alt="Snímek obrazovky_20261218_144932" src="https://github.com/user-attachments/assets/64832141-c519-41ca-9eba-b3153913e485" />
+<img width="4096" height="2160" alt="Snímek obrazovky_20261218_145038" src="https://github.com/user-attachments/assets/adf14858-1157-4970-90e9-5d0c687d78b0" />
+<img width="812" height="300" alt="Snímek obrazovky_20261218_145130" src="https://github.com/user-attachments/assets/3776ee29-309f-437d-bf0f-2d7692ff093e" />
+<img width="813" height="255" alt="Snímek obrazovky_20261218_145253" src="https://github.com/user-attachments/assets/27f7eb33-8dc5-4875-8972-a516897b8cbe" />
+<img width="437" height="83" alt="Snímek obrazovky_20261218_145309" src="https://github.com/user-attachments/assets/88c8f45f-2b74-42fe-8fc0-48ecd5896906" />
+<img width="562" height="225" alt="Snímek obrazovky_20261218_145532" src="https://github.com/user-attachments/assets/c961466a-6d5c-4070-9c69-2364377e45ee" />
+<img width="682" height="242" alt="Snímek obrazovky_20261218_145646" src="https://github.com/user-attachments/assets/de42027f-0da9-4f49-b1be-c6da1ea4e314" />
 # ⚔️ TwinGear v2.3.3 — Complete PvE & PvP Character Analyzer, 34-Spec Stat & Breakpoint Advisor, Smart Tooltips, Raid Scanner & Account Roster (MoP 5.4.8)
 
 **TwinGear v2.3.3** is an all-in-one PvE & PvP gear auditor, real-time stat & breakpoint advisor, 5–40 man raid/BG scanner, smart mouseover tooltip enhancer, and multi-character account tracker built specifically for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
