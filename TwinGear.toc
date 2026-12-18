@@ -1,10 +1,9 @@
 ## Interface: 50400
-## Title: |cffffd100Twin|r|cff00ff00Gear|r |cff3399ff2.3.3|r
+## Title: |cffffd100Twin|r|cff00ff00Gear|r |cff3399ff2.3.4|r
 ## Notes: Komunitni MoP 5.4.8 analyza postavy, altu, World Bossu a raidu (TwinStar Helios & Perses)
 ## Author: Bulbasaur of TwinStar
-## Version: 2.3.3
+## Version: 2.3.4
 ## SavedVariables: TwinGearDB
-
 Locales.lua
 MoPData.lua
 Stats.lua

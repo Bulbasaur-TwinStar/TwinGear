@@ -1,4 +1,4 @@
--- TwinGear 2.3.3 - Unified Color-Coded Tooltip & Advice System
+-- TwinGear 2.3.4 - Unified Color-Coded Tooltip & Advice System
 local _, TG = ...
 if not TG then return end
 
@@ -223,11 +223,25 @@ local function EnrichAllTooltips(data)
                         { "Stat Priority:", "|cffffd100" .. info.pvePrio .. "|r" }
                     }, "ANCHOR_RIGHT")
                 elseif string.find(lbl, "Priority", 1, true) then
-                    local pLines = { { "Standard BiS:", "|cffffd100" .. info.pvePrio .. "|r" } }
-                    if info.altBuild then table.insert(pLines, { "Heroic / Alt BiS:", "|cffffae42" .. info.altBuild .. "|r" }) end
-                    table.insert(pLines, { "Weapon / Key Ench:", "|cff00ff00" .. info.pveEnch .. "|r" })
+                    local pLines = {
+                        "|cffffd100[ Gear, Enchants & Gems ]|r",
+                        { "Standard BiS:", "|cffffd100" .. info.pvePrio .. "|r" }
+                    }
+                    if info.altBuild then
+                        table.insert(pLines, { "Heroic / Alt BiS:", "|cffffae42" .. info.altBuild .. "|r" })
+                    end
+                    table.insert(pLines, { "Weapon / Enchants:", "|cff00ff00" .. info.pveEnch .. "|r" })
                     table.insert(pLines, { "SoO BiS Gems:", "|cff66d9ff" .. info.pveGems .. "|r" })
-                    table.insert(pLines, { "Raid Consumables:", "|cffffffff" .. info.food .. " + " .. info.flask .. "|r" })
+                    table.insert(pLines, { "Consumables:", "|cffffffff" .. info.food .. " + " .. info.flask .. "|r" })
+                    local rot = TG.GetSpecRotation and TG:GetSpecRotation(d and d.class, d and d.spec, info and info.name)
+                    if rot then
+                        table.insert(pLines, " ")
+                        table.insert(pLines, "|cffffd100[ How to Play — MoP 5.4.8 ]|r")
+                        table.insert(pLines, { "Opener:", "|cff00ccff" .. rot.opener .. "|r" })
+                        table.insert(pLines, { "Single-Target:", "|cffffffff" .. rot.single .. "|r" })
+                        table.insert(pLines, { "AoE / Cleave:", "|cff66d9ff" .. rot.aoe .. "|r" })
+                        table.insert(pLines, { "Key Mechanic:", "|cff00ff00" .. rot.mech .. "|r" })
+                    end
                     TG:SetTip(r, info.name .. " — SoO 5.4.8 Guide", pLines, "ANCHOR_RIGHT")
                 end
             end
@@ -241,7 +255,7 @@ local function EnrichAllTooltips(data)
     end
 
     if TwinGearMinimapButton and not TwinGearMinimapButton.__tgTip then
-        TG:SetTip(TwinGearMinimapButton, "TwinGear 2.3.3", {
+        TG:SetTip(TwinGearMinimapButton, "TwinGear 2.3.4", {
             { "Left-Click:", "|cff00ff00Open / Close TwinGear Analyzer|r" },
             { "Right-Click:", "|cff00ccffOpen Group Scan & Scan Raid/Party|r" },
             { "Drag:", "|cffffd100Move button around minimap|r" }

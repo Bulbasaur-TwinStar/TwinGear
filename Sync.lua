@@ -202,7 +202,7 @@ function TG:InitSync()
     end)
 end
 
-local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.3.3"
+local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.3.4"
 local verNotified = false
 local lastVerBroadcast = 0
 local verSentThisSession = false

@@ -1,4 +1,4 @@
-BINDING_HEADER_TWINGEAR = "TwinGear 2.3.3"
+BINDING_HEADER_TWINGEAR = "TwinGear 2.3.4"
 BINDING_NAME_TWINGEAR_TOGGLE = "Toggle TwinGear Window"
 
 local addonName, TG = ...
@@ -613,12 +613,22 @@ ev:RegisterEvent("SKILL_LINES_CHANGED")
 
 ev:SetScript("OnEvent", function(self, event, arg1)
     if event == "ADDON_LOADED" and arg1 == addonName then
+
         TwinGearDB = TwinGearDB or { scale = 1.0, showTip = true }
         if TG.InitUI then TG:InitUI() end
         if TG.InitSync then TG:InitSync() end
 
     elseif event == "PLAYER_ENTERING_WORLD" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.3 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
+        if TG.InitUI then TG:InitUI() end
+        if TG.SetMiniMode then TG.SetMiniMode(true) end
+        if TG.Frame then TG.Frame:Show() end
+        TG:After(1.5, function()
+            TG:ScanUnit("player", true)
+            if TG.SetMiniMode and TG.Frame and TG.Frame.__isMini then
+                TG.SetMiniMode(true)
+            end
+        end)
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.4 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
         TG:ScanUnit("player", false)
         if TG.SaveCurrentAlt and TG.Cache[GetUnitName("player", true)] then
             TG:SaveCurrentAlt(TG.Cache[GetUnitName("player", true)])
@@ -750,7 +760,7 @@ SlashCmdList["TWINGEAR"] = function(msg)
     if not TG.Frame then return end
     local cmd = string.lower(strtrim(msg or ""))
     if cmd == "help" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.3 commands:")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.3.4 commands:")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg|r - Toggle main window")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg scan|r - Open Group Scan & scan party/raid")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg tooltip|r - Toggle iLvl in player tooltip")
@@ -776,7 +786,7 @@ SlashCmdList["TWINGEAR"] = function(msg)
         TG.Frame:SetScale(1.0); TG.Frame:ClearAllPoints(); TG.Frame:SetPoint("CENTER")
         DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r window position and scale reset.")
     else
-        if TG.Frame:IsShown() then TG.Frame:Hide()
+        if TG.Frame:IsShown() and not TG.Frame.__isMini then if TG.SetMiniMode then TG.SetMiniMode(true) else TG.Frame:Hide() end
         else
             TG.Frame:Show()
             if UnitExists("target") and UnitIsPlayer("target") then TG:RequestInspect("target", true)

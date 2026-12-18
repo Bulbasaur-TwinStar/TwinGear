@@ -43,6 +43,8 @@ function TG:CreateBox(parent, w, h, alpha)
 end
 
 function TG:AddCorners(parent, size, offset)
+    parent.__corners = parent.__corners or {}
+    parent.__corners = parent.__corners or {}
     size = size or 52
     offset = offset or 4
     local corners = {
@@ -53,6 +55,7 @@ function TG:AddCorners(parent, size, offset)
     }
     for _, c in ipairs(corners) do
         local t = parent:CreateTexture(nil, "OVERLAY", nil, 4)
+    table.insert(parent.__corners, t)
         t:SetTexture(TG.TEX .. "TG_ModernCorner")
         t:SetTexCoord(c[4], c[5], c[6], c[7])
         t:SetSize(size, size)
@@ -60,7 +63,6 @@ function TG:AddCorners(parent, size, offset)
         t:SetVertexColor(0.95, 0.78, 0.35, 1)
     end
 end
-
 function TG:CreateLine(parent, w, a)
     local ln = parent:CreateTexture(nil, "ARTWORK")
     ln:SetTexture(TG.FLAT)
