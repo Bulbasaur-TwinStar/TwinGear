@@ -1,4 +1,4 @@
--- TwinGear 2.3.4 - Symmetrical 880x510 PvP Analyzer (Sync & No-Sync Ready)
+-- TwinGear 2.4.0 - Symmetrical 880x510 PvP Analyzer (Sync & No-Sync Ready)
 local _, TG = ...
 if not TG then return end
 

@@ -1,4 +1,4 @@
--- TwinGear 2.3.4 - Unified Color-Coded Tooltip & Advice System
+-- TwinGear 2.4.0 - Unified Color-Coded Tooltip & Advice System
 local _, TG = ...
 if not TG then return end
 
@@ -10,6 +10,25 @@ function TG:SetTip(frame, title, lines, anchor)
 end
 
 local function ApplyButtonTooltips()
+
+    local f = TG.Frame or _G["TwinGearFrame"]
+    if f and f.BookBtn then
+        f.BookBtn:SetFrameLevel((f.__topBar and f.__topBar:GetFrameLevel() or f:GetFrameLevel()) + 15)
+        TG:SetTip(f.BookBtn, "Guides & Tools — Guides & Raid Utilities", {
+            { "Included Modules:", "|cff00ccffHow to Play (PvE) & More|r" },
+            "|cffccccccOpens the Guides & Tools hub where you can pick guides (How to Play PvE/PvP) and raid utilities.|r",
+            "|cff00ff00Left-Click to open Guides & Tools|r"
+        }, "ANCHOR_BOTTOMRIGHT")
+        f.BookBtn:SetScript("OnClick", function()
+            if TG.ToggleBookHub then
+                TG:ToggleBookHub()
+            elseif TG.OpenTwinStarBook then
+                local d = TG.CurrentData
+                TG:OpenTwinStarBook(d and (d.classToken or d.class) or select(2, UnitClass("player")), d and d.spec or nil)
+            end
+        end)
+    end
+
     local f = TG.Frame or _G["TwinGearFrame"]
     if not f or f.__tgBtnTipsReady then return end
     f.__tgBtnTipsReady = true
@@ -193,58 +212,13 @@ local function EnrichAllTooltips(data)
             TG:SetTip(ar[7], "Gems & Enchants Audit", gLines, "ANCHOR_RIGHT")
         end
         if ar[8] then
-            local pLines = {}
-            for _, ln in ipairs(ar[8].tipLines or {}) do if type(ln) ~= "table" or ln[1] ~= "Audit Tip:" then table.insert(pLines, ln) end end
-            table.insert(pLines, { "Audit Tip:", "|cff00ccffMaxing two crafting professions (600) provides +320 primary stat (or +480 Stamina).|r" })
-            TG:SetTip(ar[8], "Professions Audit", pLines, "ANCHOR_RIGHT")
-        end
-    end
-
-    if info and f.SpecGuideFrame and f.SpecGuideFrame.Rows then
-        for _, r in ipairs(f.SpecGuideFrame.Rows) do
-            if r:IsShown() and r.L then
-                local lbl = (r.L:GetText() or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
-                if string.find(lbl, "Hit", 1, true) then
-                    TG:SetTip(r, info.name .. " — PvE Hit Cap", {
-                        { "Target / Status:", r.R:GetText() or "-" },
-                        { "Conversion:", "|cff00ccff340 Hit Rating = 1.00% Hit (at Level 90)|r" },
-                        { "Audit Tip:", "|cff00ff00Use Reforging to reach the exact Hit cap without wasting extra rating.|r" }
-                    }, "ANCHOR_RIGHT")
-                elseif string.find(lbl, "Exp", 1, true) then
-                    TG:SetTip(r, info.name .. " — PvE Expertise Cap", {
-                        { "Target / Status:", r.R:GetText() or "-" },
-                        { "Conversion:", "|cff00ccff340 Expertise Rating = 1.00% Expertise (at Level 90)|r" },
-                        { "Role Note:", info.role == "TANK" and "|cffffaa00Tanks benefit up to 15.0% Hard Cap to prevent Boss Parries & boost active mitigation.|r" or "|cff00ff00Melee & Hunters need 7.5% Soft Cap (attacking from behind).|r" }
-                    }, "ANCHOR_RIGHT")
-                elseif string.find(lbl, "Haste", 1, true) then
-                    TG:SetTip(r, info.name .. " — PvE Haste Breakpoints", {
-                        { "Breakpoints:", r.R:GetText() or "-" },
-                        { "Mechanic:", "|cffccccccAdds an extra tick to primary DoTs or HoTs (with 5% Raid Haste buff & Goblin racial).|r" },
-                        { "Stat Priority:", "|cffffd100" .. info.pvePrio .. "|r" }
-                    }, "ANCHOR_RIGHT")
-                elseif string.find(lbl, "Priority", 1, true) then
-                    local pLines = {
-                        "|cffffd100[ Gear, Enchants & Gems ]|r",
-                        { "Standard BiS:", "|cffffd100" .. info.pvePrio .. "|r" }
-                    }
-                    if info.altBuild then
-                        table.insert(pLines, { "Heroic / Alt BiS:", "|cffffae42" .. info.altBuild .. "|r" })
-                    end
-                    table.insert(pLines, { "Weapon / Enchants:", "|cff00ff00" .. info.pveEnch .. "|r" })
-                    table.insert(pLines, { "SoO BiS Gems:", "|cff66d9ff" .. info.pveGems .. "|r" })
-                    table.insert(pLines, { "Consumables:", "|cffffffff" .. info.food .. " + " .. info.flask .. "|r" })
-                    local rot = TG.GetSpecRotation and TG:GetSpecRotation(d and d.class, d and d.spec, info and info.name)
-                    if rot then
-                        table.insert(pLines, " ")
-                        table.insert(pLines, "|cffffd100[ How to Play — MoP 5.4.8 ]|r")
-                        table.insert(pLines, { "Opener:", "|cff00ccff" .. rot.opener .. "|r" })
-                        table.insert(pLines, { "Single-Target:", "|cffffffff" .. rot.single .. "|r" })
-                        table.insert(pLines, { "AoE / Cleave:", "|cff66d9ff" .. rot.aoe .. "|r" })
-                        table.insert(pLines, { "Key Mechanic:", "|cff00ff00" .. rot.mech .. "|r" })
-                    end
-                    TG:SetTip(r, info.name .. " — SoO 5.4.8 Guide", pLines, "ANCHOR_RIGHT")
-                end
-            end
+            local info = TG.GetSpecInfo and TG:GetSpecInfo(d and d.class, d and d.spec)
+            local pLines = {
+                { "Spec Priority:", "|cffffffff" .. ((info and info.pvePrio) or "") .. "|r" },
+                " ",
+                "|cff00ff00Complete Guide:|r |cffccccccOpen |cffffd100[Guides & Tools]|r > |cff66ccffHow to Play (PvE)|r in the top bar for the full MoP 5.4.8 guide (Stats, Breakpoints, Gems, Enchants, Talents, Opener, Rotation, AoE & CDs).|r"
+            }
+            TG:SetTip(ar[8], ((info and info.name) or "Spec") .. " — MoP 5.4.8", pLines, "ANCHOR_RIGHT")
         end
     end
 
@@ -255,7 +229,7 @@ local function EnrichAllTooltips(data)
     end
 
     if TwinGearMinimapButton and not TwinGearMinimapButton.__tgTip then
-        TG:SetTip(TwinGearMinimapButton, "TwinGear 2.3.4", {
+        TG:SetTip(TwinGearMinimapButton, "TwinGear 2.4.0", {
             { "Left-Click:", "|cff00ff00Open / Close TwinGear Analyzer|r" },
             { "Right-Click:", "|cff00ccffOpen Group Scan & Scan Raid/Party|r" },
             { "Drag:", "|cffffd100Move button around minimap|r" }

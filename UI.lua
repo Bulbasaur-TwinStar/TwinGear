@@ -1,4 +1,4 @@
--- TwinGear 2.3.4 - Symmetrical 880x510 Modern UI Engine
+-- TwinGear 2.4.0 - Symmetrical 880x510 Modern UI Engine
 local _, TG = ...
 if not TG then return end
 
@@ -166,6 +166,28 @@ function TG:InitUI()
     histBtn:SetScript("OnClick", function(self) TG:ToggleHistoryMenu(self) end)
     f.HistBtn = histBtn
 
+    local bookBtn = TG:CreateBtn(f, "Guides & Tools", 136, 22)
+    bookBtn:SetPoint("RIGHT", histBtn, "LEFT", -6, 0)
+    bookBtn:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
+        GameTooltip:ClearLines()
+        GameTooltip:AddLine("Guides & Tools — Guides & Raid Utilities", 1, 0.82, 0)
+        GameTooltip:AddDoubleLine("Included Modules:", "How to Play (PvE) & More", 1, 1, 1, 0, 0.8, 1)
+        GameTooltip:AddLine("Opens the Guides & Tools hub containing the complete 34-spec PvE Class & BiS Atlas and upcoming raid utilities.", 0.8, 0.8, 0.8, true)
+        GameTooltip:AddLine("Left-Click to open Guides & Tools", 0, 1, 0)
+        GameTooltip:Show()
+    end)
+    bookBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    bookBtn:SetScript("OnClick", function()
+        if TG.ToggleBookHub then
+            TG:ToggleBookHub()
+        elseif TG.OpenTwinStarBook then
+            local d = TG.CurrentData
+            TG:OpenTwinStarBook(d and (d.classToken or d.class) or select(2, UnitClass("player")), d and d.spec or nil)
+        end
+    end)
+    f.BookBtn = bookBtn
+
     f.Title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     f.Title:SetPoint("TOP", f, "TOP", 0, -9); f.Title:SetWidth(540); f.Title:SetJustifyH("CENTER")
     f.Sub = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); f.Sub:SetPoint("TOP", f.Title, "BOTTOM", 0, -2); f.Sub:SetJustifyH("CENTER")
@@ -185,26 +207,33 @@ function TG:InitUI()
         f:SetPoint("TOP", UIParent, "BOTTOMLEFT", tx / fs, ty / fs)
     end
     local function SavePos()
-        if not TwinGearDB then return end
+        TwinGearDB = TwinGearDB or {}
         local tx, ty = GetTopCenterScreen()
         if tx and ty then
-            TwinGearDB.pos = { "TOP", "BOTTOMLEFT", tx, ty }
+            if f.__isMini then
+                TwinGearDB.miniPos = { "TOP", "BOTTOMLEFT", tx, ty }
+            else
+                TwinGearDB.fullPos = { "TOP", "BOTTOMLEFT", tx, ty }
+            end
         end
     end
-    local escFrame = CreateFrame("Frame", nil, UIParent)
-    escFrame:SetScript("OnUpdate", function()
-        if f:IsShown() and not f.__isMini and IsKeyDown and IsKeyDown("ESCAPE") then
+    f:EnableKeyboard(true)
+    f:SetScript("OnKeyDown", function(self, key)
+        if key == "ESCAPE" and not self.__isMini then
+            if self.SetPropagateKeyboardInput then self:SetPropagateKeyboardInput(false) end
             if TG.SetMiniMode then TG.SetMiniMode(true) end
+        else
+            if self.SetPropagateKeyboardInput then self:SetPropagateKeyboardInput(true) end
         end
     end)
     local function SetMiniMode(mini)
-        local tx, ty = GetTopCenterScreen()
-        if TwinGearDB and TwinGearDB.pos and TwinGearDB.pos[1] == "TOP" then
-            tx = tx or TwinGearDB.pos[3]
-            ty = ty or TwinGearDB.pos[4]
+        TwinGearDB = TwinGearDB or {}
+        if f:IsShown() and f.__isMini ~= nil and f.__isMini ~= mini then
+            SavePos()
         end
+        local curTx, curTy = GetTopCenterScreen()
         f.__isMini = mini
-        if TwinGearDB then TwinGearDB.isMini = mini end
+        TwinGearDB.isMini = mini
         for _, ch in ipairs({ f:GetChildren() }) do
             if ch ~= f.__topBar and not ch.__isMiniKeep then
                 if mini then ch:Hide() else ch:Show() end
@@ -222,51 +251,74 @@ function TG:InitUI()
             if f.__topBar then f.__topBar:ClearAllPoints(); f.__topBar:SetAllPoints(f) end
             for _, c in ipairs(f.__corners or {}) do c:Hide() end
             if f.__botLine then f.__botLine:Hide() end
+            local mp = TwinGearDB.miniPos or TwinGearDB.pos
+            local tx = (mp and mp[3]) or curTx
+            local ty = (mp and mp[4]) or curTy
+            if tx and ty then ApplyTopCenterScreen(tx, ty) end
         else
-            if TwinGearDB and (TwinGearDB.scale or 1) < 0.65 then TwinGearDB.scale = 1.0 end
-            f:SetScale(TwinGearDB and TwinGearDB.scale or 1.0)
+            if (TwinGearDB.scale or 1) < 0.65 then TwinGearDB.scale = 1.0 end
+            f:SetScale(TwinGearDB.scale or 1.0)
             f:SetSize(880, 510)
             if f.__topLine then f.__topLine:Show() end
-            if f.__topBar then f.__topBar:ClearAllPoints(); f.__topBar:SetPoint("TOPLEFT", f, "TOPLEFT", 132, -4); f.__topBar:SetPoint("TOPRIGHT", f, "TOPRIGHT", -108, -4); f.__topBar:SetHeight(36) end
+            if f.__topBar then f.__topBar:ClearAllPoints(); f.__topBar:SetPoint("TOPLEFT", f, "TOPLEFT", 132, -4); f.__topBar:SetPoint("TOPRIGHT", f, "TOPRIGHT", -178, -4); f.__topBar:SetHeight(36) end
             for _, c in ipairs(f.__corners or {}) do c:Show() end
             if f.__botLine then f.__botLine:Show() end
             f.Title:ClearAllPoints(); f.Title:SetPoint("TOP", f, "TOP", 0, -9); f.Title:SetWidth(540); f.Title:SetFontObject("GameFontNormal")
             if f.__fullTitle then f.Title:SetText(f.__fullTitle) end
             f.Sub:ClearAllPoints(); f.Sub:SetPoint("TOP", f.Title, "BOTTOM", 0, -2); f.Sub:SetWidth(540); f.Sub:Show()
             TG:SwitchTab(TG.ActiveTab or 1)
+            local fp = TwinGearDB.fullPos
+            if fp and fp[3] and fp[4] then
+                ApplyTopCenterScreen(fp[3], fp[4])
+            elseif curTx and curTy then
+                ApplyTopCenterScreen(curTx, math.max(520, curTy - 26))
+                SavePos()
+            end
         end
-        if tx and ty then
-            ApplyTopCenterScreen(tx, ty)
-            SavePos()
-        end
+        if f.__updateLockTip then f.__updateLockTip() end
     end
     local topBar = CreateFrame("Frame", nil, f)
     f.__topBar = topBar
     topBar:SetPoint("TOPLEFT", f, "TOPLEFT", 132, -4)
-    topBar:SetPoint("TOPRIGHT", f, "TOPRIGHT", -108, -4)
+    topBar:SetPoint("TOPRIGHT", f, "TOPRIGHT", -178, -4)
     topBar:SetHeight(36)
     topBar:SetFrameLevel(f:GetFrameLevel() + 8)
     topBar:EnableMouse(true)
     topBar.tipTitle = "|cffffd100Twin|r|cff00ff00Gear|r"
+    local function IsCurLocked()
+        if not TwinGearDB then return false end
+        if f.__isMini then
+            return TwinGearDB.miniLocked == true
+        else
+            return TwinGearDB.fullLocked == true
+        end
+    end
     local function UpdateLockTip()
-        local locked = TwinGearDB and TwinGearDB.locked
+        local locked = IsCurLocked()
+        local modeName = f.__isMini and "Mini Bar" or "Full Window"
         topBar.tipLines = {
             { "Left Double-Click:", "|cff00ff00Full Screen Window / Minimize Window|r" },
-            { "Left-Click & Hold:", locked and "|cff888888Locked (cannot move)|r" or "|cffffffffDrag & Move|r" },
-            { "Right-Click:", locked and "|cffff4444Locked|r |cffcccccc(Click to Unlock)|r" or "|cff00ff00Unlocked|r |cffcccccc(Click to Lock)|r" },
+            { "Left-Click & Hold:", locked and "|cff888888Locked (cannot move)|r" or "|cffffffffDrag & Move (" .. modeName .. ")|r" },
+            { "Right-Click:", locked and "|cffff4444Locked|r |cffcccccc(Click to Unlock " .. modeName .. ")|r" or "|cff00ff00Unlocked|r |cffcccccc(Click to Lock " .. modeName .. ")|r" },
         }
     end
+    f.__updateLockTip = UpdateLockTip
     UpdateLockTip()
     TG:BindTooltip(topBar, "ANCHOR_BOTTOM")
     topBar:SetScript("OnMouseDown", function(self, btn)
         if btn == "RightButton" then
             TwinGearDB = TwinGearDB or {}
-            TwinGearDB.locked = not TwinGearDB.locked
+            if f.__isMini then
+                TwinGearDB.miniLocked = not TwinGearDB.miniLocked
+                DEFAULT_CHAT_FRAME:AddMessage("|cffffd100[TwinGear]|r Mini Bar position " .. (TwinGearDB.miniLocked and "|cffff4444LOCKED|r" or "|cff00ff00UNLOCKED|r"))
+            else
+                TwinGearDB.fullLocked = not TwinGearDB.fullLocked
+                DEFAULT_CHAT_FRAME:AddMessage("|cffffd100[TwinGear]|r Full Window position " .. (TwinGearDB.fullLocked and "|cffff4444LOCKED|r" or "|cff00ff00UNLOCKED|r"))
+            end
             UpdateLockTip()
             if self:GetScript("OnEnter") and MouseIsOver(self) then
                 self:GetScript("OnEnter")(self)
             end
-            DEFAULT_CHAT_FRAME:AddMessage("|cffffd100[TwinGear]|r Position " .. (TwinGearDB.locked and "|cffff4444LOCKED|r" or "|cff00ff00UNLOCKED|r"))
             return
         end
         if btn ~= "LeftButton" then return end
@@ -278,7 +330,7 @@ function TG:InitUI()
             return
         end
         self.__lastClick = now
-        if TwinGearDB and TwinGearDB.locked then return end
+        if IsCurLocked() then return end
         local cx, cy = GetCursorPosition()
         local us = UIParent:GetEffectiveScale()
         local tx, ty = GetTopCenterScreen()
@@ -321,7 +373,7 @@ function TG:InitUI()
     local verBadge = TG:CreateBox(f, 134, 22, 0.98); verBadge:SetPoint("BOTTOMRIGHT", -16, 13)
     verBadge:SetBackdropBorderColor(0.88, 0.70, 0.28, 0.95)
     local vTxt = verBadge:CreateFontString(nil, "OVERLAY", "GameFontNormal"); vTxt:SetPoint("CENTER", 0, 0)
-    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.3.4|r")
+    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.4.0|r")
 
     local grip = CreateFrame("Button", nil, f)
    grip:SetSize(20, 20)
@@ -332,9 +384,12 @@ function TG:InitUI()
    local gTex = grip:CreateTexture(nil, "OVERLAY")
    gTex:SetAllPoints()
    gTex:SetTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+   gTex:SetVertexColor(0.95, 0.78, 0.30, 1.0)
    grip:SetNormalTexture(gTex)
    grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
    grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+   if grip:GetHighlightTexture() then grip:GetHighlightTexture():SetVertexColor(1.0, 0.88, 0.35, 1.0) end
+   if grip:GetPushedTexture() then grip:GetPushedTexture():SetVertexColor(1.0, 0.85, 0.25, 1.0) end
 
    grip:SetScript("OnMouseDown", function(_, btn)
        if btn ~= "LeftButton" then return end
@@ -558,8 +613,12 @@ function TG:InitUI()
     local h3 = grpBox:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); h3:SetPoint("BOTTOM", 0, 9)
     h3:SetText("|cff888888Left-Click row to inspect gear  •  Right-Click to link in chat  •  Scroll with mouse wheel|r")
     local function RestorePos()
-        if TwinGearDB and TwinGearDB.pos and TwinGearDB.pos[1] == "TOP" and TwinGearDB.pos[3] and TwinGearDB.pos[4] then
-            ApplyTopCenterScreen(TwinGearDB.pos[3], TwinGearDB.pos[4])
+        if f.__isMini ~= false then
+            f:SetScale(1.0)
+        end
+        local initP = TwinGearDB and ((f.__isMini ~= false and (TwinGearDB.miniPos or TwinGearDB.pos)) or (TwinGearDB.fullPos or TwinGearDB.pos))
+        if initP and initP[3] and initP[4] then
+            ApplyTopCenterScreen(initP[3], initP[4])
             return
         end
         f:ClearAllPoints()
@@ -567,6 +626,7 @@ function TG:InitUI()
     end
     TG.RestoreWindowPos = RestorePos
     TG.SetMiniMode = SetMiniMode
+    f.__isMini = true
     RestorePos()
     SetMiniMode(true)
     local posEv = CreateFrame("Frame")
@@ -773,7 +833,8 @@ function TG:UpdateUI(d)
                 local tStr = (labels[item.tier or 0] or "|cffffd100Completed|r") .. (item.time and (" |cff00ccff(" .. item.time .. ")|r") or "")
                 table.insert(cmLines, { "|cffffffff" .. item.name .. ":|r", tStr })
             end
-            table.insert(cmLines, { "Gold Rewards:", "|cff00ccff9/9 Gold unlocks Class Transmog Set, Ancestral Phoenix Mount & Dungeon Teleports.|r" })
+            table.insert(cmLines, { "Account-Wide (Lvl 90+):", "|cff00ff00Shared across all level 90+ characters on this account.|r" })
+           table.insert(cmLines, { "Gold Rewards:", "|cff00ccff9/9 Gold unlocks Class Transmog Set, Ancestral Phoenix Mount & Dungeon Teleports.|r" })
             f.CMRow.tipLines = cmLines
             if TG.SetTip then TG:SetTip(f.CMRow, "MoP Challenge Modes (9 Dungeons)", cmLines, "ANCHOR_RIGHT") end
         else
@@ -784,7 +845,8 @@ function TG:UpdateUI(d)
                 for _, item in ipairs(d.syncedCMList) do
                     table.insert(cmLines, { "|cffffffff" .. item.name .. ":|r", (labels[item.tier or 0] or "|cffffd100Completed|r") })
                 end
-                table.insert(cmLines, { "Gold Rewards:", "|cff00ccff9/9 Gold unlocks Class Transmog Set, Ancestral Phoenix Mount & Dungeon Teleports.|r" })
+                table.insert(cmLines, { "Account-Wide (Lvl 90+):", "|cff00ff00Shared across all level 90+ characters on this account.|r" })
+           table.insert(cmLines, { "Gold Rewards:", "|cff00ccff9/9 Gold unlocks Class Transmog Set, Ancestral Phoenix Mount & Dungeon Teleports.|r" })
                 f.CMRow.tipTitle = "MoP Challenge Modes (9 Dungeons)"; f.CMRow.tipLines = cmLines
                 if TG.SetTip then TG:SetTip(f.CMRow, "MoP Challenge Modes (9 Dungeons)", cmLines, "ANCHOR_RIGHT") end
             end
@@ -914,7 +976,7 @@ function TG:UpdateUI(d)
         end
         local sp = info.pvePrio:gsub("^Intellect > ",""):gsub("^Agility > ",""):gsub("^Strength > ",""):gsub("^Stamina > ",""):gsub("%(Breakpoint%)","(BP)"):gsub(" %(24%% Shatter Cap%)","")
         local secOnly = (info.pvePrio or ""):gsub("^Intellect > ", ""):gsub("^Agility > ", ""):gsub("^Strength > ", ""):gsub("^Stamina > ", "")
-        table.insert(gLines, { "Sec. Priority:", "|cff66d9ff" .. sp .. "|r", { { "Stat Priority:", secOnly }, { "BiS Enchants:", info.pveEnch }, { "BiS Gems:", info.pveGems }, { "Raid Buffs:", info.food .. " + " .. info.flask } } })
+        while sp:find("^Hit") or sp:find("^Exp") or sp:find("^Stam") do sp = sp:gsub("^[^>]+>%s*", "", 1) end; sp = sp:gsub("%b()", ""):gsub("%s+>", " >"):gsub("Critical Strike", "Crit"):gsub("Mastery", "Mast"):gsub("Agility", "Agi"):gsub("Strength", "Str"):gsub("Stamina", "Stam"); table.insert(gLines, { "Sec. Priority:", "|cff66d9ff" .. sp .. "|r", { { "Stat Priority:", secOnly }, " ", "|cff00ff00Full How-to-Play Guide:|r |cffccccccClick |cffffd100[Guides & Tools]|r > |cff66ccffHow to Play (PvE)|r in the top bar for the complete MoP 5.4.8 guide (Stats, Breakpoints, Gems, Enchants, Talents, Opener, Rotation, AoE & CDs).|r" } })
 
         for i = 1, 4 do
             local r = gf.Rows[i]
@@ -935,9 +997,7 @@ function TG:UpdateUI(d)
                     elseif lbl:find("Haste") then
                         table.insert(lines, { "Breakpoints & Mechanics:", "|cffffffff" .. guide.haste .. "|r" })
                     elseif lbl:find("Priority") then
-                        table.insert(lines, { "Detailed Priority:", "|cff00ff00" .. guide.prio .. "|r" })
-                        table.insert(lines, { "Recommended Meta Gem:", "|cffff8000" .. guide.meta .. "|r" })
-                        table.insert(lines, { "Reforging Tip:", "|cffcccccc" .. guide.reforge .. "|r" })
+                        -- Clean compact tooltip; full guide lives in [How to Play]
                     end
                 end
                 if #lines > 0 then
