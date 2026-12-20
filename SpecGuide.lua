@@ -4294,24 +4294,34 @@ for id = 104399, 104409 do SoO_ScanQueue[#SoO_ScanQueue + 1] = id end
 local scanCursor = 1
 local scanElapsed = 0
 local cacheLoader = CreateFrame("Frame")
-cacheLoader:SetScript("OnUpdate", function(self, elapsed)
-    scanElapsed = scanElapsed + (elapsed or 0)
-    if scanElapsed < 0.10 then return end
-    scanElapsed = 0
-    if scanCursor > #SoO_ScanQueue then
-        self:SetScript("OnUpdate", nil)
-        return
-    end
-    local limit = math.min(#SoO_ScanQueue, scanCursor + 12)
-    for i = scanCursor, limit do
-        local qid = SoO_ScanQueue[i]
-        if not RecordSoOItem(qid) then
-            bookScanTip:ClearLines()
-            bookScanTip:SetHyperlink("item:" .. qid)
+local function StartSoOCacheWarmup()
+    if scanCursor > #SoO_ScanQueue or cacheLoader.__running then return end
+    cacheLoader.__running = true
+    cacheLoader:SetScript("OnUpdate", function(self, elapsed)
+        if not (TG.TwinStarBookFrame and TG.TwinStarBookFrame:IsShown()) then
+            self:SetScript("OnUpdate", nil)
+            self.__running = false
+            return
         end
-    end
-    scanCursor = limit + 1
-end)
+        scanElapsed = scanElapsed + (elapsed or 0)
+        if scanElapsed < 0.25 then return end
+        scanElapsed = 0
+        if scanCursor > #SoO_ScanQueue then
+            self:SetScript("OnUpdate", nil)
+            self.__running = false
+            return
+        end
+        local limit = math.min(#SoO_ScanQueue, scanCursor + 2)
+        for i = scanCursor, limit do
+            local qid = SoO_ScanQueue[i]
+            if not RecordSoOItem(qid) then
+                bookScanTip:ClearLines()
+                bookScanTip:SetHyperlink("item:" .. qid)
+            end
+        end
+        scanCursor = limit + 1
+    end)
+end
 
 local function ResolveSoOItemID(itemName)
     if not itemName then return nil end
@@ -5027,6 +5037,7 @@ function TG:OpenTwinStarBook(classToken, specName)
     end
     bf:RefreshContent()
     bf:Show()
+    StartSoOCacheWarmup()
 end
 
 function TG:ToggleTwinStarBook(classToken, specName)
