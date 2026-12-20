@@ -5,20 +5,19 @@ It calculates authentic Level 90 combat rating conversions, dynamic racial and r
 
 ✨ What's New in v2.4.0
 
-• 📚 New Guides & Tools Hub & How to Play (PvE) Window: Accessible directly from the top bar, featuring a clean module launcher (ready for upcoming How to Play (PvP) and raid utilities), My Spec quick-jump button, and < Guides navigation.
-• 📖 Complete 34-Spec Interactive Guides (204 Chapters): Full DPS, Tank, and Healer guides across all 11 classes with 6 dedicated tabs per spec: Stats, Gems, Profs, Talents, Glyphs, Opener, Rotation, AoE, Cleave, CDs, Procs, Macros, and BiS Gear.
-• ⚡ 130 One-Click Copy-Paste Macro Boxes: Ready-to-use mouseover, focus, target-of-target, stopcasting, and cancelaura macros in interactive boxes (click any box and press Ctrl+C to copy directly into /macro).
-• 👑 534+ Siege of Orgrimmar BiS & Alternative Items: Every single BiS and alternative item has its own dedicated row with interactive hover item tooltips (live stats, 2/2 upgrade levels, boss drop source, Shift-Click chat link, and Ctrl-Click preview).
-• 📌 Stable Mini-Bar Anchor: Fixed compact Mini-Bar (SetMiniMode) position stability when expanding or collapsing the main window.
-• 🖱️ Window Controls & Position Lock: Double-click the bar or header to expand or collapse the window directly beneath it, right-click the bar to lock or unlock its position, and right-click the resize grip to maximize to 145%.
-• 🛡️ Accurate PvP Gear Audit & 34-Spec PvP Tab (PvP.lua): Tracks live PvP Power, PvP Resilience, 3%/6% Hit & Expertise soft caps, Arena/RBG stat priorities, and ignores Gladiator transmogs/gems when auditing PvP gear.
-• 🏆 Personal Raid & Challenge Mode Stats: Tracks strictly per-character raid kills, medals, and best times alongside 5-tab navigation (PvE, PvP, Equipment, Group Scan, Alts & Currencies).
-• 💬 Smart Mouseover Tooltips & P2P Sync: Hover over players to view their specialization, equipped iLvl, and live synced stats.
+• 📚 New Guides & Tools Hub & How to Play (PvE) Window: Open the module launcher from the top bar, jump back to your character with My Spec, or return via < Guides.
+• 📖 Complete 34-Spec Interactive Guides (204 Chapters): Covers DPS, Tank, and Healer roles across all 11 classes with 6 dedicated tabs per specialization.
+• ⚡ 130 One-Click Copy-Paste Macro Boxes: Click any interactive macro box and press Ctrl+C to copy ready-made mouseover, focus, or cancelaura macros.
+• 👑 534+ Siege of Orgrimmar BiS & Alternative Items: Every item has its own dedicated row with live hover tooltips, upgrade levels, boss drop sources, and chat linking.
+• 📌 Stable Mini-Bar Anchor: Keeps the compact bar (SetMiniMode) locked in place when expanding or collapsing the main frame.
+• 🖱️ Window Controls & Position Lock: Double-click the header to toggle window size, right-click to lock screen position, and right-click the grip to scale to 145%.
+• 🛡️ Accurate PvP Gear Audit & 34-Spec PvP Tab (PvP.lua): Tracks live PvP Power, Resilience, soft caps, and Arena/RBG weights while ignoring Gladiator transmogs.
+• 🏆 Personal Raid & Challenge Mode Stats: Logs per-character boss kills, Challenge Mode medals, and best times across a clean 5-tab layout.
+• 💬 Smart Mouseover Tooltips & P2P Sync: Hover over any player to inspect their specialization, equipped item level, and live synced stats.
 
 ---
 
 🧠 Smart Stats, Breakpoints, Interactive Guides & Live Gearing Advice
-
 
 1. Authentic MoP 5.4.8 Stat & Breakpoint Engine (Stats.lua, SpecGuide.lua & Tooltips.lua)
 
