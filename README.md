@@ -115,7 +115,9 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 <img width="437" height="83" alt="Snímek obrazovky_20261218_145309" src="https://github.com/user-attachments/assets/ad3ed1d6-d47e-4742-b222-6b4fedb3faff" />
 <img width="562" height="225" alt="Snímek obrazovky_20261218_145532" src="https://github.com/user-attachments/assets/15104fc1-2104-4a77-a089-f02ca660de42" />
 <img width="682" height="242" alt="Snímek obrazovky_20261218_145646" src="https://github.com/user-attachments/assets/fcdb0c3e-3dd4-4d62-ac25-e97fdea1996b" />
-<img width="1267" height="1006" alt="Snímek obrazovky_20261218_133217" src="https://github.com/user-attachments/assets/1ebaa1ef-987d-4c83-9090-fe1c6f4adfc6" />
-<img width="1259" height="1048" alt="Snímek obrazovky_20261218_144121" src="https://github.com/user-attachments/assets/3447786f-431b-4260-81cd-51289e13d08f" />
-
+<img width="2006" height="1432" alt="1" src="https://github.com/user-attachments/assets/98c89899-1048-4d83-bbde-4cfbdde2a229" />
+<img width="2012" height="1432" alt="2" src="https://github.com/user-attachments/assets/19c765c4-d81e-4d03-b837-d02ff4015b22" />
+<img width="2012" height="1432" alt="3" src="https://github.com/user-attachments/assets/2ea84b4d-2ec6-4d97-8ef1-5a8ab2df0b24" />
+<img width="2503" height="1433" alt="4" src="https://github.com/user-attachments/assets/a8fdca44-386e-4653-9400-24fd862ff24f" />
+<img width="1208" height="845" alt="5" src="https://github.com/user-attachments/assets/310a1f97-62fa-4697-9b37-186db13fb5cc" />
 
