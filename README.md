@@ -65,6 +65,8 @@ Warlock
 Warrior
 	Arms, Fury, Protection	7.5% PvE / 3% PvP Hit & Expertise caps (15% PvE Expertise hard cap for Prot), Crit Enrage scaling, Arms Arena/RBG cleave Crit vs. Mastery, Prot Shield Block/Barrier & RBG Flag Carrier survivability
 
+⚔️ Complete 11-Class & 34-Specialization Coverage (PvE & PvP)Exportovat do Tabulek
+
 📋 Complete Tab-by-Tab & Hub Guide
 
 1. 📌 Compact Mini-Bar: Shows your name, equipped iLvl, and spec at a glance. Left Double-Click expands/collapses the full analyzer window; Right-Click locks or unlocks its screen position.
