@@ -1,4 +1,4 @@
--- TwinGear 2.4.0 - Unified Color-Coded Tooltip & Advice System
+-- TwinGear 2.5.0 - Unified Color-Coded Tooltip & Advice System
 local _, TG = ...
 if not TG then return end
 
@@ -229,7 +229,7 @@ local function EnrichAllTooltips(data)
     end
 
     if TwinGearMinimapButton and not TwinGearMinimapButton.__tgTip then
-        TG:SetTip(TwinGearMinimapButton, "TwinGear 2.4.0", {
+        TG:SetTip(TwinGearMinimapButton, "TwinGear 2.5.0", {
             { "Left-Click:", "|cff00ff00Open / Close TwinGear Analyzer|r" },
             { "Right-Click:", "|cff00ccffOpen Group Scan & Scan Raid/Party|r" },
             { "Drag:", "|cffffd100Move button around minimap|r" }

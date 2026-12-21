@@ -1,4 +1,4 @@
--- TwinGear 2.4.0 - Symmetrical 880x510 Modern UI Engine
+-- TwinGear 2.5.0 - Symmetrical 880x510 Modern UI Engine
 local _, TG = ...
 if not TG then return end
 
@@ -23,24 +23,33 @@ function TG:ApplyUnitModel(m, u)
         m:EnableMouseWheel(true)
         m.__facing = 0
         m.__zoom = 1.12
+        local function RotUpdate(self)
+            if not self.__rotating or not IsMouseButtonDown("LeftButton") then
+                self.__rotating = false
+                self:SetScript("OnUpdate", nil)
+                return
+            end
+            local x = GetCursorPosition()
+            self.__facing = (self.__facing or 0) + ((x - (self.__prevX or x)) * 0.015)
+            self.__prevX = x
+            self:SetFacing(self.__facing)
+        end
         m:SetScript("OnMouseDown", function(self, btn)
             if btn == "LeftButton" then
                 self.__rotating = true
                 self.__prevX = GetCursorPosition()
+                self:SetScript("OnUpdate", RotUpdate)
             end
         end)
         m:SetScript("OnMouseUp", function(self, btn)
             if btn == "LeftButton" then
                 self.__rotating = false
+                self:SetScript("OnUpdate", nil)
             end
         end)
-        m:SetScript("OnUpdate", function(self)
-            if self.__rotating then
-                local x = GetCursorPosition()
-                self.__facing = (self.__facing or 0) + ((x - (self.__prevX or x)) * 0.015)
-                self.__prevX = x
-                self:SetFacing(self.__facing)
-            end
+        m:SetScript("OnHide", function(self)
+            self.__rotating = false
+            self:SetScript("OnUpdate", nil)
         end)
         m:SetScript("OnMouseWheel", function(self, delta)
             self.__zoom = math.max(0.65, math.min(2.20, (self.__zoom or 1.38) - (delta * 0.08)))
@@ -86,7 +95,9 @@ function TG:ToggleHistoryMenu(anchor)
     if not f.HistMenu then
         local hm = TG:CreateBox(f, 232, 260, 0.98)
         hm:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -4)
-        hm:SetFrameStrata("FULLSCREEN_DIALOG")
+        hm:SetFrameStrata("MEDIUM")
+    hm:SetToplevel(true)
+    f:SetToplevel(true)
         hm:SetBackdropBorderColor(0.82, 0.65, 0.28, 0.95)
         TG:AddCorners(hm, 24, 3); hm:Hide()
 
@@ -128,7 +139,7 @@ end
 function TG:InitUI()
     if TG.Frame then return TG.Frame end
     local f = CreateFrame("Frame", "TwinGearFrame", UIParent)
-    f:SetSize(880, 510); f:SetPoint("CENTER"); f:SetFrameStrata("DIALOG")
+    f:SetSize(880, 510); f:SetPoint("CENTER"); f:SetFrameStrata("MEDIUM")
     f:SetMovable(true); f:SetToplevel(true); f:SetClampedToScreen(true); f:SetUserPlaced(false)
     f:EnableMouse(true); f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", nil); f:SetScript("OnDragStop", nil); f:Hide()
@@ -373,7 +384,7 @@ function TG:InitUI()
     local verBadge = TG:CreateBox(f, 134, 22, 0.98); verBadge:SetPoint("BOTTOMRIGHT", -16, 13)
     verBadge:SetBackdropBorderColor(0.88, 0.70, 0.28, 0.95)
     local vTxt = verBadge:CreateFontString(nil, "OVERLAY", "GameFontNormal"); vTxt:SetPoint("CENTER", 0, 0)
-    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.4.0|r")
+    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.5.0|r")
 
     local grip = CreateFrame("Button", nil, f)
    grip:SetSize(20, 20)
@@ -1366,7 +1377,8 @@ uiInitHook:SetScript("OnEvent", function()
     end
     if not TwinGearMinimapButton then
         local btn = CreateFrame("Button", "TwinGearMinimapButton", UIParent)
-        btn:SetSize(32, 32); btn:SetFrameStrata("HIGH"); btn:SetFrameLevel(15)
+        btn:SetSize(32, 32); btn:SetFrameStrata("MEDIUM")
+    btn:SetToplevel(true); btn:SetFrameLevel(15)
         btn:RegisterForClicks("LeftButtonUp", "RightButtonUp"); btn:RegisterForDrag("LeftButton")
         local overlay = btn:CreateTexture(nil, "OVERLAY"); overlay:SetSize(54, 54); overlay:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder"); overlay:SetPoint("TOPLEFT")
         local icon = btn:CreateTexture(nil, "ARTWORK"); icon:SetSize(20, 20); icon:SetTexture("Interface\\Icons\\INV_Helmet_06"); icon:SetPoint("CENTER", 0, 1)

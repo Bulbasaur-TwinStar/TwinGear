@@ -50,7 +50,11 @@ local function SerializeData(d)
     local hks = GetPVPLifetimeStats and (GetPVPLifetimeStats() or 0) or 0
     local pvpStr = table.concat({ r2 or 0, r3 or 0, r5 or 0, rbg or 0, bestSeason, hks }, ",")
 
-    return "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|" .. cmStr .. "|" .. table.concat(cmTiers, ",") .. "|" .. table.concat(pParts, ";") .. "|" .. pvpStr
+    local pkt = "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|" .. cmStr .. "|" .. table.concat(cmTiers, ",") .. "|" .. table.concat(pParts, ";") .. "|" .. pvpStr
+    if #pkt > 250 then
+        pkt = "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|CM|" .. table.concat(cmTiers, ",") .. "|" .. table.concat(pParts, ";") .. "|" .. pvpStr
+    end
+    return pkt
 end
 
 local function DeserializeAndApply(sender, payload)
@@ -187,7 +191,8 @@ function TG:InitSync()
 
         if msg == "REQ" or msg == "REQ:" .. myShort or msg == "REQ:" .. me then
             TG:ScanUnit("player", false)
-            local payload = SerializeData(TG.Cache[me])
+            local myData = TG.Cache[me] or TG.Cache[myShort]
+            local payload = SerializeData(myData)
             if payload then
                 if channel == "RAID" or channel == "PARTY" or channel == "GUILD" then
                     SendAddonMessage(PREFIX, payload, channel)
@@ -202,7 +207,7 @@ function TG:InitSync()
     end)
 end
 
-local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.4.0"
+local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.5.0"
 local verNotified = false
 local lastVerBroadcast = 0
 local verSentThisSession = false
@@ -226,11 +231,13 @@ local verFrame = CreateFrame("Frame")
 verFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 verFrame:RegisterEvent("GROUP_ROSTER_UPDATE")
 verFrame:RegisterEvent("CHAT_MSG_ADDON")
+verFrame:Hide()
 verFrame:SetScript("OnUpdate", function(self, elapsed)
     if not verPending then return end
     verDelay = verDelay - elapsed
     if verDelay <= 0 then
         verPending = false
+        verFrame:Hide()
         lastVerBroadcast = GetTime()
         if not verSentThisSession and IsInGuild() and GetGuildInfo("player") then
             verSentThisSession = true
