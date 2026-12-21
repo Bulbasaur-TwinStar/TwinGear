@@ -107,7 +107,7 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 
 ## 📥 Download & Installation (Windows, Linux & macOS)
 
-1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.5.0) and download **`TwinGear-v2.5.0.zip`** (`v2.5.0`).
+1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.5.0) and download **`TwinGear`** (`v2.5.0`).
 2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `SpecGuide.lua`, `Tooltips.lua`, `Textures/`, etc.).
 3. Copy the **`TwinGear`** folder into your `World of Warcraft/Interface/AddOns/` directory.
 4. Restart the game or type `/reload` in chat.
@@ -135,5 +135,12 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 <img width="2012" height="1432" alt="2" src="https://github.com/user-attachments/assets/19c765c4-d81e-4d03-b837-d02ff4015b22" />
 <img width="2012" height="1432" alt="3" src="https://github.com/user-attachments/assets/2ea84b4d-2ec6-4d97-8ef1-5a8ab2df0b24" />
 <img width="2503" height="1433" alt="4" src="https://github.com/user-attachments/assets/a8fdca44-386e-4653-9400-24fd862ff24f" />
-<img width="1208" height="845" alt="5" src="https://github.com/user-attachments/assets/310a1f97-62fa-4697-9b37-186db13fb5cc" />
+<img width="1209" height="848" alt="1" src="https://github.com/user-attachments/assets/b688833d-39d3-49b6-b526-ab20f743aa26" />
+<img width="2424" height="1434" alt="2" src="https://github.com/user-attachments/assets/8579a21d-79ec-4361-a662-02949abfbfed" />
+<img width="2013" height="1434" alt="3" src="https://github.com/user-attachments/assets/16cae9db-76b1-452d-85f0-cf1d03310753" />
+<img width="2035" height="1483" alt="4" src="https://github.com/user-attachments/assets/f4fbe151-f1f2-40c9-8240-9e25b99a16b4" />
+<img width="2035" height="1483" alt="5" src="https://github.com/user-attachments/assets/990acc65-d927-418b-8d6f-de13289f9127" />
+<img width="2035" height="1483" alt="6" src="https://github.com/user-attachments/assets/7e5266d6-db0a-4210-adce-45206a8d19ba" />
+<img width="2038" height="1486" alt="7" src="https://github.com/user-attachments/assets/0aacd783-ab46-4a6c-b094-ada3ddb42547" />
+
 
