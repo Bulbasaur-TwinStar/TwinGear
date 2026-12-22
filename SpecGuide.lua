@@ -727,7 +727,7 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
    |cff66ccff»|r |cffff8000Gong-Lu, Strength of Xuen|r  |cffff8000[600 -> 616 4/4 Legendary]|r
 • |cffffd100Vengeance DPS Trinket:|r |cffa335eeThok's Tail Tip|r — Replaces Rook's Unlucky Talisman on physical/farm bosses to boost both Blood Shield Mastery and Riposte Crit damage.
    |cff66ccff»|r |cffa335eeThok's Tail Tip|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 2H Sword (Human Exp):|r |cffa335eeGreatsword of Pride's Fall|r — Equal 588 2H weapon with native Hit/Crit for Human Expertise racial.
+• |cffffd100Alternative 2H Sword (Human Exp):|r |cffa335eeGreatsword of Pride's Fall|r — Equal 588 2H weapon with native Hit + Mastery for Human Expertise racial.
    |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Decapitator|r — Best pre-588 2H Axe with 2 Red Sockets for extra Mastery/Parry.
    |cff66ccff»|r |cffe6cc80Hellscream's Decapitator|r  |cffff8000[582 HC Heirloom]|r
@@ -943,7 +943,7 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 • |cffffd100Two-Hand Weapon:|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
 
 |cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battleplate T16 grants +1,500 Strength whenever your Ghoul gains Shadow Infusion & empowers Death Coil; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with top Crit + Mastery + 2 Red Sockets!
+• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battleplate T16 grants +1,500 Strength whenever your Ghoul gains Shadow Infusion & empowers Death Coil; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with Expertise + Mastery + 2 Red Sockets!
    |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Human 2H Sword (Expertise Racial):|r |cffa335eeGreatsword of Pride's Fall|r — Equal 588 2H weapon and #1 choice for Human Alliance Unholy (+1% Sword Expertise).
    |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r  |cffff8000[572 -> 588 4/4 HC WF]|r
@@ -1059,8 +1059,9 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
    |cff66ccff»|r |cffa335eeKlaxxi Grips of Rejuvenation|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Multi-Dot Snapshotting Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on Council / multi-target fights to snapshot mega-buffed Moonfire & Sunfire at 10 stacks.
    |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Haste if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
+   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
    |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
@@ -1390,7 +1391,8 @@ TG.TwinStarGuides["DRUID_Restoration"] = {
    |cff66ccff»|r |cffa335eeKlaxxi Grips of Rejuvenation|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth if you need massive Spirit regeneration on long 25HC progression fights.
    |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Haste + Crit if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 Healer 2H Staff with native Spirit + Mastery (or |cffa335eeGaze of Arrogance|r for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
+   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
@@ -1829,7 +1831,7 @@ TG.TwinStarGuides["MAGE_Arcane"] = {
    |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Long Single-Target Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on stationary long fights to snapshot Nether Tempest at 10 Intellect stacks.
    |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 2H Staff with native Haste + Mastery if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 DPS 2H Staff with native Hit + Mastery (frees up Hit reforges into Haste/Mastery; or Gaze of Arrogance for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
@@ -1936,7 +1938,7 @@ TG.TwinStarGuides["MAGE_Arcane"] = {
 |cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
 • |cffffd1004-Set + Off-Piece Logic:|r 4-Set Chronomancer T16 grants guaranteed Pyroblast crits for massive Combustion Ignites; |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with 2 Red Sockets (huge Crit/Mastery!).
    |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff (Crit / Haste):|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Haste (strong Critical Mass scaling) if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff (Crit / Mastery):|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (strong Critical Mass + Ignite scaling) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 588 Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r — Equal 588 Off-Hand if Juggernaut's Power Core hasn't dropped.
    |cff66ccff»|r |cffa335eeRevelations of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
@@ -2053,8 +2055,9 @@ TG.TwinStarGuides["MAGE_Arcane"] = {
    |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Council / Multi-Dot Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on Council fights to snapshot Nether Tempest & Frozen Orb at 10 stacks.
    |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
+   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
    |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
@@ -2286,7 +2289,8 @@ TG.TwinStarGuides["MONK_Mistweaver"] = {
    |cff66ccff»|r |cffa335eeKlaxxi Grips of Rejuvenation|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth on heavy progression fights where Mana Tea alone isn't enough.
    |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Haste + Crit if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 Healer 2H Staff with native Spirit + Mastery (or |cffa335eeGaze of Arrogance|r for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
+   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 healer weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
@@ -2727,7 +2731,7 @@ TG.TwinStarGuides["PALADIN_Retribution"] = {
    |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 588 2H Axe (Garrosh):|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r — Equal 588 2H Mastery + Crit Axe (Humans prefer Greatsword of Pride's Fall for +1% Sword Expertise).
    |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Polearm (Spoils):|r |cffa335eeBritomart's Jagged Pike|r — Haste + Mastery Polearm to reach ~40–50% Haste cap earlier.
+• |cffffd100Alternative 588 2H Polearm (Spoils):|r |cffa335eeBritomart's Jagged Pike|r — Expertise + Crit Polearm (frees up Expertise reforges into Haste/Mastery).
    |cff66ccff»|r |cffa335eeBritomart's Jagged Pike|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Short Burst / Cleave Trinket:|r |cffa335eeSkeer's Bloodsoaked Talisman|r — Ramping Crit proc if Thok's Tail Tip hasn't dropped yet.
    |cff66ccff»|r |cffa335eeSkeer's Bloodsoaked Talisman|r  |cffff8000[572 -> 588 4/4 HC WF]|r
@@ -2840,8 +2844,9 @@ TG.TwinStarGuides["PRIEST_Discipline"] = {
    |cff66ccff»|r |cffa335eeShoulderpads of Dou Dou Chong|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Heavy Healing / Progression Trinket:|r |cffa335eeThok's Acid-Grooved Tooth|r — Replaces Purified Bindings if Caster DPS need Bindings first or on pure AoE healing encounters.
    |cff66ccff»|r |cffa335eeThok's Acid-Grooved Tooth|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Haste if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
+   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 Priest weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
    |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
@@ -2953,8 +2958,9 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
    |cff66ccff»|r |cffa335eeBlight Hurlers|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth on long progression fights where extra Spirit regeneration is needed.
    |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff option if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
+   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 Priest weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
    |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
@@ -3059,8 +3065,9 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
    |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Council / Multi-Dot Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on Council fights to snapshot SW:Pain & Vampiric Touch at 10 stacks.
    |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff option if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
+   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 Shadow weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
    |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
@@ -3827,7 +3834,7 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 • |cffffd100Movement / Short-Fight Trinkets:|r |cffa335eeKardris' Toxic Totem|r (best before Black Blood) or |cffa335eeFrenzied Crystal of Rage|r (heavy cleave fights).
    |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r  |cffff8000[572 -> 588 4/4 HC WF]|r
    |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 2H Staff with native Haste + Mastery if 1H + Off-Hand haven't dropped yet.
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 DPS 2H Staff with native Hit + Mastery (frees up Hit reforges into Haste/Mastery; or Gaze of Arrogance for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
    |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
@@ -3938,8 +3945,8 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
    |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Heavy AoE Cleave Trinket:|r |cffa335eeFrenzied Crystal of Rage|r — Replaces Black Blood on heavy multi-target fights (Galakras, Spoils, Garrosh).
    |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 2H Staff if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 2H Staff with native Haste + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven\'t dropped yet.
+   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
    |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
@@ -4046,8 +4053,8 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
    |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd10010-Stack Chaos Bolt Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on single-target fights to unload 3–4 Chaos Bolts at 10 Intellect stacks!
    |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 2H Staff if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
+• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 2H Staff with native Haste + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven\'t dropped yet.
+   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
    |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
    |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
@@ -4146,11 +4153,11 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 • |cffffd100Two-Hand Weapon:|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
 
 |cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battleplate T16 makes Mortal Strike grant a free +10% damage Execute regardless of target HP; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with top Crit + Mastery + 2 Red Sockets!
+• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battleplate T16 makes Mortal Strike grant a free +10% damage Execute regardless of target HP; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with Expertise + Mastery + 2 Red Sockets!
    |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Human 2H Sword (Expertise Racial):|r |cffa335eeGreatsword of Pride's Fall|r — Equal 588 2H weapon and #1 choice for Human Alliance Arms (+1% Sword Expertise).
    |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Polearm:|r |cffa335eeBritomart's Jagged Pike|r — Strong Crit + Mastery Polearm if Xal'atoh hasn't dropped yet.
+• |cffffd100Alternative 588 2H Polearm:|r |cffa335eeBritomart's Jagged Pike|r — Strong Expertise + Crit Polearm if Xal'atoh hasn't dropped yet.
    |cff66ccff»|r |cffa335eeBritomart's Jagged Pike|r  |cffff8000[572 -> 588 4/4 HC WF]|r
 • |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Decapitator|r — Best pre-588 2H Axe with Crit/Mastery + 2 Red Sockets.
    |cff66ccff»|r |cffe6cc80Hellscream's Decapitator|r  |cffff8000[582 HC Heirloom]|r
