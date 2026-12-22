@@ -1,4 +1,4 @@
--- TwinGear 2.5.0 - Complete MoP 5.4.8 (Season 15 Prideful) PvP Class, Spec & BiS Guide
+-- TwinGear 2.5.1 - Complete MoP 5.4.8 (Season 15 Prideful) PvP Class, Spec & BiS Guide
 local _, TG = ...
 if not TG then return end
 
@@ -339,7 +339,7 @@ local function GetOrCreateTwinStarPvPBook()
     content:SetSize(700, 1000); sf:SetScrollChild(content); bf.Content = content
 
     local body = content:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    body:SetPoint("TOPLEFT", 10, -4); body:SetWidth(674); body:SetJustifyH("LEFT")
+    body:SetPoint("TOPLEFT", 4, -4); body:SetWidth(674); body:SetJustifyH("LEFT")
     body:SetSpacing(5.0); body:SetJustifyV("TOP"); body:SetSpacing(5.0)
     body:SetSpacing(5.0)
     bf.Body = body
@@ -571,6 +571,7 @@ local function GetOrCreateTwinStarPvPBook()
                     local isSlotLine = (not inAltSec) and (line:match("^• |cffffd100") ~= nil)
                     r.Text:SetWordWrap(not isSlotLine)
                     r.Text:SetText(cleanLine)
+                    r:Show()
                     local rowH = isSlotLine and 23 or math.max(25, (r.Text:GetStringHeight() or 22) + 8)
                     r:SetHeight(rowH)
                     if rowIdx % 2 == 0 then r.Bg:SetTexture(1, 1, 1, 0.025) else r.Bg:SetTexture(0, 0, 0, 0) end
@@ -966,9 +967,8 @@ TG.TwinStarPvPGuides["DEATHKNIGHT_Blood"] = {
   3. |cff33ff66Wave 3 — High Flag Carrier Debuff Stacks (5+ Stacks):|r Combine |cffffd100Vampiric Blood|r (glyphed +40% healing received) + |cffffd100Battlemaster Trinket|r -> summon |cffffd100Raise Dead|r + |cffffd100Death Pact|r (50% max HP instant heal) for a full health bar reset!
   4. |cff33ff66Stun Lock Escape:|r Break full stuns with |cffffd100Icebound Fortitude|r (glyphed 1.5m CD, -20% damage taken) or drop |cffffd100Desecrated Ground|r (10s CC immunity) — save your |cffffd100PvP Medallion|r for Smoke Bomb or lethal healer lockouts.
 • |cffffd100[RBG] Roof & Ledge Kiting Trick (Warsong Gulch / Twin Peaks):|r Keep |cffffd100Chilblains|r 50% snare on melee trains, activate |cffffd100Death's Advance|r (+30% sprint + cannot be slowed below 100%!), jump off the balcony/tunnel ramp, and use |cffffd100Death Grip|r to pull the enemy healer or top DPS backward as you run away!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (BLOOD DK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (BLOOD DK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Focus / Mouseover Death Grip + Chains of Ice Peel:
@@ -1072,9 +1072,8 @@ TG.TwinStarPvPGuides["DEATHKNIGHT_Frost"] = {
   1. |cff33ff66Magic Burst (Mage Deep Freeze / Lock Chaos Bolt):|r Pre-pop |cffffd100Anti-Magic Shell|r (45s CD) so CC and magic damage are 100% absorbed.
   2. |cff33ff66Stun Kill Attempt:|r Break with |cffffd100Icebound Fortitude|r (glyphed 1.5m CD, -20% damage taken) -> if caught in a second stun/root chain, drop |cffffd100Desecrated Ground|r (10s CC immunity).
   3. |cff33ff66Low HP Emergency:|r Hit |cffffd100Death Pact|r (50% instant heal) or spam |cffffd100Death Siphon|r / |cffffd100Death Strike|r in Blood Presence!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (FROST DK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (FROST DK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Pillar of Frost + On-Use Trinket + Gloves:
@@ -1176,9 +1175,8 @@ TG.TwinStarPvPGuides["DEATHKNIGHT_Unholy"] = {
   1. |cff33ff66Melee Burst (Recklessness / Shadow Blades):|r Swap to |cffffd100Blood Presence|r (+25% Stamina, +10% DR, +55% Armor) + kite around pillars with |cffffd100Chains of Ice|r + |cffffd100Desecrated Ground|r.
   2. |cff33ff66Caster Burst (LSD / Godcomp):|r Pre-pop |cffffd100Anti-Magic Shell|r before Deep Freeze or Chaos Bolt, and drop |cffffd100Anti-Magic Zone|r over your healer.
   3. |cff33ff66Stun / Emergency Save:|r Break stuns with |cffffd100Icebound Fortitude|r (glyphed 1.5m CD), and use |cffffd100Death Pact|r (50% instant heal) or |cffffd100Death Siphon|r in Blood Presence!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (UNHOLY DK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (UNHOLY DK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Gargoyle Burst Snapshot (Unholy Frenzy + Gloves + Trinket):
@@ -1279,9 +1277,8 @@ TG.TwinStarPvPGuides["DRUID_Balance"] = {
 • |cffffd100[DEFENSE] Cooldown Rotation Against Swaps:|r
   1. |cff33ff66Melee Trains (TSG / Turbo / Kitty):|r Shift into |cffffd100Bear Form|r + pop |cffffd100Barkskin|r (glyphed -25% crit taken, usable while stunned!) + |cffffd100Might of Ursoc|r (+30% max HP) -> |cffffd100Renewal|r (heals 30% of that huge HP pool!) -> |cffffd100Displacer Beast|r behind a pillar.
   2. |cff33ff66Team Off-Healing:|r Pop |cffffd100Heart of the Wild|r (if talented) or |cffffd100Nature's Vigil|r and roll |cffffd100Rejuvenation|r + |cffffd100Cenarion Ward|r on your healer during enemy burst!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (BALANCE DRUID)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (BALANCE DRUID)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Incarnation + Celestial Alignment + Vigil + Trinket:
@@ -1386,9 +1383,8 @@ TG.TwinStarPvPGuides["DRUID_Feral"] = {
   1. |cff33ff66First Burst Swap:|r Pop |cffffd100Barkskin|r (1m CD, glyphed -25% crit taken — usable while stunned!).
   2. |cff33ff66Heavy Melee / Caster Burst:|r Shift into |cffffd100Bear Form|r + |cffffd100Might of Ursoc|r (+30% max HP) + |cffffd100Survival Instincts|r (-50% ALL damage taken for 12s) and kite behind a pillar!
   3. |cff33ff66Healer Locked in Full CC:|r Pop |cffffd100Heart of the Wild|r (grants +320% healing Intellect for 45s!) and blanket your entire team in massive |cffffd100Rejuvenation|r + instant |cffffd100Healing Touch|r heals!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (FERAL DRUID)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (FERAL DRUID)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Incarnation + Berserk + Tiger's Fury + Trinket + Gloves:
@@ -1487,9 +1483,8 @@ TG.TwinStarPvPGuides["DRUID_Guardian"] = {
   1. |cff33ff66Wave 1 — Initial Push:|r Pop |cffffd100Barkskin|r (1m CD, glyphed -25% crit chance taken — usable while stunned!) + |cffffd100Savage Defense|r.
   2. |cff33ff66Wave 2 — Heavy Burst (Shadow Blades / Recklessness / Chaos Bolt):|r Pop |cffffd100Survival Instincts|r (-50% ALL damage taken for 12s).
   3. |cff33ff66Wave 3 — 5+ Flag Carrier Debuff Stacks:|r Combine |cffffd100Might of Ursoc|r (+50% max HP with glyph!) + |cffffd100Battlemaster Trinket|r -> hit |cffffd100Renewal|r (heals 30% of that massive boosted HP pool!) + |cffffd100Frenzied Regeneration|r!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (GUARDIAN DRUID)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (GUARDIAN DRUID)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Root-Break Powershift Bear Form (Keeps Full Armor):
@@ -1582,9 +1577,8 @@ TG.TwinStarPvPGuides["DRUID_Restoration"] = {
   1. |cff33ff66Pre-HoT Yourself:|r Whenever enemy melee look at you (or before a Rogue opens), keep 3-stack |cffffd100Lifebloom|r + |cffffd100Rejuvenation|r rolling on yourself!
   2. |cff33ff66Caught in Full Stun (Kidney Shot / Deep Freeze):|r Immediately pop |cffffd100Barkskin|r (glyphed -25% crit taken — usable while stunned!) -> the moment the stun ends, break roots with |cffffd100!Cat Form|r and blink behind a pillar with |cffffd100Displacer Beast|r!
   3. |cff33ff66Trinket Discipline:|r Never trinket a root or half-stun — save |cffffd100PvP Medallion|r for full Kidney Shot / Smoke Bomb or full Fear when your partner has no defensives left!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (RESTO DRUID)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (RESTO DRUID)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Emergency Nature's Swiftness + Instant Healing Touch (Mouseover):
@@ -1684,9 +1678,8 @@ TG.TwinStarPvPGuides["HUNTER_BeastMastery"] = {
   1. |cff33ff66Root / Melee Escape:|r Hit |cffffd100Master's Call|r (pet removes all roots/snares + 4s immunity) or |cffffd100Disengage|r (Posthaste 60% sprint + 5% heal) behind a pillar.
   2. |cff33ff66Enemy Offensive CDs (Shadow Blades / Recklessness / Chaos Bolt):|r Pop |cffffd100Roar of Sacrifice|r (pet makes you or your healer **100% immune to critical strikes for 12s** — usable while stunned!) + |cffffd100Deterrence|r (2 charges in 5.4.8! Deflects all spells & attacks).
   3. |cff33ff66Feign Death Spell Cancel:|r Tap |cffffd100Feign Death|r at the end of enemy Polymorph, Fear, or Chaos Bolt casts to break their target and cancel the spell!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (BM HUNTER)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (BM HUNTER)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Bestial Wrath + Rapid Fire + Trinket + Gloves + Kill Command:
@@ -1788,9 +1781,8 @@ TG.TwinStarPvPGuides["HUNTER_Marksmanship"] = {
 • |cffffd100[DEFENSE] Cooldown Rotation Against Swaps:|r
   1. |cff33ff66Enemy Offensive CDs (Shadow Blades / Recklessness / Deep Freeze):|r Pop |cffffd100Roar of Sacrifice|r (pet makes you or your healer **100% immune to critical strikes for 12s** — usable while stunned!) + |cffffd100Deterrence|r (2 charges in 5.4.8! Deflects all spells & attacks).
   2. |cff33ff66Melee Train Escape:|r Hit |cffffd100Master's Call|r (freedom) + |cffffd100Disengage|r (Posthaste 60% sprint) -> drop |cffffd100Ice Trap|r + |cffffd100Snake Trap|r at pillar corners!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (MM HUNTER)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (MM HUNTER)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Rapid Fire + Trinket + Gloves + Chimera Shot:
@@ -1891,9 +1883,8 @@ TG.TwinStarPvPGuides["HUNTER_Survival"] = {
   1. |cff33ff66Enemy Offensive CDs (Shadow Blades / Recklessness / Deep Freeze):|r Pop |cffffd100Roar of Sacrifice|r (pet makes you or your healer **100% immune to critical strikes for 12s** — usable while stunned!) + |cffffd100Deterrence|r (2 charges in 5.4.8! Deflects all spells & attacks).
   2. |cff33ff66Melee Train Escape:|r Hit |cffffd100Master's Call|r (freedom) + |cffffd100Disengage|r (Posthaste 60% sprint + 5% HP heal via Glyph of Liberation!).
   3. |cff33ff66Feign Death & Purge:|r Tap |cffffd100Feign Death|r mid-cast to cancel incoming Polymorph, Fear, or Chaos Bolt, and spam |cffffd100Tranquilizing Shot|r to strip enemy Hand of Freedom & shields!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (SURVIVAL HUNTER)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (SURVIVAL HUNTER)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Rapid Fire + Trinket + Gloves + Explosive Shot:
@@ -1993,9 +1984,8 @@ TG.TwinStarPvPGuides["MAGE_Arcane"] = {
   1. |cff33ff66Vs. Melee Trains (TSG / Turbo / Kitty):|r Swap to |cffffd100Frost Armor|r (passive 30% slow on attackers + extra Haste), kite with |cffffd100Frost Nova|r + |cffffd100Cone of Cold|r + |cffffd100Slow|r, and save |cffffd100Blink|r strictly to break stuns (Storm Bolt / Kidney Shot) or escape Smoke Bomb!
   2. |cff33ff66Incoming Burst Swap:|r Pre-pop |cffffd100Temporal Shield|r + |cffffd100Incanter's Ward|r (absorbs damage, boosts Spell Power by +30%, and heals back 100% of damage taken!).
   3. |cff33ff66Emergency Escape:|r Use |cffffd100Greater Invisibility|r (90% DR for 3s + strips 2 DoTs) or |cffffd100Ice Block|r when your healer is locked in full CC!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (ARCANE MAGE)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (ARCANE MAGE)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Arcane Power + On-Use Trinket + Gloves:
@@ -2097,1147 +2087,8 @@ TG.TwinStarPvPGuides["MAGE_Fire"] = {
   1. |cff33ff66Melee Trains (TSG / Turbo / Kitty):|r Swap to |cffffd100Frost Armor|r (30% attacker slow), kite endlessly using mobile |cffffd100Scorch|r + |cffffd100Blazing Speed|r (+150% sprint breaking all snares!) + |cffffd100Frost Nova|r, and save |cffffd100Blink|r strictly to break stuns (Storm Bolt / Kidney Shot)!
   2. |cff33ff66Incoming Burst Swap:|r Pre-pop |cffffd100Temporal Shield|r + |cffffd100Incanter's Ward|r (absorbs damage, boosts Spell Power by +30% for counter-Combustion, and heals back 100% of damage taken!).
   3. |cff33ff66Emergency Escape:|r Use |cffffd100Greater Invisibility|r (90% DR + drops 2 DoTs) or |cffffd100Ice Block|r, and spam |cffffd100Spellsteal|r on enemy Freedom/Shields to heal 5% max HP per steal!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (FIRE MAGE)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (FIRE MAGE)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Trinket + Gloves + Alter Time Burst Prep:
-|cff66ccff#showtooltip Alter Time|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-|cff66ccff/cast Alter Time|r
-
-• 2. Instant Presence of Mind + Pyroblast (4th Pyro Finisher):
-|cff66ccff#showtooltip Presence of Mind|r
-|cff66ccff/cast Presence of Mind|r
-|cff66ccff/cast Pyroblast|r
-
-• 3. Focus / Mouseover Polymorph (Stops Current Cast):
-|cff66ccff#showtooltip Polymorph|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Polymorph|r
-
-• 4. Focus / Mouseover Counterspell Interrupt / Silence:
-|cff66ccff#showtooltip Counterspell|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Counterspell|r
-
-• 5. Focus / Mouseover Deep Freeze Stun:
-|cff66ccff#showtooltip Deep Freeze|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Deep Freeze|r
-
-• 6. Emergency Ice Block + Cancelaura Toggle:
-|cff66ccff#showtooltip Ice Block|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cancelaura Ice Block|r
-|cff66ccff/cast Ice Block|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (FIRE PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Silk Cowl|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Pendant of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Silk Amice|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Silk Robe|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Cuffs of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Silk Handguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Cord of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Silk Trousers|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Treads of Alacrity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Band of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Band of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (Non-Human):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Human uses Badge of Dominance)|r
-• |cffffd100Trinket 2 (All Races):|r |cffa335eePrideful Gladiator's Insignia of Dominance|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Int — Human pairs with Badge of Dominance)|r
-• |cffffd100Main Hand:|r |cffa335eePrideful Gladiator's Spellblade|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Jade Spirit)|r
-• |cffffd100Off-Hand:|r |cffa335eePrideful Gladiator's Endgame|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Major Intellect)|r]=]
-}
-
-TG.TwinStarPvPGuides["MAGE_Frost"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (FROST PVP — S15 TIER 1 KING)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Intellect > |cff00ccff6.00% Spell Hit (2,040)|r > PvP Power > Haste > Mastery > Crit (up to 24% Shatter Soft Cap).
-• |cff66ccffWhy Haste + Mastery Dominate S15 Frost:|r |cff00ccffShatter|r multiplies Crit chance by 2x + 50% on frozen targets — so ~24% unbuffed Crit already gives **98–100% Crit** inside Deep Freeze / Frost Nova! Stack |cff00ccffHaste|r for rapid Polymorphs & Frostbolts, and |cff00ccffMastery (Icicles)|r for lethal 5-Icicle + Frostbolt + Ice Lance bursts! |cff00ccff6.00% Spell Hit (2,040)|r guarantees zero misses on Polymorph, Deep Freeze, and Ring of Frost (Draenei needs 1,700 Hit).
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeBrilliant Primordial Ruby|r (+160 Int)
-• |cffffd100Yellow:|r |cffa335eeReckless Vermilion Onyx|r (+80 Int / +160 Haste) or |cffa335eeArtful Vermilion Onyx|r (+80 Int / +160 Mastery)
-• |cff4488ffBlue:|r |cffa335eeVeiled Imperial Amethyst|r (+80 Int / +160 Hit) or |cffa335eeMysterious Imperial Amethyst|r (+80 Int / +160 PvP Power)
-
-• |cff66ccffEnchants:|r Main-Hand: |cffa335eeJade Spirit|r (+1,650 Int proc — snapshot with Alter Time!). Off-Hand: |cffa335eeMajor Intellect|r. Shoulders: |cffa335eeGreater Crane Wing Inscription|r. Cloak: |cffa335eeSuperior Intellect|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeSuper Intellect|r. Gloves: |cffa335eeGreater Haste|r. Legs: |cffa335eeGreater Cerulean Spellthread|r. Boots: |cffa335eePandaren's Step|r.
-• |cff00ff88Professions:|r |cff00ccffTailoring|r (Lightweave Embroidery +2,000 Int cloak proc for Alter Time snapshotting) + |cff00ccffEngineering|r (Synapse Springs +1,920 Int on-use + Nitro Boosts in BGs) or |cff00ccffBlacksmithing|r (2 extra sockets = +320 Int).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Presence of Mind|r (instant Polymorph CC setup or instant Frostbolt during Deep Freeze — mandatory!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Temporal Shield|r (4s 15% damage reduction + heals back 100% of damage taken over 6s — usable while stunned! Best defensive talent in MoP 5.4.8).
-• |cffffd100T3 (Lv.45):|r |cffffd100Ring of Frost|r (10s AoE freeze after Deep Freeze / Kidney Shot) or |cffffd100Frostjaw|r (4s root + silence on enemy healer).
-• |cffffd100T4 (Lv.60):|r |cffffd100Cold Snap|r (resets Ice Block + Frost Nova + heals 30% HP — best vs. melee cleaves!) or |cffffd100Greater Invisibility|r (90% DR + removes 2 DoTs vs. caster cleaves).
-• |cffffd100T5 (Lv.75):|r |cffffd100Nether Tempest|r (multi-DoT Brain Freeze proc generator across all 3 targets) or |cffffd100Living Bomb|r (single-target burst).
-• |cffffd100T6 (Lv.90):|r |cffffd100Incanter's Ward|r (+30% Spell Power when shield breaks — massive Shatter multiplier!).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Polymorph|r (removes all DoTs from Polymorph target — mandatory!), |cffa335eeGlyph of Spellsteal|r (heals 5% max HP per dispelled buff — huge sustain!), |cffa335eeGlyph of Ice Lance|r (splits Ice Lance onto 2nd target for cleave) or |cffa335eeGlyph of Armors|r (fast Frost Armor swap).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100Frost Mage + Sub Rogue / Disc Priest / Resto Druid|r (unstoppable Shatter + Polymorph control).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Godcomp|r (Frost Mage / Shadow Priest / Resto Druid — #1 S15 Comp!), |cffffd100RMD|r (Sub Rogue / Frost Mage / Resto Druid), |cffffd100WMD|r (Arms Warrior / Frost Mage / Resto Druid).
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight & Base Role:|r Premier Teamfight Controller (Ring of Frost + Frozen Orb + Deep Freeze healer swaps) & elite 1v1 Base Defender.]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, 5-ICICLE ALTER TIME SHATTER & ROTATION|r
-
-• |cffffd100[OPENER] First 10 Seconds (Icicle & Proc Farming):|r
-  1. Start in |cffffd100Invisibility|r -> apply |cffffd100Nether Tempest|r on all 3 targets -> cast |cffffd100Frostbolt|r until you store **5 Icicles** + hold BOTH |cffffd100Brain Freeze|r (instant Frostfire Bolt) AND |cffffd100Fingers of Frost|r (2 charges)!
-  2. Never waste your double-procs into enemy defensives — wait for Deep Freeze + healer CC!
-• |cffffd100[BURST & KILL WINDOW] Gladiator Deep Freeze + Alter Time Shatter:|r
-  1. Lock enemy healer with |cffffd100Presence of Mind + Polymorph|r (instant!) -> chain |cffffd100Ring of Frost|r -> |cffffd100Counterspell|r (4s silence).
-  2. Freeze kill target with |cffffd100Water Elemental Freeze|r -> stun with |cffffd100Deep Freeze|r (5s stun — 100% Crit Shatter window!).
-  3. Pop |cffffd100Icy Veins|r + |cffffd100Frozen Orb|r + |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r -> hit |cffffd100Alter Time|r (snapshots 5 Icicles + Brain Freeze + FoF charges + Icy Veins!).
-  4. Unload |cffffd100Frostbolt + instant Frostfire Bolt + Ice Lance|r (fires all 5 Icicles!) -> press |cffffd100Alter Time|r back -> repeat |cffffd100Frostbolt + instant Frostfire Bolt + Ice Lance x2|r for devastating 100-to-0 burst!]=],
-[4] = [=[|cffffd100PET FREEZE, DIMINISHING RETURNS & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[PET MICRO] Water Elemental Freeze (#1 Gladiator Frost Skill):|r Bind |cffffd100Water Elemental Freeze|r to an easy hotkey! Use it to:
-  1. Trigger instant |cffffd100Deep Freeze|r on your kill target without spending a GCD on Frost Nova.
-  2. Root enemy melee behind pillars while you free-cast Polymorph, OR freeze enemy healers inside your |cffffd100Ring of Frost|r!
-• |cffffd100[DR] Two-School Fake-Casting & Diminishing Returns:|r Frost Mage splits damage/walls (|cff00ccffFrost|r) and Polymorph/Spellsteal (|cff00ccffArcane|r) — getting kicked on Polymorph leaves Deep Freeze, Ring of Frost, and Ice Block 100% open!
-  1. |cff00ccffIncap / Polymorph DR:|r Land |cffffd100Polymorph|r (8s -> 4s -> 2s -> Immune for 18s) -> drop |cffffd100Ring of Frost|r (10s, separate Freeze/Root DR!) under the healer at 1.5s remaining -> follow with |cffffd100Counterspell|r (4s, Silence DR) = **22+ seconds of solo healer shutdown**!
-• |cffffd100[DEFENSE] Cooldown Rotation Against Swaps & Melee Trains:|r
-  1. |cff33ff66Vs. Melee Trains (TSG / Turbo / Kitty):|r Swap to |cffffd100Frost Armor|r (30% attacker slow), rotate |cffffd100Cone of Cold|r + |cffffd100Frost Nova|r, and save |cffffd100Blink|r strictly to break stuns (Storm Bolt / Kidney Shot) or escape Smoke Bomb!
-  2. |cff33ff66Incoming Burst Swap:|r Pre-pop |cffffd100Temporal Shield|r + |cffffd100Incanter's Ward|r (absorbs damage, boosts Spell Power by +30%, and heals back 100% of damage taken!).
-  3. |cff33ff66Double Ice Block Wall:|r Use |cffffd100Ice Block|r -> |cffffd100Cold Snap|r -> 2nd |cffffd100Ice Block|r only when your healer is locked in full CC and Temporal Shield is on CD!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (FROST MAGE)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Icy Veins + Frozen Orb + Trinket + Gloves:
-|cff66ccff#showtooltip Icy Veins|r
-|cff66ccff/cast Icy Veins|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-|cff66ccff/cast Frozen Orb|r
-
-• 2. Instant Presence of Mind + Focus / Mouseover Polymorph:
-|cff66ccff#showtooltip Polymorph|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast Presence of Mind|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Polymorph|r
-
-• 3. Focus / Mouseover Counterspell Interrupt / Silence:
-|cff66ccff#showtooltip Counterspell|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Counterspell|r
-
-• 4. Focus / Mouseover Deep Freeze Stun:
-|cff66ccff#showtooltip Deep Freeze|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Deep Freeze|r
-
-• 5. Water Elemental Ranged Freeze (Reticule):
-|cff66ccff#showtooltip Freeze|r
-|cff66ccff/cast Freeze|r
-
-• 6. Emergency Ice Block + Cancelaura Toggle:
-|cff66ccff#showtooltip Ice Block|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cancelaura Ice Block|r
-|cff66ccff/cast Ice Block|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (FROST PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Dreadplate Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Choker of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Dreadplate Shoulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cloak of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Dreadplate Chestpiece|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Armplates of Proficiency|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Dreadplate Gauntlets|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Girdle of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Dreadplate Legguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Warboots of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Signet of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Signet of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (Non-Human):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Human uses Badge of Victory)|r
-• |cffffd100Trinket 2 (All Races):|r |cffa335eePrideful Gladiator's Insignia of Victory|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Str — Human pairs with Badge of Victory)|r
-• |cffffd100Weapon (2H Burst):|r |cffa335eePrideful Gladiator's Decapitator|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Fallen Crusader)|r
-• |cffffd100Weapon (DW Cleave):|r |cffa335eePrideful Gladiator's Slicer|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(2x 1H Swords — Razorice + Fallen Crusader)|r]=]
-}
-
-TG.TwinStarPvPGuides["DEATHKNIGHT_Unholy"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (UNHOLY PVP — TIER 1 ARENA & RBG)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Strength > |cff00ccff3.00% Melee Hit (1,020)|r = |cff00ccff3.00% Expertise (1,020)|r > PvP Power > Mastery > Crit > Haste.
-• |cff66ccffWhy Mastery Dominates S15 Unholy:|r Mastery (Dreadblade) increases ALL Shadow damage — directly boosting |cffffd100Necrotic Strike|r healing absorbs, |cffffd100Soul Reaper|r executes, |cffffd100Scourge Strike|r Shadow hit, |cffffd100Death Coil|r, and |cffffd100Blood Plague|r ticks!
-• |cffcc88ffRacial & Gear Notes:|r Orc/Human/Dwarf with matching weapon racial needs only |cff00ccff680 Expertise|r (2.00%); Draenei needs only |cff00ccff680 Hit|r (2.00%). Human equips 2x Prideful DPS trinkets (Badge + Insignia); other races pair Medallion + Insignia/Badge for the |cff33ff66+2,600 PvP Power|r 2-set bonus.
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeBold Primordial Ruby|r (+160 Str)
-• |cffffd100Yellow:|r |cffa335eeKeen Vermilion Onyx|r (+80 Str / +160 Mastery)
-• |cff4488ffBlue:|r |cffa335eeEtched Imperial Amethyst|r (+80 Str / +160 Hit) or |cffa335eeRadiant Wild Jade|r (+160 PvP Power / +160 Mastery)
-
-• |cff66ccffEnchants & Runeforging:|r 2H Weapon: |cff00ccffRune of the Fallen Crusader|r (+15% Str proc + 3% max HP heal — essential for Gargoyle snapshotting!). Shoulders: |cffa335eeGreater Tiger Fang Inscription|r. Cloak: |cffa335eeSuperior Critical Strike|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeExceptional Strength|r. Gloves: |cffa335eeSuper Strength|r. Legs: |cffa335eeAngerhide Leg Armor|r. Boots: |cffa335eePandaren's Step|r.
-• |cff00ff88Professions:|r |cff00ccffBlacksmithing|r (2 extra sockets = +320 Str) + |cff00ccffEngineering|r (Synapse Springs +1,920 Str on-use for Gargoyle snapshotting + Nitro Boosts in BGs) or |cff00ccffTailoring|r (+4,000 AP cloak proc).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Plague Leech|r (consumes Blood Plague + Frost Fever to grant 2 instant Death Runes for extra Necrotic Strikes — best in 2v2/3v3) or |cffffd100Unholy Blight|r (instant AoE disease spread + anti-stealth shroud in RBGs).
-• |cffffd100T2 (Lv.30):|r |cffffd100Lichborne|r (breaks Fear/Charm/Sleep + self-heal via Death Coil) or |cffffd100Anti-Magic Zone|r (3s team magic barrier — mandatory vs. LSD / Shadowplay / Godcomp).
-• |cffffd100T3 (Lv.45):|r |cffffd100Asphyxiate|r (5s ranged stun — pairs with Pet Gnaw for double-target stun setups!) or |cffffd100Chilblains|r (50% AoE root/snare in RBG teamfights).
-• |cffffd100T4 (Lv.60):|r |cffffd100Death Pact|r (instant 50% max HP burst heal with Raise Dead — best in 3v3 & RBG) or |cffffd100Conversion|r (sustained Runic Power self-heal — king of 2v2 & dampeners).
-• |cffffd100T5 (Lv.75):|r |cffffd100Blood Tap|r (on-demand Death Runes for Necrotic Strike chains and Soul Reaper executes).
-• |cffffd100T6 (Lv.90):|r |cffffd100Desecrated Ground|r (mandatory 2nd PvP Trinket + 10s CC immunity) or |cffffd100Gorefiend's Grasp|r (RBG AoE grip pulling entire enemy team into Solar Beam / Ring of Frost!).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Icebound Fortitude|r (cuts CD to 1.5m for frequent stun breaks), |cffa335eeGlyph of Anti-Magic Shell|r (100% magic absorb), |cffa335eeGlyph of Shifting Presences|r (keeps 70% Runic Power when swapping to Blood Presence — mandatory!).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100Unholy DK + Resto Druid / Holy Paladin / Mistweaver|r (unstoppable Necrotic Strike + Gargoyle dampening pressure).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Shadowcleave|r (Affliction Lock / Unholy DK / Resto Druid or Shaman), |cffffd100TSG|r (Arms Warrior / Unholy DK / Holy Paladin), |cffffd100PHDK|r (MM Hunter / Unholy DK / Holy Paladin).
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight Role:|r Primary Target-Caller & AoE Grip Coordinator — pull enemy healers into |cffffd100Gorefiend's Grasp|r + |cffffd100Remorseless Winter|r / Solar Beam combos while blanketing Necrotic Strikes!]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, GARGOYLE SNAPSHOT & KILL ROTATION|r
-
-• |cffffd100[OPENER] First 10 Seconds (Arena & RBG):|r
-  1. Start in |cffffd100Unholy Presence|r (+20% movement speed + 0.5s shorter GCD!) -> apply |cffffd100Frost Fever|r & |cffffd100Blood Plague|r via |cffffd100Outbreak|r -> spread to nearby targets with |cffffd100Blood Boil|r (Roiling Blood) or |cffffd100Pestilence|r.
-  2. Use |cffffd100Festering Strike|r (converts Blood + Frost runes into Death Runes and extends diseases!) -> dump Runic Power into |cffffd100Death Coil|r to stack 5 |cffffd100Shadow Infusion|r -> activate |cffffd100Dark Transformation|r on your Ghoul!
-• |cffffd100[BURST & KILL WINDOW] Gargoyle Snapshot + Necrotic Lock:|r
-  1. |cff00ccffGargoyle Snapshotting (Patch 5.4.8):|r |cffffd100Summon Gargoyle|r locks in your Attack Power & Haste at cast time! Wait for |cffffd100Fallen Crusader|r + |cffffd100Prideful Insignia Proc|r -> pop |cffffd100Unholy Frenzy|r (+20% Haste) + |cffffd100Synapse Springs|r -> summon |cffffd100Summon Gargoyle|r!
-  2. |cffffd100Death Grip|r kill target out of healer LOS -> root with |cffffd100Chains of Ice|r.
-  3. Lock enemy healer with |cffffd100Asphyxiate|r (5s stun) -> chain |cffffd100Transformed Pet Leap + Gnaw|r (30-yard pet charge + stun!) or |cffffd100Strangulate|r (5s silence).
-  4. Spam |cffffd100Necrotic Strike|r (converting runes via Blood Tap & Plague Leech) until the target holds 150k+ healing absorb -> weave |cffffd100Scourge Strike|r + |cffffd100Death Coil|r -> execute below 35% HP with |cffffd100Soul Reaper|r!]=],
-[4] = [=[|cffffd100PET MICRO, DIMINISHING RETURNS & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[PET MICRO] Controlling Your Ghoul (#1 Gladiator Unholy Skill):|r Always keep your Ghoul on |cffffd100Passive|r stance with dedicated keybinds:
-  1. |cff00ccff@focus Leap + Gnaw:|r When your Ghoul is transformed (|cffffd100Dark Transformation|r), |cffffd100Leap|r becomes a 30-yard charge + interrupt, followed instantly by |cffffd100Gnaw|r (3s stun) — stopping enemy healers from across the arena while you stay on your kill target!
-  2. |cff00ccffPet Follow Pullback:|r Tap |cffffd100Pet Follow|r whenever a Mage drops Ring of Frost or casts Polymorph on your pet, or when your pet drops low HP (or heal it with |cffffd100Death Coil|r!).
-• |cffffd100[DR] Diminishing Returns & CC Chains:|r
-  1. |cff00ccffStun DR:|r |cffffd100Asphyxiate|r (5s) and |cffffd100Ghoul Gnaw|r (3s) share Stun DR — use Asphyxiate on the enemy healer while using Pet Gnaw on the kill target (or vice-versa) so neither stun gets halved!
-  2. |cff00ccffSilence DR:|r Chain |cffffd100Asphyxiate|r (5s stun) -> |cffffd100Strangulate|r (5s silence) -> |cffffd100Mind Freeze|r (4s kick) for **14 seconds of solo healer shutdown**.
-• |cffffd100[DEFENSE] Presence Swapping & Cooldown Trading:|r
-  1. |cff33ff66Melee Burst (Recklessness / Shadow Blades):|r Swap to |cffffd100Blood Presence|r (+25% Stamina, +10% DR, +55% Armor) + kite around pillars with |cffffd100Chains of Ice|r + |cffffd100Desecrated Ground|r.
-  2. |cff33ff66Caster Burst (LSD / Godcomp):|r Pre-pop |cffffd100Anti-Magic Shell|r before Deep Freeze or Chaos Bolt, and drop |cffffd100Anti-Magic Zone|r over your healer.
-  3. |cff33ff66Stun / Emergency Save:|r Break stuns with |cffffd100Icebound Fortitude|r (glyphed 1.5m CD), and use |cffffd100Death Pact|r (50% instant heal) or |cffffd100Death Siphon|r in Blood Presence!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (UNHOLY DK)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. Gargoyle Burst Snapshot (Unholy Frenzy + Gloves + Trinket):
-|cff66ccff#showtooltip Summon Gargoyle|r
-|cff66ccff/cast Unholy Frenzy|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-|cff66ccff/cast Summon Gargoyle|r
-
-• 2. Focus Transformed Pet Charge + Stun (Leap + Gnaw):
-|cff66ccff#showtooltip Gnaw|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Leap|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Gnaw|r
-
-• 3. Focus / Mouseover Death Grip + Chains of Ice Peel:
-|cff66ccff#showtooltip Death Grip|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Death Grip|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Chains of Ice|r
-
-• 4. Focus Asphyxiate / Strangulate Healer CC:
-|cff66ccff#showtooltip Asphyxiate|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Asphyxiate|r
-
-• 5. Focus Mind Freeze Interrupt (Stops Cast):
-|cff66ccff#showtooltip Mind Freeze|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Mind Freeze|r
-
-• 6. Pet Passive Follow / Attack Toggle (Shift = Retreat Pet):
-|cff66ccff/petattack [@mouseover,harm,nodead][]|r
-|cff66ccff/petfollow [mod:shift]|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (UNHOLY PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Dreadplate Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Choker of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Dreadplate Shoulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cloak of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Dreadplate Chestpiece|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Armplates of Proficiency|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Dreadplate Gauntlets|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Girdle of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Dreadplate Legguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Warboots of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Signet of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Signet of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (Non-Human):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Human uses Badge of Victory)|r
-• |cffffd100Trinket 2 (All Races):|r |cffa335eePrideful Gladiator's Insignia of Victory|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Str — Human pairs with Badge of Victory)|r
-• |cffffd100Weapon (2H):|r |cffa335eePrideful Gladiator's Decapitator|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Rune of the Fallen Crusader)|r]=]
-}
-
-TG.TwinStarPvPGuides["DRUID_Balance"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (BALANCE PVP — ARENA & RBG)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Intellect > |cff00ccff6.00% Spell Hit (2,040)|r > PvP Power > Crit > |cff00ccffHaste (5,273 Breakpoint)|r > Mastery > Spirit.
-• |cff66ccffWhy These Stats Win Games:|r |cff00ccff6.00% Spell Hit (2,040)|r guarantees zero misses on Cyclone, Entangling Roots, and Solar Beam (Draenei needs 1,700 Hit). |cff00ccff5,273 Haste|r adds an extra tick to Moonfire & Sunfire, generating rapid |cff00ccffShooting Stars|r instant Starsurge procs!
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeBrilliant Primordial Ruby|r (+160 Int)
-• |cffffd100Yellow:|r |cffa335eePotent Vermilion Onyx|r (+80 Int / +160 Crit) or |cffa335eeReckless Vermilion Onyx|r (+80 Int / +160 Haste)
-• |cff4488ffBlue:|r |cffa335eeVeiled Imperial Amethyst|r (+80 Int / +160 Hit) or |cffa335eeMysterious Imperial Amethyst|r (+80 Int / +160 PvP Power)
-
-• |cff66ccffEnchants:|r Main-Hand: |cffa335eeJade Spirit|r (+1,650 Int proc). Off-Hand: |cffa335eeMajor Intellect|r. Shoulders: |cffa335eeGreater Crane Wing Inscription|r. Cloak: |cffa335eeSuperior Intellect|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeSuper Intellect|r. Gloves: |cffa335eeSuperior Mastery|r. Legs: |cffa335eeGreater Cerulean Spellthread|r. Boots: |cffa335eePandaren's Step|r.
-• |cff00ff88Professions:|r |cff00ccffTailoring|r (Lightweave Embroidery +2,000 Int cloak proc for Starsurge burst) + |cff00ccffEngineering|r (Synapse Springs +1,920 Int on-use + Nitro Boosts in BGs) or |cff00ccffBlacksmithing|r (2 extra sockets = +320 Int).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Displacer Beast|r (20-yard Blink + 50% Cat sprint — mandatory for dodging melee trains, Smoke Bombs & resetting around pillars!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Renewal|r (instant 30% max HP self-heal off GCD — best vs. 3v3 swaps) or |cffffd100Cenarion Ward|r (strong 30s CD pre-HoT on swap targets).
-• |cffffd100T3 (Lv.45):|r |cffffd100Faerie Swarm|r (50% snare + keeps Rogues/Ferals out of stealth — best in 2v2/3v3) or |cffffd100Typhoon|r (cone knockback interrupt + RBG cliff knockoffs on Lumber Mill / Eye of the Storm!).
-• |cffffd100T4 (Lv.60):|r |cffffd100Incarnation: Chosen of Elune|r (+25% Arcane/Nature damage during Eclipse — huge burst in 3v3) or |cffffd100Force of Nature|r (3 instant root/damage Treants — triggers instant Solar Beam combos without casting!).
-• |cffffd100T5 (Lv.75):|r |cffffd100Mighty Bash|r (5s melee stun into Cyclone — best for 2v2/3v3) or |cffffd100Disorienting Roar|r (AoE incap into Solar Beam in RBGs).
-• |cffffd100T6 (Lv.90):|r |cffffd100Nature's Vigil|r (+12% damage & healing + converts single-target damage into smart team healing — mandatory in 3v3 & RBG!).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Barkskin|r (-25% crit chance taken while active), |cffa335eeGlyph of Cyclone|r (+5 yard range on Cyclone — massive for pillar CC!), |cffa335eeGlyph of Solar Beam|r (+5s silence duration) or |cffa335eeGlyph of Entangling Roots|r (0.2s near-instant Roots!).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100Balance Druid + Sub Rogue / Frost Mage / Resto Shaman|r (double CC + Root-Beam bursts).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100LSD2|r (Affliction Lock / Balance Druid / Resto Shaman — #1 S15 Rot Comp!), |cffffd100Spicy Chicken|r (Fire Mage / Balance Druid / Holy Paladin), |cffffd100Dancing with the Stars|r (Sub Rogue / Balance Druid / Resto Shaman).
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight Role:|r Premier Multi-DoT Rot DPS & |cffffd100Solar Beam|r Silencer (drop Solar Beam inside DK Gorefiend's Grasp / Warrior Shockwave!).]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, ROOT-BEAM & CELESTIAL BURST|r
-
-• |cffffd100[OPENER] First 10 Seconds (Arena & RBG):|r
-  1. Start in |cffffd100Prowl (Stealth)|r -> position near a pillar -> apply |cffffd100Moonfire|r and |cffffd100Sunfire|r on ALL 3 enemy targets (or entire RBG clash) to farm |cffffd100Shooting Stars|r instant Starsurge procs!
-  2. Cast |cffffd100Starfire / Wrath|r to push your Eclipse bar toward |cffffd100Solar Eclipse|r while keeping |cffffd100Faerie Swarm|r 50% snare on enemy melee.
-• |cffffd100[BURST & KILL WINDOW] Gladiator Root -> Beam -> Starsurge Dump:|r
-  1. Bank 1–2 instant |cffffd100Starsurge|r procs and enter |cffffd100Solar Eclipse|r (or have |cffffd100Celestial Alignment|r ready).
-  2. Lock enemy healer with |cffffd100Entangling Roots|r (or instant |cffffd100Force of Nature|r Treant root) -> immediately drop |cffffd100Solar Beam|r directly on top of them (traps the healer silenced inside the beam for 8–10 seconds!).
-  3. Pop |cffffd100Incarnation: Chosen of Elune|r + |cffffd100Celestial Alignment|r + |cffffd100Nature's Vigil|r + |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r.
-  4. Apply both DoTs in 1 GCD -> chain instant |cffffd100Starsurge|r procs -> |cffffd100Starfall|r -> cast |cffffd100Starsurge|r / |cffffd100Starfire|r while your team finishes the kill!]=],
-[4] = [=[|cffffd100CYCLONE CHAINS, DIMINISHING RETURNS & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[DR] Cyclone Mastery & Diminishing Returns (Best CC in MoP 5.4.8):|r |cffffd100Cyclone|r makes the target immune to BOTH healing and damage (6s -> 3s -> 1.5s -> Immune for 18s):
-  1. |cff00ccffCyclone DR:|r Shares DR ONLY with itself and Fear/Blind/Polymorph effects? No — Cyclone is on its own unique |cff00ccffCyclone DR|r! That means you can chain |cffffd100Mighty Bash|r (5s Stun) -> |cffffd100Cyclone|r (6s) -> |cffffd100Cyclone|r (3s) -> |cffffd100Solar Beam|r (8s Silence) for **22 seconds of unbroken healer lockdown**!
-  2. |cff00ccffOffensive Peel & Freeze:|r Cyclone enemy DPS during their offensive CDs (Warrior Recklessness, Warlock Dark Soul), OR Cyclone a low-HP kill target at 20% HP while your team swaps to the healer, then swap back the instant Cyclone ends!
-• |cffffd100[FAKE-CAST] School Baiting & Root Powershifting:|r
-  1. Balance shares Nature school on |cffffd100Cyclone|r, |cffffd100Entangling Roots|r, and |cffffd100Healing Touch|r — fake-cast Cyclone at 40% cast bar against Warriors/DKs/Mages to bait their interrupt, then free-cast!
-  2. Tapping your |cffffd100!Moonkin Form|r or |cffffd100!Cat Form|r macro breaks ALL roots and snares instantly (Frost Nova, Chains of Ice, Entangling Roots) AND makes you 100% immune to Polymorph & Hex!
-• |cffffd100[DEFENSE] Cooldown Rotation Against Swaps:|r
-  1. |cff33ff66Melee Trains (TSG / Turbo / Kitty):|r Shift into |cffffd100Bear Form|r + pop |cffffd100Barkskin|r (glyphed -25% crit taken, usable while stunned!) + |cffffd100Might of Ursoc|r (+30% max HP) -> |cffffd100Renewal|r (heals 30% of that huge HP pool!) -> |cffffd100Displacer Beast|r behind a pillar.
-  2. |cff33ff66Team Off-Healing:|r Pop |cffffd100Heart of the Wild|r (if talented) or |cffffd100Nature's Vigil|r and roll |cffffd100Rejuvenation|r + |cffffd100Cenarion Ward|r on your healer during enemy burst!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (BALANCE DRUID)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Incarnation + Celestial Alignment + Vigil + Trinket:
-|cff66ccff#showtooltip Celestial Alignment|r
-|cff66ccff/cast Incarnation: Chosen of Elune|r
-|cff66ccff/cast Celestial Alignment|r
-|cff66ccff/cast Nature's Vigil|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-
-• 2. Focus / Mouseover Cyclone (Stops Current Cast):
-|cff66ccff#showtooltip Cyclone|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Cyclone|r
-
-• 3. Focus Root + Solar Beam Lockout Combo:
-|cff66ccff#showtooltip Solar Beam|r
-|cff66ccff/cast [@focus,harm,nodead][] Entangling Roots|r
-|cff66ccff/cast [@focus,harm,nodead][] Solar Beam|r
-
-• 4. Focus Mighty Bash Stun:
-|cff66ccff#showtooltip Mighty Bash|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Mighty Bash|r
-
-• 5. Root-Break & Polymorph-Immune Moonkin Powershift:
-|cff66ccff#showtooltip Moonkin Form|r
-|cff66ccff/cast !Moonkin Form|r
-
-• 6. Emergency Bear Form + Might of Ursoc + Barkskin + Renewal:
-|cff66ccff#showtooltip Might of Ursoc|r
-|cff66ccff/cast [nostance:1] Bear Form|r
-|cff66ccff/cast Might of Ursoc|r
-|cff66ccff/cast Barkskin|r
-|cff66ccff/cast Renewal|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (BALANCE PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Wyrmhide Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Pendant of Alacrity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Wyrmhide Spaulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Wyrmhide Robes|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Cuffs of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Wyrmhide Gloves|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Belt of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Wyrmhide Legguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Footguards of Alacrity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Band of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Band of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (All Races):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(CC Break Trinket)|r
-• |cffffd100Trinket 2 (Burst / Proc):|r |cffa335eePrideful Gladiator's Insignia of Dominance|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Int — or Badge of Dominance On-Use)|r
-• |cffffd100Main Hand:|r |cffa335eePrideful Gladiator's Gavel|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Jade Spirit)|r
-• |cffffd100Off-Hand:|r |cffa335eePrideful Gladiator's Endgame|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Major Intellect)|r]=]
-}
-
-TG.TwinStarPvPGuides["DRUID_Feral"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (FERAL PVP — ARENA & RBG)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Agility > |cff00ccff3.00% Melee Hit (1,020)|r = |cff00ccff3.00% Expertise (1,020)|r > PvP Power > Mastery > Crit > Haste.
-• |cff66ccffWhy Mastery Dominates S15 Feral:|r |cff00ccffMastery (Razor Claws)|r increases all bleed damage (|cffffd100Rip|r, |cffffd100Rake|r, |cffffd100Thrash|r) — snapshotted bleeds during Tiger's Fury + Incarnation + Trinket procs melt targets behind pillars while ignoring 100% of armor! |cff00ccff3.00% Hit & Expertise|r guarantees Maim, Mighty Bash, and Skull Bash never miss or get dodged.
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeDelicate Primordial Ruby|r (+160 Agi)
-• |cffffd100Yellow:|r |cffa335eeAdept Vermilion Onyx|r (+80 Agi / +160 Mastery)
-• |cff4488ffBlue:|r |cffa335eeGlinting Imperial Amethyst|r (+80 Agi / +160 Hit) or |cffa335eeAssassination Imperial Amethyst|r (+80 Agi / +160 PvP Power)
-
-• |cff66ccffEnchants:|r 2H Weapon: |cffa335eeDancing Steel|r (+1,650 Agi proc — essential for bleed snapshotting!). Shoulders: |cffa335eeGreater Tiger Claw Inscription|r. Cloak: |cffa335eeSuperior Critical Strike|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeGreater Agility|r. Gloves: |cffa335eeSuperior Mastery|r. Legs: |cffa335eeShadowleather Leg Armor|r. Boots: |cffa335eeBlurred Speed|r (+140 Agi + Movement Speed).
-• |cff00ff88Professions:|r |cff00ccffEngineering|r (Synapse Springs +1,920 Agi on-use for bleed snapshotting + Nitro Boosts in BGs) + |cff00ccffBlacksmithing|r (2 extra sockets = +320 Agi) or |cff00ccffTailoring|r (Swordguard Embroidery +4,000 AP cloak proc).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Feline Swiftness|r (+15% passive speed in all forms — best for pillar kiting & sticking to healers) or |cffffd100Displacer Beast|r (20-yard Blink vs. Frost Mage / Warlock cleaves).
-• |cffffd100T2 (Lv.30):|r |cffffd100Ysera's Gift|r (passive 5% max HP heal every 5s to you or lowest-HP teammate — huge sustained value!) or |cffffd100Renewal|r (instant 30% emergency self-heal).
-• |cffffd100T3 (Lv.45):|r |cffffd100Faerie Swarm|r (50% snare + stops Rogues/Ferals from restealthing — best in 2v2/3v3) or |cffffd100Typhoon|r (cone knockback interrupt + RBG cliff knockoffs).
-• |cffffd100T4 (Lv.60):|r |cffffd100Incarnation: King of the Jungle|r (allows |cffffd100Prowl|r in combat + massive Ravage spam burst — mandatory in S15 PvP!).
-• |cffffd100T5 (Lv.75):|r |cffffd100Mighty Bash|r (5s melee stun on 50s CD — chains directly into instant Predatory Swiftness Cyclone!).
-• |cffffd100T6 (Lv.90):|r |cffffd100Heart of the Wild|r (+6% passive Agi/Int/Stam + 45s burst of massive Rejuvenation off-healing & Cyclone survivability — mandatory in 3v3!) or |cffffd100Nature's Vigil|r (in 2v2 / RBG).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Savagery|r (allows Savage Roar with 0 Combo Points — mandatory opener!), |cffa335eeGlyph of Barkskin|r (-25% crit chance taken), |cffa335eeGlyph of Cat Form|r (+20% healing received in Cat Form).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100Feral Druid + Disc Priest / Holy Paladin / Sub Rogue|r (unbeatable instant Cyclone + bleed pressure).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Jungle Cleave|r (MM Hunter / Feral Druid / Disc Priest — #1 S15 Feral Comp!), |cffffd100Kitty Cleave|r (Arms Warrior / Feral Druid / Healer), |cffffd100FMP|r (Frost Mage / Feral Druid / Disc Priest).
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight & Base Role:|r Premier Base Ninja / Node Assaulter (Stealth + Pounce + Incarnation burst solo-kills base defenders) and backup Flag Carrier.]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, BLEED SNAPSHOTTING & INCARNATION BURST|r
-
-• |cffffd100[OPENER] First 10 Seconds (Stealth Gate Opener):|r
-  1. In |cffffd100Prowl (Stealth)|r, activate 0-CP |cffffd100Savage Roar|r (+40% physical damage — enabled by Glyph of Savagery!).
-  2. Open from behind on your kill target with |cffffd100Pounce|r (4s stun) -> apply |cffffd100Rake|r -> |cffffd100Faerie Fire|r (12% armor reduction) -> build 5 Combo Points with |cffffd100Mangle / Shred|r -> apply 5-CP |cffffd100Rip|r!
-• |cffffd100[BURST & KILL WINDOW] Gladiator Bleed Snapshotting + Incarnation:|r
-  1. |cff00ccffBleed Snapshotting Rule (Patch 5.4.8):|r |cffffd100Rip|r and |cffffd100Rake|r lock in your Agility, Attack Power, Mastery, and Tiger's Fury (+15%) at cast time! Never overwrite a buffed 5-CP Rip with a weak unbuffed Rip!
-  2. Pop |cffffd100Incarnation: King of the Jungle|r + |cffffd100Berserk|r + |cffffd100Tiger's Fury|r + |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r.
-  3. Spam |cffffd100Ravage|r (usable from anywhere in front or behind during Incarnation!) to reach 5 Combo Points -> apply a massive snapshotted 5-CP |cffffd100Rip|r + |cffffd100Rake|r!
-  4. Use the resulting |cffffd100Predatory Swiftness|r proc for an instant, uninterruptible |cffffd100Cyclone|r on the enemy healer -> chain |cffffd100Mighty Bash|r (5s stun) -> finish target with 5-CP |cffffd100Ferocious Bite|r!]=],
-[4] = [=[|cffffd100PREDATORY SWIFTNESS CC, DIMINISHING RETURNS & SURVIVAL|r
-
-• |cffffd100[DR] Instant Cyclone Mastery & Diminishing Returns (#1 Gladiator Feral Skill):|r Every 5-CP finisher (|cffffd100Rip|r, |cffffd100Ferocious Bite|r, |cffffd100Maim|r) grants |cffffd100Predatory Swiftness|r — making your next |cffffd100Cyclone|r, |cffffd100Entangling Roots|r, or |cffffd100Healing Touch|r completely instant and uninterruptible!
-  1. |cff00ccffStun DR:|r |cffffd100Pounce|r (4s), |cffffd100Maim|r (5s at 5 CP), and |cffffd100Mighty Bash|r (5s) share Stun DR — NEVER overlap them on the same target!
-  2. |cff00ccffCyclone DR (Separate from Stuns!):|r Chain |cffffd100Mighty Bash|r (5s Stun) -> instant |cffffd100Cyclone|r (6s) -> instant |cffffd100Cyclone|r (3s) -> |cffffd100Skull Bash|r (4s kick) for **18 seconds of solo healer shutdown**!
-• |cffffd100[MOBILITY] Root-Break Powershifting:|r Casting |cffffd100!Cat Form|r or |cffffd100!Bear Form|r macro breaks ALL roots and snares instantly (Frost Nova, Entangling Roots, Chains of Ice) and makes you 100% immune to Polymorph & Hex!
-• |cffffd100[DEFENSE] Cooldown Rotation & Heart of the Wild Off-Healing:|r
-  1. |cff33ff66First Burst Swap:|r Pop |cffffd100Barkskin|r (1m CD, glyphed -25% crit taken — usable while stunned!).
-  2. |cff33ff66Heavy Melee / Caster Burst:|r Shift into |cffffd100Bear Form|r + |cffffd100Might of Ursoc|r (+30% max HP) + |cffffd100Survival Instincts|r (-50% ALL damage taken for 12s) and kite behind a pillar!
-  3. |cff33ff66Healer Locked in Full CC:|r Pop |cffffd100Heart of the Wild|r (grants +320% healing Intellect for 45s!) and blanket your entire team in massive |cffffd100Rejuvenation|r + instant |cffffd100Healing Touch|r heals!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (FERAL DRUID)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Incarnation + Berserk + Tiger's Fury + Trinket + Gloves:
-|cff66ccff#showtooltip Incarnation: King of the Jungle|r
-|cff66ccff/cast Incarnation: King of the Jungle|r
-|cff66ccff/cast Berserk|r
-|cff66ccff/cast Tiger's Fury|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-
-• 2. Instant Predatory Swiftness Focus / Mouseover Cyclone:
-|cff66ccff#showtooltip Cyclone|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Cyclone|r
-
-• 3. Focus Skull Bash Interrupt + Charge (Stops Cast):
-|cff66ccff#showtooltip Skull Bash|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Skull Bash|r
-
-• 4. Focus Mighty Bash Stun:
-|cff66ccff#showtooltip Mighty Bash|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Mighty Bash|r
-
-• 5. Root-Break & Polymorph-Immune Cat Powershift:
-|cff66ccff#showtooltip Cat Form|r
-|cff66ccff/cast !Cat Form|r
-
-• 6. Emergency Bear Form + Survival Instincts + Might of Ursoc:
-|cff66ccff#showtooltip Survival Instincts|r
-|cff66ccff/cast [nostance:1] Bear Form|r
-|cff66ccff/cast Survival Instincts|r
-|cff66ccff/cast Might of Ursoc|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (FERAL PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Dragonhide Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Necklace of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Dragonhide Spaulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Dragonhide Robes|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Armwraps of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Dragonhide Gloves|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Waistband of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Dragonhide Legguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Footguards of Alacrity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Ring of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Ring of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (All Races):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(CC Break Trinket)|r
-• |cffffd100Trinket 2 (Bleed Snapshot):|r |cffa335eePrideful Gladiator's Badge of Conquest|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(On-Use Agi — or Insignia of Conquest Proc Agi)|r
-• |cffffd100Weapon (2H):|r |cffa335eePrideful Gladiator's Pike|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Dancing Steel)|r]=]
-}
-
-TG.TwinStarPvPGuides["DRUID_Guardian"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (GUARDIAN RBG FLAG CARRIER)|r
-
-• |cff00ff88Stat Priority [RBG Flag Carrier & Base Defender]:|r Stamina > Mastery > PvP Resilience > Crit (Rage gen) > |cff00ccff3.00% Melee Hit (1,020)|r = |cff00ccff3.00% Expertise (1,020)|r > Dodge > PvP Power.
-• |cff66ccffWhy These Stats Win Games:|r |cff00ccffStamina & Mastery (Nature's Guardian)|r scale your Bear Form armor and huge Vengeance-powered |cffffd100Frenzied Regeneration|r heals, while |cff00ccff3.00% Hit & Expertise|r guarantees Mangle, Skull Bash, and Mighty Bash never miss.
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeAustere Primal Diamond|r (+324 Stamina +2% Armor) or |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeShifting Imperial Amethyst|r (+80 Agi / +120 Stam) or |cffa335eeDelicate Primordial Ruby|r (+160 Agi)
-• |cffffd100Yellow:|r |cffa335eeMystic Sun's Radiance|r (+320 PvP Resilience) or |cffa335eeFractured Sun's Radiance|r (+320 Mastery)
-• |cff4488ffBlue:|r |cffa335eeSolid River's Heart|r (+240 Stamina)
-
-• |cff66ccffEnchants:|r 2H Weapon: |cffa335eeDancing Steel|r (+1,650 Agi proc for Savage Defense dodge & Frenzied Regeneration AP scaling). Shoulders: |cffa335eeGreater Ox Horn Inscription|r. Cloak: |cffa335eeSuperior Critical Strike|r. Chest: |cffa335eeSuperior Stamina|r. Bracers: |cffa335eeMajor Dodge|r. Gloves: |cffa335eeSuperior Mastery|r. Legs: |cffa335eeIronscale Leg Armor|r. Boots: |cffa335eeBlurred Speed|r (+140 Agi + Movement Speed).
-• |cff00ff88Professions:|r |cff00ccffEngineering|r (Nitro Boosts belt sprint + Goblin Glider parachute for WSG / Twin Peaks roof leaps!) + |cff00ccffBlacksmithing|r (2 extra sockets = +480 Stam / +640 Resilience) or |cff00ccffJewelcrafting|r (2x +320 Stam Serpent's Eyes).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & RBG / ARENA COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Displacer Beast|r (20-yard Blink + 50% Cat sprint to escape flag room Smoke Bombs & roots) or |cffffd100Wild Charge|r (Bear leap intercept + Travel Form leap).
-• |cffffd100T2 (Lv.30):|r |cffffd100Renewal|r (instant 30% max HP emergency heal usable in Bear Form!) or |cffffd100Cenarion Ward|r (strong 30s CD pre-HoT).
-• |cffffd100T3 (Lv.45):|r |cffffd100Typhoon|r (cone knockback to blast melee trains off WSG roof / Lumber Mill cliffs!) or |cffffd100Mass Entanglement|r (8s AoE root peel).
-• |cffffd100T4 (Lv.60):|r |cffffd100Incarnation: Son of Ursoc|r (1.5s Mangle CD for massive Rage -> Frenzied Regeneration spam!) or |cffffd100Soul of the Forest|r.
-• |cffffd100T5 (Lv.75):|r |cffffd100Ursol's Vortex|r (pulls enemy melee back into a vortex as you sprint away!) or |cffffd100Mighty Bash|r (5s stun for base cap stalling).
-• |cffffd100T6 (Lv.90):|r |cffffd100Heart of the Wild|r (+6% passive Stamina + massive off-healing & Cyclone survivability) or |cffffd100Nature's Vigil|r.
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Barkskin|r (-25% crit chance taken), |cffa335eeGlyph of Frenzied Regeneration|r (+40% healing received for 6s instead of converting Rage — huge with healer support!), |cffa335eeGlyph of Might of Ursoc|r (+20% extra max HP during Might of Ursoc).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cffcc88ff[Rated BG]|r Primary Role (Warsong Gulch / Twin Peaks):|r #1 Flag Carrier in MoP 5.4.8 (Travel Form + Stampeding Roar + Displacer Beast + root powershifting).
-• |cffffd100|cffcc88ff[Rated BG]|r Base Defender (Arathi Basin / Battle for Gilneas / Deepwind Gorge):|r Unkillable node anchor — spam |cffffd100Thrash / Swipe / Faerie Fire|r to stop flag caps and chain |cffffd100Mighty Bash -> Cyclone|r on cappers.]=],
-[3] = [=[|cffffd100HOW TO PLAY: FLAG CARRYING, RAGE & VENGEANCE ROTATION|r
-
-• |cffffd100[OPENER] First 10 Seconds (Flag Pick / Base Clash):|r
-  1. Pre-HoT yourself with |cffffd100Rejuvenation|r + |cffffd100Cenarion Ward|r -> pick the flag in |cffffd100Travel Form|r (+40% movement speed) -> pop |cffffd100Stampeding Roar|r (+60% team sprint) + |cffffd100Dash / Displacer Beast|r across mid-field!
-  2. The moment enemies catch you, shift into |cffffd100Bear Form|r -> apply |cffffd100Thrash|r + |cffffd100Faerie Fire|r (Weakened Blows -10% physical damage & 12% armor shred) -> hit |cffffd100Mangle|r on cooldown for Rage.
-• |cffffd100[SUSTAINED SURVIVAL] Active Mitigation (Rage Spending):|r
-  1. |cff00ccffVs. Melee Trains (Warriors/Rogues/DKs):|r Keep |cffffd100Savage Defense|r (+45% Dodge for 6s) active continuously.
-  2. |cff00ccffVs. Magic Bursts or High Flag Stacks:|r Dump 60 Rage into |cffffd100Frenzied Regeneration|r (scales with Vengeance AP + Mastery to heal 150k+ HP!) and strafe through your golden |cffffd100Healing Spheres|r on the floor!
-• |cffffd100[RBG] Roof & Balcony Split Trick (WSG / Twin Peaks):|r Drop |cffffd100Ursol's Vortex|r at the ramp choke -> jump off the balcony -> wait 2 seconds for melee to follow -> |cffffd100Wild Charge|r (or Displacer Beast) back onto the roof!]=],
-[4] = [=[|cffffd100CC IMMUNITY, POWERSHIFTING & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[MOBILITY] Root-Break Powershifting (#1 Guardian Flag Skill):|r Never sit stuck in Frost Nova, Chains of Ice, or Entangling Roots while carrying the flag! Tap your |cffffd100!Bear Form|r macro to break ALL roots/snares instantly without dropping your Bear Form armor (save |cffffd100!Travel Form|r / |cffffd100!Cat Form|r for open gaps when no Rogue/Warrior is directly on you).
-• |cffffd100[DR] Diminishing Returns & Base Stall Chains:|r
-  1. |cff00ccffStun DR:|r |cffffd100Mighty Bash|r (5s) shares DR with Kidney Shot, Storm Bolt, and Fist of Justice.
-  2. |cff00ccffCyclone DR (Separate from Stuns!):|r When defending a node 1v2, chain |cffffd100Mighty Bash|r (5s Stun) -> |cffffd100Cyclone|r (6s) -> |cffffd100Cyclone|r (3s) -> |cffffd100Typhoon|r knockback to stall caps for **18+ seconds** while your team rotates!
-• |cffffd100[DEFENSE] Cooldown Rotation (High Flag Carrier Debuff Stacks):|r
-  1. |cff33ff66Wave 1 — Initial Push:|r Pop |cffffd100Barkskin|r (1m CD, glyphed -25% crit chance taken — usable while stunned!) + |cffffd100Savage Defense|r.
-  2. |cff33ff66Wave 2 — Heavy Burst (Shadow Blades / Recklessness / Chaos Bolt):|r Pop |cffffd100Survival Instincts|r (-50% ALL damage taken for 12s).
-  3. |cff33ff66Wave 3 — 5+ Flag Carrier Debuff Stacks:|r Combine |cffffd100Might of Ursoc|r (+50% max HP with glyph!) + |cffffd100Battlemaster Trinket|r -> hit |cffffd100Renewal|r (heals 30% of that massive boosted HP pool!) + |cffffd100Frenzied Regeneration|r!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (GUARDIAN DRUID)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. Root-Break Powershift Bear Form (Keeps Full Armor):
-|cff66ccff#showtooltip Bear Form|r
-|cff66ccff/cast !Bear Form|r
-
-• 2. Emergency Might of Ursoc + Battlemaster Trinket + Renewal:
-|cff66ccff#showtooltip Might of Ursoc|r
-|cff66ccff/cast [nostance:1] Bear Form|r
-|cff66ccff/cast Might of Ursoc|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/cast Renewal|r
-
-• 3. Focus Skull Bash Interrupt (Stops Cast):
-|cff66ccff#showtooltip Skull Bash|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Skull Bash|r
-
-• 4. Focus Mighty Bash -> Cyclone Capper Stall:
-|cff66ccff#showtooltip Mighty Bash|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Mighty Bash|r
-
-• 5. Smart Travel / Cat Form Flag Sprint Toggle:
-|cff66ccff#showtooltip|r
-|cff66ccff/cast [indoors] !Cat Form; !Travel Form|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (GUARDIAN PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Dragonhide Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Necklace of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Dragonhide Spaulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Dragonhide Robes|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Armwraps of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Dragonhide Gloves|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Waistband of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Dragonhide Legguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Footguards of Alacrity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Ring of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Ring of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (All Races):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(CC Break Trinket)|r
-• |cffffd100Trinket 2 (Flag Carrier):|r |cffa335eePrideful Gladiator's Emblem of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Battlemaster HP Use — +2600 PvP Power 2-Set)|r
-• |cffffd100Weapon (2H):|r |cffa335eePrideful Gladiator's Pike|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Dancing Steel)|r]=]
-}
-
-TG.TwinStarPvPGuides["DRUID_Restoration"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (RESTO DRUID PVP — TIER 1 HEALER)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Intellect > Spirit (until ~8,500–10,500 mana regen) > |cff00ccffHaste (3,043 or 6,652 Breakpoint)|r > PvP Power > Mastery > Crit.
-• |cff66ccffWhy These Stats Win Games:|r |cff00ccff3,043 Haste|r (+1 Rejuvenation & Lifebloom tick) or |cff00ccff6,652 Haste|r (+2 Rejuv ticks & faster Cyclone casts) maximizes instant healing on the move, while |cff00ccffMastery (Harmony)|r amplifies all HoTs by +20–30%! Note: Balance of Power converts Spirit into 100% Spell Hit passively — zero Hit rating is needed!
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience) or |cffa335eeRevitalizing Primal Diamond|r (Int +3% Crit heal)
-• |cffff4444Red:|r |cffa335eeBrilliant Primordial Ruby|r (+160 Int)
-• |cffffd100Yellow:|r |cffa335eeReckless Vermilion Onyx|r (+80 Int / +160 Haste) or |cffa335eeMystic Sun's Radiance|r (+320 Resilience vs. double melee)
-• |cff4488ffBlue:|r |cffa335eePurified Imperial Amethyst|r (+80 Int / +160 Spirit) or |cffa335eeMysterious Imperial Amethyst|r (+80 Int / +160 PvP Power)
-
-• |cff66ccffEnchants:|r Main-Hand: |cffa335eeJade Spirit|r (+1,650 Int + Spirit proc). Off-Hand: |cffa335eeMajor Intellect|r. Shoulders: |cffa335eeGreater Crane Wing Inscription|r. Cloak: |cffa335eeSuperior Intellect|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeSuper Intellect|r. Gloves: |cffa335eeGreater Haste|r. Legs: |cffa335eeGreater Pearlescent Spellthread|r. Boots: |cffa335eePandaren's Step|r.
-• |cff00ff88Professions:|r |cff00ccffBlacksmithing|r (2 extra sockets = +320 Int / +640 Resilience) + |cff00ccffTailoring|r (Darkglow Embroidery +3,000 Spirit proc) or |cff00ccffEngineering|r (Synapse Springs +1,920 Int burst healing + Nitro Boosts in BGs).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Displacer Beast|r (20-yard Blink + 50% Cat sprint — mandatory for escaping swaps, Smoke Bombs, Ring of Frost & traps!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Ysera's Gift|r (passive 5% max HP smart heal every 5s — massive free throughput in 2v2/3v3!) or |cffffd100Cenarion Ward|r (huge 30s CD pre-HoT on swap targets).
-• |cffffd100T3 (Lv.45):|r |cffffd100Faerie Swarm|r (50% snare + stops Rogues/Ferals from restealthing — best in 2v2/3v3) or |cffffd100Typhoon|r (cone knockback interrupt + RBG cliff knockoffs).
-• |cffffd100T4 (Lv.60):|r |cffffd100Incarnation: Tree of Life|r (instant Regrowths, 3-target Lifebloom, +15% healing & Polymorph immunity — God-tier 3v3 cooldown!) or |cffffd100Soul of the Forest|r (for RBG Wild Growth blanket healing).
-• |cffffd100T5 (Lv.75):|r |cffffd100Mighty Bash|r (5s melee stun into Cyclone — best for 2v2/3v3 playmaking!) or |cffffd100Disorienting Roar|r (AoE incap in RBGs).
-• |cffffd100T6 (Lv.90):|r |cffffd100Heart of the Wild|r (+6% passive Int + 45s burst of massive Wrath/Cyclone pressure & survival — best in 2v2/3v3) or |cffffd100Nature's Vigil|r (in RBGs).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Barkskin|r (-25% crit chance taken while active), |cffa335eeGlyph of Regrowth|r (100% crit chance without HoT — huge burst healing!), |cffa335eeGlyph of Blooming|r (+20% Lifebloom bloom heal when refreshed/dispelled — massive dispel protection against Shamans/Priests!).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100Resto Druid + Survival Hunter / Sub Rogue / Arms Warrior / Unholy DK|r (#1 2v2 healer in MoP 5.4.8!).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Godcomp|r (Frost Mage / Shadow Priest / Resto Druid — #1 S15 Comp!), |cffffd100RMD|r (Sub Rogue / Frost Mage / Resto Druid), |cffffd100WLD / LSD / Shadowcleave|r.
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight & Flag Role:|r Primary Flag Carrier Escort Healer on WSG / Twin Peaks (unmatched mobile HoTs + Ironbark + Stampeding Roar) & teamfight Wild Growth blanket healer.]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, HOT BLANKETING & TREE BURST HEALING|r
-
-• |cffffd100[OPENER] First 10 Seconds (Stealth Gate Opener):|r
-  1. Start in |cffffd100Prowl (Stealth)|r -> pre-HoT your primary target (or yourself vs. Rogue/Mage!) with 3 stacks of |cffffd100Lifebloom|r + |cffffd100Rejuvenation|r right before combat starts so you keep Stealth!
-  2. Drop |cffffd100Wild Mushroom: Efflorescence|r behind your pillar -> cast |cffffd100Swiftmend|r (or Regrowth) every 20s to maintain |cffffd100Harmony|r (+25% Mastery HoT bonus!).
-• |cffffd100[BURST HEALING] Emergency Save (When Teammate Drops Below 45%):|r
-  1. Hit |cffffd100Swiftmend|r (instant heal + triggers Efflorescence) -> pop |cffffd100Nature's Swiftness|r + |cffffd100Healing Touch|r (instant massive heal!).
-  2. Cast |cffffd100Genesis|r (accelerates all active Rejuvenations by 400% for rapid burst ticking!) -> follow with |cffffd100Regrowth|r (100% Crit with Glyph of Regrowth!).
-  3. |cff33ff66Against Heavy Enemy CDs (Recklessness / Shadow Blades / Dark Soul):|r Pop |cffffd100Incarnation: Tree of Life|r -> roll 3-stack |cffffd100Lifebloom|r on ALL 3 teammates + spam instant |cffffd100Regrowth|r procs + |cffffd100Ironbark|r (-20% damage taken on target)!]=],
-[4] = [=[|cffffd100PILLAR POSITIONING, CYCLONE CHAINS & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[POSITIONING] Pillar Hugging & Polymorph Immunity (#1 Gladiator Skill):|r Always stand 35–40 yards from enemy casters right next to a pillar so you can step out of LOS in 0.2 seconds. Shifting into |cffffd100Cat Form|r, |cffffd100Bear Form|r, or |cffffd100Tree of Life|r makes you **100% immune to Polymorph & Hex** — watch OmniBar/castbars and tap |cffffd100!Cat Form|r right before Polymorph/Hex finishes!
-• |cffffd100[DR] Offensive Cyclone Chains & Diminishing Returns:|r
-  1. |cff00ccffStun DR:|r |cffffd100Mighty Bash|r (5s) shares Stun DR with Kidney Shot, Storm Bolt, and Deep Freeze.
-  2. |cff00ccffCyclone DR (Separate from Stuns!):|r Once your team has full HoTs rolling, stealth with |cffffd100Prowl|r -> stun the enemy healer with |cffffd100Mighty Bash|r (5s) -> chain |cffffd100Cyclone|r (6s) -> |cffffd100Cyclone|r (3s) -> |cffffd100Disorienting Roar|r (3s) for **17 seconds of solo healer lockdown**!
-• |cffffd100[DEFENSE] Surviving Melee Swaps & Stun Locks:|r
-  1. |cff33ff66Pre-HoT Yourself:|r Whenever enemy melee look at you (or before a Rogue opens), keep 3-stack |cffffd100Lifebloom|r + |cffffd100Rejuvenation|r rolling on yourself!
-  2. |cff33ff66Caught in Full Stun (Kidney Shot / Deep Freeze):|r Immediately pop |cffffd100Barkskin|r (glyphed -25% crit taken — usable while stunned!) -> the moment the stun ends, break roots with |cffffd100!Cat Form|r and blink behind a pillar with |cffffd100Displacer Beast|r!
-  3. |cff33ff66Trinket Discipline:|r Never trinket a root or half-stun — save |cffffd100PvP Medallion|r for full Kidney Shot / Smoke Bomb or full Fear when your partner has no defensives left!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (RESTO DRUID)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. Emergency Nature's Swiftness + Instant Healing Touch (Mouseover):
-|cff66ccff#showtooltip Nature's Swiftness|r
-|cff66ccff/cast Nature's Swiftness|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Healing Touch|r
-
-• 2. Focus / Mouseover Cyclone (Stops Current Cast):
-|cff66ccff#showtooltip Cyclone|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Cyclone|r
-
-• 3. Focus Mighty Bash Stun:
-|cff66ccff#showtooltip Mighty Bash|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Mighty Bash|r
-
-• 4. Polymorph-Immune & Root-Break Cat Powershift:
-|cff66ccff#showtooltip Cat Form|r
-|cff66ccff/cast !Cat Form|r
-
-• 5. Emergency Bear Form + Might of Ursoc + Barkskin:
-|cff66ccff#showtooltip Might of Ursoc|r
-|cff66ccff/cast [nostance:1] Bear Form|r
-|cff66ccff/cast Might of Ursoc|r
-|cff66ccff/cast Barkskin|r
-
-• 6. Mouseover Nature's Cure Dispel:
-|cff66ccff#showtooltip Nature's Cure|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Nature's Cure|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (RESTO DRUID PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Kodohide Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Pendant of Meditation|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Kodohide Spaulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Drape of Meditation|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Kodohide Robes|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Cuffs of Meditation|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Kodohide Gloves|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Belt of Meditation|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Kodohide Legguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Footguards of Meditation|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Band of Meditation|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Band of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (All Races):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(CC Break Trinket)|r
-• |cffffd100Trinket 2 (Healer Proc):|r |cffa335eePrideful Gladiator's Insignia of Dominance|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Int — or Emblem of Tenacity Battlemaster)|r
-• |cffffd100Main Hand:|r |cffa335eePrideful Gladiator's Gavel|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Jade Spirit)|r
-• |cffffd100Off-Hand:|r |cffa335eePrideful Gladiator's Reprieve|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Major Intellect)|r]=]
-}
-
-TG.TwinStarPvPGuides["HUNTER_BeastMastery"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (BEAST MASTERY PVP)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Agility > |cff00ccff3.00% Ranged Hit (1,020)|r = |cff00ccff3.00% Expertise (1,020)|r > PvP Power > Crit > Mastery > Haste.
-• |cff66ccffWhy These Stats Win Games:|r |cff00ccff3.00% Hit & Expertise|r guarantees Scatter Shot, Freezing Trap, Silencing Shot, and Kill Command never miss or get dodged. Agility + PvP Power + Crit scales BOTH your shots and your pet's Bestial Wrath + Stampede burst!
-• |cffcc88ffRacial & Gear Notes:|r Draenei needs only |cff00ccff680 Hit|r (2.00%); Dwarf/Troll with matching weapon racial needs only |cff00ccff680 Expertise|r (2.00%). Human equips 2x Prideful DPS trinkets (Badge + Insignia); other races pair Medallion + Insignia/Badge for the |cff33ff66+2,600 PvP Power|r 2-set bonus.
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeDelicate Primordial Ruby|r (+160 Agi)
-• |cffffd100Yellow:|r |cffa335eeDeadly Vermilion Onyx|r (+80 Agi / +160 Crit)
-• |cff4488ffBlue:|r |cffa335eeGlinting Imperial Amethyst|r (+80 Agi / +160 Hit) or |cffa335eeAssassination Imperial Amethyst|r (+80 Agi / +160 PvP Power)
-
-• |cff66ccffEnchants & Scope:|r Ranged Weapon: |cffa335eeLord Blastington's Scope of Doom|r (+1,800 Agi proc). Shoulders: |cffa335eeGreater Tiger Claw Inscription|r. Cloak: |cffa335eeSuperior Critical Strike|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeGreater Agility|r. Gloves: |cffa335eeSuperior Expertise|r (or Greater Haste). Legs: |cffa335eeShadowleather Leg Armor|r. Boots: |cffa335eeBlurred Speed|r (+140 Agi + Movement Speed).
-• |cff00ff88Professions:|r |cff00ccffEngineering|r (Synapse Springs +1,920 Agi on-use burst + Nitro Boosts in BGs) + |cff00ccffBlacksmithing|r (2 extra sockets = +320 Agi) or |cff00ccffTailoring|r (Swordguard Embroidery +4,000 AP cloak proc).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Posthaste|r (Disengage breaks all roots/snares + 60% sprint for 8s — mandatory for kiting melee & landing traps!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Binding Shot|r (3s/5s AoE tether stun — pairs with Explosive Trap knockback for instant stun!) or |cffffd100Intimidation|r (3s pet stun on kill target).
-• |cffffd100T3 (Lv.45):|r |cffffd100Exhilaration|r (30% self-heal + 100% pet heal — critical in BM since pet survival is everything!) or |cffffd100Iron Hawk|r (10% passive damage reduction).
-• |cffffd100T4 (Lv.60):|r |cffffd100Fervor|r (instant +50 Focus for Hunter + Pet during Bestial Wrath burst!) or |cffffd100Thrill of the Hunt|r (cheap Arcane Shot spam).
-• |cffffd100T5 (Lv.75):|r |cffffd100Blink Strikes|r (pet teleports 30 yards behind target +50% basic attack damage — stops pillars from LOSing your pet!).
-• |cffffd100T6 (Lv.90):|r |cffffd100Glaive Toss|r (low-Focus instant burst + 30% slow — best in 2v2/3v3) or |cffffd100Powershot|r (knockback + huge burst setup).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Animal Bond|r (+10% healing received to you & pet), |cffa335eeGlyph of Deterrence|r (+20% damage reduction while Deterrence is active), |cffa335eeGlyph of Liberation|r (Disengage heals 5% max HP) or |cffa335eeGlyph of Explosive Trap|r (knockback for RBG cliffs & Binding Shot stuns!).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100BM Hunter + Disc Priest / Resto Druid / Holy Paladin|r (unstoppable CC-immune Bestial Wrath pressure).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100KFC|r (Arms Warrior / BM Hunter / Resto Shaman or Holy Paladin), |cffffd100Jungle Cleave|r (Feral Druid / BM Hunter / Disc Priest), |cffffd100PHDK|r (Unholy DK / BM Hunter / Healer).
-• |cffffd100|cffcc88ff[Rated BG]|r Base Defender & Teamfight Role:|r #1 Node Defender (Camouflage + Flare + pet keeps bases safe from Rogue/Druid stealth caps!) & single-target healer-killer.]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, BESTIAL WRATH BURST & ROTATION|r
-
-• |cffffd100[OPENER] First 10 Seconds (Camouflage Gate Opener):|r
-  1. Start in |cffffd100Camouflage|r (stealth) -> drop |cffffd100Flare|r on your healer vs. Rogues/Druids -> apply |cffffd100Hunter's Mark|r + |cffffd100Serpent Sting|r + |cffffd100Concussive Shot|r (50% snare).
-  2. Hit |cffffd100Kill Command|r on cooldown (your pet teleports behind the target via Blink Strikes!) -> build 5 Frenzy stacks on your pet and pool 80+ Focus.
-• |cffffd100[BURST & KILL WINDOW] Gladiator Trap -> Bestial Wrath Sequence:|r
-  1. CC enemy healer with |cffffd100Scatter Shot|r (4s disorient) -> drop |cffffd100Freezing Trap|r (8s trap) directly under them -> chain |cffffd100Silencing Shot|r (3s) + |cffffd100Web Wrap|r (Shale Spider 3s ranged pet stun).
-  2. Pop |cffffd100Bestial Wrath|r (breaks CC on you & pet + 10s CC immunity + +20% damage!) + |cffffd100Stampede|r + |cffffd100Rapid Fire|r + |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r.
-  3. Unload |cffffd100Kill Command|r -> |cffffd100Glaive Toss|r -> |cffffd100Focus Fire|r (at 5 Frenzy stacks) -> |cffffd100Fervor|r (+50 Focus) -> spam |cffffd100Arcane Shot|r -> execute below 20% HP with double |cffffd100Kill Shot|r!]=],
-[4] = [=[|cffffd100PET MICRO, TRAP CHAINS, DR & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[PET MICRO] Bestial Wrath CC Break & Pet Choice (#1 Gladiator BM Skill):|r
-  1. |cff00ccffBestial Wrath CC Break:|r |cffffd100Bestial Wrath|r instantly breaks Fear, Stuns, Roots, and Polymorph on BOTH you and your pet! Save it to break a full Fear/Deep Freeze while counter-pressuring without wasting your PvP Medallion!
-  2. |cff00ccffBest Arena Pets:|r Bring a |cffffd100Spirit Beast|r (grants |cffffd100Spirit Mend|r HoT on you or your healer + Mastery buff) or a |cffffd100Shale Spider|r (3s ranged |cffffd100Web Wrap|r stun + 5% stats!). Keep your pet on |cffffd100Passive|r and pull it back with |cffffd100Mend Pet|r when cleaved.
-• |cffffd100[DR] Guaranteed Freezing Trap & Diminishing Returns:|r
-  1. |cff00ccffDisorient / Trap DR:|r |cffffd100Scatter Shot|r (4s) and |cffffd100Freezing Trap|r (8s) share Disorient DR, so Scatter (4s) -> Trap (4s) -> |cffffd100Silencing Shot|r (3s, Silence DR) -> |cffffd100Web Wrap|r (3s, Stun DR) = **14+ seconds of guaranteed healer lockdown** (or raw-trap after Concussive Shot / Binding Shot for a full 8-second trap!).
-• |cffffd100[DEFENSE] Cooldown Trading & Spell Dodging:|r
-  1. |cff33ff66Root / Melee Escape:|r Hit |cffffd100Master's Call|r (pet removes all roots/snares + 4s immunity) or |cffffd100Disengage|r (Posthaste 60% sprint + 5% heal) behind a pillar.
-  2. |cff33ff66Enemy Offensive CDs (Shadow Blades / Recklessness / Chaos Bolt):|r Pop |cffffd100Roar of Sacrifice|r (pet makes you or your healer **100% immune to critical strikes for 12s** — usable while stunned!) + |cffffd100Deterrence|r (2 charges in 5.4.8! Deflects all spells & attacks).
-  3. |cff33ff66Feign Death Spell Cancel:|r Tap |cffffd100Feign Death|r at the end of enemy Polymorph, Fear, or Chaos Bolt casts to break their target and cancel the spell!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (BM HUNTER)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Bestial Wrath + Rapid Fire + Trinket + Gloves + Kill Command:
-|cff66ccff#showtooltip Bestial Wrath|r
-|cff66ccff/cast Bestial Wrath|r
-|cff66ccff/cast Rapid Fire|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-|cff66ccff/cast Kill Command|r
-
-• 2. Focus / Mouseover Scatter Shot (Stops Current Cast):
-|cff66ccff#showtooltip Scatter Shot|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Scatter Shot|r
-
-• 3. Focus / Mouseover Silencing Shot Interrupt / CC:
-|cff66ccff#showtooltip Silencing Shot|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Silencing Shot|r
-
-• 4. Roar of Sacrifice Crit Immunity (Self / Mouseover):
-|cff66ccff#showtooltip Roar of Sacrifice|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Roar of Sacrifice|r
-
-• 5. Master's Call Freedom (Self / Mouseover):
-|cff66ccff#showtooltip Master's Call|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Master's Call|r
-
-• 6. Spirit Mend Self / Healer Off-Heal:
-|cff66ccff#showtooltip Spirit Mend|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Spirit Mend|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (BEAST MASTERY PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Chain Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Necklace of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Chain Spaulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Chain Armor|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Wristguards of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Chain Gauntlets|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Links of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Chain Leggings|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Sabatons of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Ring of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Ring of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (Non-Human):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Human uses Badge of Conquest)|r
-• |cffffd100Trinket 2 (All Races):|r |cffa335eePrideful Gladiator's Insignia of Conquest|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Agi — Human pairs with Badge of Conquest)|r
-• |cffffd100Ranged Weapon:|r |cffa335eePrideful Gladiator's Longbow|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Blastington's Scope)|r]=]
-}
-
-TG.TwinStarPvPGuides["HUNTER_Marksmanship"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (MARKSMANSHIP PVP — TIER 1 ARENA)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Agility > |cff00ccff3.00% Ranged Hit (1,020)|r = |cff00ccff3.00% Expertise (1,020)|r > Crit > PvP Power > Haste > Mastery.
-• |cff66ccffWhy Crit Dominates S15 Marksmanship:|r |cffffd100Chimera Shot|r, instant |cffffd100Aimed Shot|r (Master Marksman), and |cffffd100Kill Shot|r scale massively with Crit (+ Piercing Shots 30% bleed on crits) for lethal 2-GCD burst windows! |cff00ccff3.00% Hit & Expertise|r guarantees Scatter Shot, Freezing Trap, and Silencing Shot never miss or get dodged.
-• |cffcc88ffRacial & Gear Notes:|r Draenei needs only |cff00ccff680 Hit|r (2.00%); Dwarf/Troll with matching weapon racial needs only |cff00ccff680 Expertise|r (2.00%). Human equips 2x Prideful DPS trinkets (Badge + Insignia); other races pair Medallion + Insignia/Badge for the |cff33ff66+2,600 PvP Power|r 2-set bonus.
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeDelicate Primordial Ruby|r (+160 Agi)
-• |cffffd100Yellow:|r |cffa335eeDeadly Vermilion Onyx|r (+80 Agi / +160 Crit)
-• |cff4488ffBlue:|r |cffa335eeGlinting Imperial Amethyst|r (+80 Agi / +160 Hit) or |cffa335eeAssassination Imperial Amethyst|r (+80 Agi / +160 PvP Power)
-
-• |cff66ccffEnchants & Scope:|r Ranged Weapon: |cffa335eeLord Blastington's Scope of Doom|r (+1,800 Agi proc). Shoulders: |cffa335eeGreater Tiger Claw Inscription|r. Cloak: |cffa335eeSuperior Critical Strike|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeGreater Agility|r. Gloves: |cffa335eeSuperior Expertise|r. Legs: |cffa335eeShadowleather Leg Armor|r. Boots: |cffa335eeBlurred Speed|r (+140 Agi + Movement Speed).
-• |cff00ff88Professions:|r |cff00ccffEngineering|r (Synapse Springs +1,920 Agi on-use burst + Nitro Boosts in BGs) + |cff00ccffBlacksmithing|r (2 extra sockets = +320 Agi) or |cff00ccffTailoring|r (Swordguard Embroidery +4,000 AP cloak proc).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Posthaste|r (Disengage breaks all roots/snares + 60% sprint for 8s — mandatory for kiting melee & landing traps!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Binding Shot|r (3s/5s AoE tether stun — core setup tool in 3v3 & RBG!) or |cffffd100Wyvern Sting|r (6s ranged sleep in 2v2 / double CC chains).
-• |cffffd100T3 (Lv.45):|r |cffffd100Iron Hawk|r (10% passive damage reduction — best for 3v3 & RBG!) or |cffffd100Exhilaration|r (30% self-heal in 2v2 / double DPS).
-• |cffffd100T4 (Lv.60):|r |cffffd100Thrill of the Hunt|r (reduced Focus cost on Arcane Shot — fuels rapid Master Marksman instant Aimed Shot procs!).
-• |cffffd100T5 (Lv.75):|r |cffffd100Blink Strikes|r (pet teleports 30 yards for instant Roar of Sacrifice / Master's Call / Web Wrap!) or |cffffd100Lynx Rush|r (heavy single-target bleed burst).
-• |cffffd100T6 (Lv.90):|r |cffffd100Glaive Toss|r (low-Focus instant burst + 30% slow — best in 2v2/3v3) or |cffffd100Powershot|r (massive knockback + burst in RBG / Thug Cleave).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Chimera Shot|r (+2% max HP heal every 9s — huge sustain!), |cffa335eeGlyph of Deterrence|r (+20% damage reduction), |cffa335eeGlyph of Scatter Shot|r (+3 yard range) or |cffa335eeGlyph of Explosive Trap|r (knockback for RBG cliffs & Binding Shot stuns!).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100MM Hunter + Disc Priest / Resto Druid / Sub Rogue|r (lethal Scatter-Trap + instant Aimed Shot burst).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Jungle Cleave|r (Feral Druid / MM Hunter / Disc Priest — #1 S15 Hunter Comp!), |cffffd100PHP / Cupid Cleave|r (Ret Paladin / MM Hunter / Disc Priest), |cffffd100Thug Cleave|r (Sub Rogue / MM Hunter / Disc Priest or Resto Druid).
-• |cffffd100|cffcc88ff[Rated BG]|r Base Defender & Teamfight Role:|r #1 Node Defender (Camouflage + Flare + pet prevents stealth caps) & long-range target-caller burst.]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, CHIMERA + AIMED SHOT BURST & ROTATION|r
-
-• |cffffd100[OPENER] First 10 Seconds (Camouflage Gate Opener):|r
-  1. Start in |cffffd100Camouflage|r (stealth) -> drop |cffffd100Flare|r on your healer vs. Rogues/Druids -> open with |cffffd100Aimed Shot|r (Careful Aim gives +75% Crit on targets above 80% HP!) -> |cffffd100Chimera Shot|r -> |cffffd100Serpent Sting|r.
-  2. Weave pairs of |cffffd100Steady Shot|r (+15% Haste buff) and |cffffd100Arcane Shot|r (Thrill of the Hunt procs) until you hold **5 stacks of Ready, Set, Aim...** (makes your next |cffffd100Aimed Shot|r instant & free!) + 80+ Focus!
-• |cffffd100[BURST & KILL WINDOW] Gladiator Double-Global Kill Sequence:|r
-  1. CC enemy healer: |cffffd100Scatter Shot|r (4s disorient) -> drop |cffffd100Freezing Trap|r (8s trap) -> chain |cffffd100Silencing Shot|r (3s) + |cffffd100Web Wrap|r (Shale Spider 3s ranged pet stun).
-  2. Pop |cffffd100Rapid Fire|r + |cffffd100Stampede|r + |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r.
-  3. Unload |cffffd100Chimera Shot|r -> instant |cffffd100Aimed Shot (Fire!)|r -> |cffffd100Glaive Toss|r -> |cffffd100Arcane Shot|r dump -> execute below 20% HP with double |cffffd100Kill Shot|r!]=],
-[4] = [=[|cffffd100TRAP CHAINS, DIMINISHING RETURNS & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[DR] Long CC Chains & Diminishing Returns (#1 Gladiator MM Skill):|r
-  1. |cff00ccffDisorient / Trap DR:|r |cffffd100Scatter Shot|r (4s) and |cffffd100Freezing Trap|r (8s) share Disorient DR, so chain Scatter (4s) -> Trap (4s) -> |cffffd100Silencing Shot|r (3s, Silence DR) -> |cffffd100Web Wrap|r (3s, Stun DR) -> partner CC (Cyclone / Fear) for **18+ seconds of unbroken healer lockdown**!
-  2. |cff00ccffExplosive Trap + Binding Shot Stun Combo:|r Drop |cffffd100Binding Shot|r on enemy melee -> knock them out of the tether with |cffffd100Explosive Trap|r (glyphed) for an instant 3s AoE stun to peel your healer or set up kills!
-• |cffffd100[PURGE] Tranquilizing Shot & Feign Death Tricks:|r
-  1. Spam |cffffd100Tranquilizing Shot|r to strip enemy |cffffd100Hand of Freedom|r, |cffffd100Power Word: Shield|r, |cffffd100Nature's Swiftness|r, and |cffffd100Ice Barrier|r right before bursting!
-  2. Tap |cffffd100Feign Death|r at the end of enemy Polymorph, Fear, or Chaos Bolt casts to break their target and cancel the spell!
-• |cffffd100[DEFENSE] Cooldown Rotation Against Swaps:|r
-  1. |cff33ff66Enemy Offensive CDs (Shadow Blades / Recklessness / Deep Freeze):|r Pop |cffffd100Roar of Sacrifice|r (pet makes you or your healer **100% immune to critical strikes for 12s** — usable while stunned!) + |cffffd100Deterrence|r (2 charges in 5.4.8! Deflects all spells & attacks).
-  2. |cff33ff66Melee Train Escape:|r Hit |cffffd100Master's Call|r (freedom) + |cffffd100Disengage|r (Posthaste 60% sprint) -> drop |cffffd100Ice Trap|r + |cffffd100Snake Trap|r at pillar corners!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (MM HUNTER)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Rapid Fire + Trinket + Gloves + Chimera Shot:
-|cff66ccff#showtooltip Rapid Fire|r
-|cff66ccff/cast Rapid Fire|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-|cff66ccff/cast Chimera Shot|r
-
-• 2. Focus / Mouseover Scatter Shot (Stops Current Cast):
-|cff66ccff#showtooltip Scatter Shot|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Scatter Shot|r
-
-• 3. Focus / Mouseover Silencing Shot Interrupt / CC:
-|cff66ccff#showtooltip Silencing Shot|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Silencing Shot|r
-
-• 4. Roar of Sacrifice Crit Immunity (Self / Mouseover):
-|cff66ccff#showtooltip Roar of Sacrifice|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Roar of Sacrifice|r
-
-• 5. Master's Call Freedom (Self / Mouseover):
-|cff66ccff#showtooltip Master's Call|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Master's Call|r
-
-• 6. Feign Death Spell-Cancel:
-|cff66ccff#showtooltip Feign Death|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast Feign Death|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (MARKSMANSHIP PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Chain Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Necklace of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Chain Spaulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Chain Armor|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Wristguards of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Chain Gauntlets|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Links of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Chain Leggings|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Sabatons of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Ring of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Ring of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (Non-Human):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Human uses Badge of Conquest)|r
-• |cffffd100Trinket 2 (All Races):|r |cffa335eePrideful Gladiator's Insignia of Conquest|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Agi — Human pairs with Badge of Conquest)|r
-• |cffffd100Ranged Weapon:|r |cffa335eePrideful Gladiator's Longbow|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Blastington's Scope)|r]=]
-}
-
-TG.TwinStarPvPGuides["HUNTER_Survival"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (SURVIVAL PVP — 2V2 & RBG KING)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Agility > |cff00ccff3.00% Ranged Hit (1,020)|r = |cff00ccff3.00% Expertise (1,020)|r > Crit > PvP Power > Mastery > Haste.
-• |cff66ccffWhy Crit + Mastery Dominate S15 Survival:|r |cffffd100Explosive Shot|r (triple Lock and Load procs), |cffffd100Black Arrow|r, and |cffffd100Serpent Spread|r deal pure Elemental/Shadow damage (ignoring 100% of enemy plate armor!) and scale massively with Crit + Mastery! |cff00ccff3.00% Hit & Expertise|r guarantees Scatter Shot, Freezing Trap, and Wyvern Sting never miss.
-• |cffcc88ffRacial & Gear Notes:|r Draenei needs only |cff00ccff680 Hit|r (2.00%); Dwarf/Troll with matching weapon racial needs only |cff00ccff680 Expertise|r (2.00%). Human equips 2x Prideful DPS trinkets (Badge + Insignia); other races pair Medallion + Insignia/Badge for the |cff33ff66+2,600 PvP Power|r 2-set bonus.
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeDelicate Primordial Ruby|r (+160 Agi)
-• |cffffd100Yellow:|r |cffa335eeDeadly Vermilion Onyx|r (+80 Agi / +160 Crit)
-• |cff4488ffBlue:|r |cffa335eeGlinting Imperial Amethyst|r (+80 Agi / +160 Hit) or |cffa335eeAssassination Imperial Amethyst|r (+80 Agi / +160 PvP Power)
-
-• |cff66ccffEnchants & Scope:|r Ranged Weapon: |cffa335eeLord Blastington's Scope of Doom|r (+1,800 Agi proc). Shoulders: |cffa335eeGreater Tiger Claw Inscription|r. Cloak: |cffa335eeSuperior Critical Strike|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeGreater Agility|r. Gloves: |cffa335eeSuperior Expertise|r. Legs: |cffa335eeShadowleather Leg Armor|r. Boots: |cffa335eeBlurred Speed|r (+140 Agi + Movement Speed).
-• |cff00ff88Professions:|r |cff00ccffEngineering|r (Synapse Springs +1,920 Agi on-use burst + Nitro Boosts in BGs) + |cff00ccffBlacksmithing|r (2 extra sockets = +320 Agi) or |cff00ccffTailoring|r (Swordguard Embroidery +4,000 AP cloak proc).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Posthaste|r (Disengage breaks all roots/snares + 60% sprint for 8s — mandatory for kiting melee & landing traps!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Wyvern Sting|r (6s ranged sleep on 45s CD — gives Survival a second instant CC on top of 24s traps!) or |cffffd100Binding Shot|r (AoE tether stun in RBGs).
-• |cffffd100T3 (Lv.45):|r |cffffd100Iron Hawk|r (10% passive damage reduction — best for 3v3 & RBG!) or |cffffd100Exhilaration|r (30% self-heal in 2v2 / double DPS).
-• |cffffd100T4 (Lv.60):|r |cffffd100Thrill of the Hunt|r (cheap Arcane Shot / Multi-Shot spam — spreads Serpent Sting across entire RBG teams!).
-• |cffffd100T5 (Lv.75):|r |cffffd100Blink Strikes|r (pet teleports 30 yards for instant Roar of Sacrifice / Master's Call / Web Wrap!).
-• |cffffd100T6 (Lv.90):|r |cffffd100Glaive Toss|r (low-Focus instant burst + 30% slow — triggers Lock and Load on AoE!).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Deterrence|r (+20% damage reduction), |cffa335eeGlyph of Liberation|r (Disengage heals 5% max HP — huge sustain in 2v2!), |cffa335eeGlyph of Explosive Trap|r (knockback for RBG cliffs & Binding Shot stuns!) or |cffa335eeGlyph of Solace|r (Freezing Trap removes DoTs on target!).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r King of 2v2:|r |cffffd100Survival Hunter + Resto Druid / Disc Priest|r (#1 2v2 comp in MoP 5.4.8 thanks to 24-second Trap CDR + Entrapment!).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Thug Cleave|r (Sub Rogue / Survival Hunter / Disc Priest), |cffffd100Jungle Cleave|r (Feral Druid / Survival Hunter / Disc Priest), |cffffd100Shadowcleave / PHP|r.
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight & Base Role:|r Premier AoE Rot DPS (|cffffd100Multi-Shot + Serpent Spread|r) & #1 Node Defender (Camouflage + Flare + 24s Trap Mastery!).]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, LOCK AND LOAD BURST & ROTATION|r
-
-• |cffffd100[OPENER] First 10 Seconds (Camouflage Gate Opener):|r
-  1. Start in |cffffd100Camouflage|r (stealth) -> drop |cffffd100Flare|r on your healer vs. Rogues/Druids -> apply |cffffd100Hunter's Mark|r + |cffffd100Explosive Shot|r + |cffffd100Serpent Sting|r + |cffffd100Black Arrow|r!
-  2. |cff00ccffShared Cooldown Rule:|r |cffffd100Black Arrow|r shares its 24s cooldown with |cffffd100Explosive Trap|r — use Black Arrow on your kill target whenever the enemy healer is already trapped or you don't need an Explosive Trap knockback!
-• |cffffd100[BURST & KILL WINDOW] Gladiator Lock & Load Sequence:|r
-  1. CC enemy healer: |cffffd100Scatter Shot|r (4s disorient) -> drop |cffffd100Freezing Trap|r (8s trap) -> chain |cffffd100Wyvern Sting|r (6s sleep) -> |cffffd100Silencing Shot|r (3s)!
-  2. Pop |cffffd100Rapid Fire|r + |cffffd100Stampede|r + |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r.
-  3. Unload triple |cffffd100Explosive Shot|r (Lock and Load procs — weave 1 |cffffd100Arcane Shot|r or |cffffd100Glaive Toss|r between Explosive Shots so you NEVER clip the 2s Explosive Shot ticks!) -> execute below 20% HP with double |cffffd100Kill Shot|r!
-• |cffffd100[RBG] Teamfight AoE Pressure:|r Spam |cffffd100Multi-Shot|r (applies Serpent Sting to every enemy via Serpent Spread) + drop |cffffd100Ice Trap|r into stacked melee to trigger non-stop Lock and Load procs!]=],
-[4] = [=[|cffffd100ENTRAPMENT PEELS, DIMINISHING RETURNS & SURVIVAL|r
-
-• |cffffd100[DR] 24-Second Trap + Wyvern Sting Lockout (#1 Gladiator Survival Skill):|r Resourcefulness lowers ALL Trap cooldowns to **24 seconds**, allowing you to trap the enemy healer on every Diminishing Return reset:
-  1. |cff00ccffDisorient / Trap DR:|r |cffffd100Scatter Shot|r (4s) -> |cffffd100Freezing Trap|r (4s after Scatter, or full 8s if raw-trapped!) -> |cffffd100Wyvern Sting|r (6s sleep — separate Sleep/Incap DR!) -> |cffffd100Silencing Shot|r (3s, Silence DR) = **17–21 seconds of solo healer lockdown**!
-• |cffffd100[CONTROL] Entrapment Melee Shutdown:|r Dropping |cffffd100Ice Trap|r or |cffffd100Snake Trap|r at a pillar choke roots ALL nearby melee for **4 seconds** (through Hand of Freedom if timed right!) — completely shutting down TSG / Kitty Cleave trains!
-• |cffffd100[DEFENSE] Cooldown Trading & Spell Dodging:|r
-  1. |cff33ff66Enemy Offensive CDs (Shadow Blades / Recklessness / Deep Freeze):|r Pop |cffffd100Roar of Sacrifice|r (pet makes you or your healer **100% immune to critical strikes for 12s** — usable while stunned!) + |cffffd100Deterrence|r (2 charges in 5.4.8! Deflects all spells & attacks).
-  2. |cff33ff66Melee Train Escape:|r Hit |cffffd100Master's Call|r (freedom) + |cffffd100Disengage|r (Posthaste 60% sprint + 5% HP heal via Glyph of Liberation!).
-  3. |cff33ff66Feign Death & Purge:|r Tap |cffffd100Feign Death|r mid-cast to cancel incoming Polymorph, Fear, or Chaos Bolt, and spam |cffffd100Tranquilizing Shot|r to strip enemy Hand of Freedom & shields!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (SURVIVAL HUNTER)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Rapid Fire + Trinket + Gloves + Explosive Shot:
-|cff66ccff#showtooltip Rapid Fire|r
-|cff66ccff/cast Rapid Fire|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-|cff66ccff/cast Explosive Shot|r
-
-• 2. Focus / Mouseover Scatter Shot (Stops Current Cast):
-|cff66ccff#showtooltip Scatter Shot|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Scatter Shot|r
-
-• 3. Focus / Mouseover Wyvern Sting Sleep (Second Healer CC):
-|cff66ccff#showtooltip Wyvern Sting|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Wyvern Sting|r
-
-• 4. Focus / Mouseover Silencing Shot Interrupt / CC:
-|cff66ccff#showtooltip Silencing Shot|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Silencing Shot|r
-
-• 5. Roar of Sacrifice Crit Immunity (Self / Mouseover):
-|cff66ccff#showtooltip Roar of Sacrifice|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Roar of Sacrifice|r
-
-• 6. Master's Call Freedom (Self / Mouseover):
-|cff66ccff#showtooltip Master's Call|r
-|cff66ccff/cast [@mouseover,help,nodead][@player] Master's Call|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (SURVIVAL PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Chain Helm|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Necklace of Prowess|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Chain Spaulders|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Chain Armor|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Wristguards of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Chain Gauntlets|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Links of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Chain Leggings|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Sabatons of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Ring of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Ring of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (Non-Human):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Human uses Badge of Conquest)|r
-• |cffffd100Trinket 2 (All Races):|r |cffa335eePrideful Gladiator's Insignia of Conquest|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Agi — Human pairs with Badge of Conquest)|r
-• |cffffd100Ranged Weapon:|r |cffa335eePrideful Gladiator's Longbow|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Blastington's Scope)|r]=]
-}
-
-TG.TwinStarPvPGuides["MAGE_Arcane"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (ARCANE PVP — ARENA & RBG)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Intellect > |cff00ccff6.00% Spell Hit (2,040)|r > PvP Power > Mastery > Haste > Crit.
-• |cff66ccffWhy Mastery Dominates S15 Arcane:|r |cff00ccffMastery (Mana Adept)|r increases all spell damage by up to +45% based on your current unspent Mana — pairing with 4-stack Arcane Charges and |cffffd100Alter Time|r for devastating 2-GCD Arcane Missiles + Arcane Barrage bursts! |cff00ccff6.00% Spell Hit (2,040)|r guarantees zero misses on Polymorph, Counterspell, Deep Freeze, and Ring of Frost (Draenei needs 1,700 Hit).
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eeBrilliant Primordial Ruby|r (+160 Int)
-• |cffffd100Yellow:|r |cffa335eeArtful Vermilion Onyx|r (+80 Int / +160 Mastery)
-• |cff4488ffBlue:|r |cffa335eeVeiled Imperial Amethyst|r (+80 Int / +160 Hit) or |cffa335eeMysterious Imperial Amethyst|r (+80 Int / +160 PvP Power)
-
-• |cff66ccffEnchants:|r Main-Hand: |cffa335eeJade Spirit|r (+1,650 Int proc — snapshot with Alter Time!). Off-Hand: |cffa335eeMajor Intellect|r. Shoulders: |cffa335eeGreater Crane Wing Inscription|r. Cloak: |cffa335eeSuperior Intellect|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeSuper Intellect|r. Gloves: |cffa335eeSuperior Mastery|r. Legs: |cffa335eeGreater Cerulean Spellthread|r. Boots: |cffa335eePandaren's Step|r.
-• |cff00ff88Professions:|r |cff00ccffTailoring|r (Lightweave Embroidery +2,000 Int cloak proc for Alter Time snapshotting) + |cff00ccffEngineering|r (Synapse Springs +1,920 Int on-use + Nitro Boosts in BGs) or |cff00ccffBlacksmithing|r (2 extra sockets = +320 Int).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Presence of Mind|r (instant Polymorph CC setup or instant 4-stack Arcane Blast during Deep Freeze — mandatory!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Temporal Shield|r (4s 15% damage reduction + heals back 100% of damage taken over 6s — usable while stunned! Best defensive talent in MoP 5.4.8).
-• |cffffd100T3 (Lv.45):|r |cffffd100Ring of Frost|r (10s AoE freeze after Deep Freeze / partner stun) or |cffffd100Frostjaw|r (4s root + silence on enemy healer).
-• |cffffd100T4 (Lv.60):|r |cffffd100Greater Invisibility|r (90% damage reduction for 3s + removes 2 DoTs + drops combat — mandatory vs. caster cleaves & swaps) or |cffffd100Cold Snap|r (resets Ice Block & Frost Nova).
-• |cffffd100T5 (Lv.75):|r |cffffd100Nether Tempest|r (multi-DoT cleave pressure across all 3 targets — procs non-stop Arcane Missiles!) or |cffffd100Living Bomb|r.
-• |cffffd100T6 (Lv.90):|r |cffffd100Incanter's Ward|r (+30% Spell Power when shield breaks + instant Mana restore — huge synergy with Arcane Mastery!).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Polymorph|r (removes all DoTs from Polymorph target — mandatory!), |cffa335eeGlyph of Spellsteal|r (heals 5% max HP per dispelled buff — huge sustain!), |cffa335eeGlyph of Armors|r (cuts Frost Armor cast time to 1.5s for fast swaps vs. melee).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100Arcane Mage + Sub Rogue / Disc Priest / Resto Druid|r (instant PoM Sheep + Alter Time 100-to-0 bursts).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Godcomp|r (Arcane Mage / Shadow Priest / Resto Druid), |cffffd100RMD|r (Sub Rogue / Arcane Mage / Resto Druid), |cffffd100MLD|r (Arcane Mage / Affliction Lock / Resto Druid).
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight & Base Role:|r High-burst single-target turret (hidden behind teamfights with 4 Arcane Charges) & elite 1v1 Base Defender.]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, ALTER TIME SNAPSHOT & KILL ROTATION|r
-
-• |cffffd100[OPENER] First 10 Seconds (4-Charge & Proc Prep):|r
-  1. Start in |cffffd100Invisibility|r -> apply |cffffd100Nether Tempest|r on all 3 targets (generates rapid |cffffd100Arcane Missiles!|r procs!) -> cast |cffffd100Arcane Blast|r x4 to reach **4 Arcane Charges** + **2 stacks of Arcane Missiles!** while keeping Mana at 90–100%.
-  2. Use |cffffd100Slow|r (50% snare + 25% cast-time slow) on enemy melee and |cffffd100Spellsteal|r enemy Freedom/Shields.
-• |cffffd100[BURST & KILL WINDOW] Gladiator Alter Time Double-Dump:|r
-  1. Lock enemy healer with |cffffd100Presence of Mind + Polymorph|r (instant!) -> chain |cffffd100Ring of Frost|r or |cffffd100Counterspell|r (4s silence).
-  2. Stun kill target with |cffffd100Deep Freeze|r (5s stun — requires target to be frozen by Frost Nova / Cone of Cold!).
-  3. Pop |cffffd100Arcane Power|r + |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r -> immediately hit |cffffd100Alter Time|r (snapshots 100% Mana, 4 Arcane Charges, 2 Arcane Missiles procs & all trinket buffs!).
-  4. Fire |cffffd100Arcane Missiles|r -> |cffffd100Arcane Missiles|r -> |cffffd100Arcane Barrage|r -> press |cffffd100Alter Time|r back -> repeat |cffffd100Arcane Missiles|r x2 -> |cffffd100Arcane Barrage|r for massive unhealable burst!]=],
-[4] = [=[|cffffd100POLYMORPH CHAINS, DIMINISHING RETURNS & SURVIVAL (GLADIATOR TACTICS)|r
-
-• |cffffd100[DR] Two-School Fake-Casting & Diminishing Returns (#1 Gladiator Mage Skill):|r Arcane Mage splits damage/CC (|cff00ccffArcane|r) and freezes/walls (|cff00ccffFrost|r) — getting interrupted on |cffffd100Polymorph|r or |cffffd100Arcane Blast|r still leaves |cffffd100Deep Freeze|r, |cffffd100Ring of Frost|r, |cffffd100Frost Nova|r, and |cffffd100Ice Block|r 100% open!
-  1. |cff00ccffIncap / Polymorph DR:|r Land |cffffd100Polymorph|r (8s -> 4s -> 2s -> Immune for 18s) -> drop |cffffd100Ring of Frost|r (10s, separate Freeze/Root DR!) under the healer at 1.5s remaining -> follow with |cffffd100Counterspell|r (4s, Silence DR) = **22+ seconds of solo healer shutdown**!
-  2. |cff00ccffSpellsteal Purge Mastery:|r Spam |cffffd100Spellsteal|r to strip enemy |cffffd100Hand of Freedom|r, |cffffd100Power Word: Shield|r, |cffffd100Nature's Swiftness|r, and |cffffd100Dark Soul|r (heals you for 5% max HP per buff stolen with Glyph of Spellsteal!).
-• |cffffd100[DEFENSE] Cooldown Rotation Against Swaps & Melee Trains:|r
-  1. |cff33ff66Vs. Melee Trains (TSG / Turbo / Kitty):|r Swap to |cffffd100Frost Armor|r (passive 30% slow on attackers + extra Haste), kite with |cffffd100Frost Nova|r + |cffffd100Cone of Cold|r + |cffffd100Slow|r, and save |cffffd100Blink|r strictly to break stuns (Storm Bolt / Kidney Shot) or escape Smoke Bomb!
-  2. |cff33ff66Incoming Burst Swap:|r Pre-pop |cffffd100Temporal Shield|r + |cffffd100Incanter's Ward|r (absorbs damage, boosts Spell Power by +30%, and heals back 100% of damage taken!).
-  3. |cff33ff66Emergency Escape:|r Use |cffffd100Greater Invisibility|r (90% DR for 3s + strips 2 DoTs) or |cffffd100Ice Block|r when your healer is locked in full CC!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (ARCANE MAGE)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
-
-|cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
-• 1. One-Button Arcane Power + On-Use Trinket + Gloves:
-|cff66ccff#showtooltip Arcane Power|r
-|cff66ccff/cast Arcane Power|r
-|cff66ccff/use 13|r
-|cff66ccff/use 14|r
-|cff66ccff/use 10|r
-
-• 2. Instant Presence of Mind + Focus / Mouseover Polymorph:
-|cff66ccff#showtooltip Polymorph|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast Presence of Mind|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Polymorph|r
-
-• 3. Focus / Mouseover Counterspell Interrupt / Silence (Stops Cast):
-|cff66ccff#showtooltip Counterspell|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Counterspell|r
-
-• 4. Focus / Mouseover Deep Freeze Stun:
-|cff66ccff#showtooltip Deep Freeze|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Deep Freeze|r
-
-• 5. Emergency Ice Block + Cancelaura Toggle:
-|cff66ccff#showtooltip Ice Block|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cancelaura Ice Block|r
-|cff66ccff/cast Ice Block|r
-
-• 6. Focus / Mouseover Spellsteal Purge:
-|cff66ccff#showtooltip Spellsteal|r
-|cff66ccff/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Spellsteal|r]=],
-[6] = [=[|cffffd100PRIDEFUL GLADIATOR S15 BIS GEAR (ARCANE PVP — ILVL 550)|r
-• |cffffd100Head:|r |cffa335eePrideful Gladiator's Silk Cowl|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Neck:|r |cffa335eePrideful Gladiator's Pendant of Alacrity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Shoulders:|r |cffa335eePrideful Gladiator's Silk Amice|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Back:|r |cffa335eePrideful Gladiator's Cape of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Chest:|r |cffa335eePrideful Gladiator's Silk Robe|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Wrists:|r |cffa335eePrideful Gladiator's Cuffs of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Hands:|r |cffa335eePrideful Gladiator's Silk Handguards|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Waist:|r |cffa335eePrideful Gladiator's Cord of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Legs:|r |cffa335eePrideful Gladiator's Silk Trousers|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Feet:|r |cffa335eePrideful Gladiator's Treads of Alacrity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 1:|r |cffa335eePrideful Gladiator's Band of Cruelty|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Ring 2:|r |cffa335eePrideful Gladiator's Band of Accuracy|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor)|r
-• |cffffd100Trinket 1 (Non-Human):|r |cffa335eePrideful Gladiator's Medallion of Tenacity|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Human uses Badge of Dominance)|r
-• |cffffd100Trinket 2 (All Races):|r |cffa335eePrideful Gladiator's Insignia of Dominance|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Proc Int — Human pairs with Badge of Dominance)|r
-• |cffffd100Main Hand:|r |cffa335eePrideful Gladiator's Spellblade|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Jade Spirit)|r
-• |cffffd100Off-Hand:|r |cffa335eePrideful Gladiator's Endgame|r |cffff8000[550 S15 Prideful]|r |cffaaaaaa(Conquest Vendor — Major Intellect)|r]=]
-}
-
-TG.TwinStarPvPGuides["MAGE_Fire"] = {
-[1] = [=[|cffffd100STATS, PVP CAPS, GEMS & ENCHANTS (FIRE PVP — ARENA & RBG)|r
-
-• |cff00ff88Stat Priority [Arena & RBG]:|r Intellect > |cff00ccff6.00% Spell Hit (2,040)|r > Crit > PvP Power > |cff00ccffHaste (3,056 Breakpoint)|r > Mastery.
-• |cff66ccffWhy Crit Dominates S15 Fire:|r Critical Mass multiplies your Crit chance by 1.3x — high Crit generates rapid |cffffd100Heating Up|r -> |cffffd100Pyroblast!|r instant procs and massive |cffffd100Ignite|r ticks for lethal |cffffd100Combustion|r bursts! |cff00ccff6.00% Spell Hit (2,040)|r guarantees zero misses on Polymorph, Dragon's Breath, Deep Freeze, and Counterspell (Draenei needs 1,700 Hit), while |cff00ccff3,056 Haste|r adds an extra tick to Combustion & Living Bomb.
-
-|cffffd100GEMS, ENCHANTS & PVP PROFESSIONS|r
-• |cffcc88ffMeta:|r |cffa335eeTyrannical Primal Diamond|r (+665 PvP Power +775 Resilience)
-• |cffff4444Red:|r |cffa335eePotent Vermilion Onyx|r (+80 Int / +160 Crit)
-• |cffffd100Yellow:|r |cffa335eeSmooth Sun's Radiance|r (+320 Crit)
-• |cff4488ffBlue:|r |cffa335eeVeiled Imperial Amethyst|r (+80 Int / +160 Hit) or |cffa335eePiercing Wild Jade|r (+160 Crit / +160 Hit) or |cffa335eeRadiant Wild Jade|r (+160 PvP Power / +160 Crit)
-
-• |cff66ccffEnchants:|r Main-Hand: |cffa335eeJade Spirit|r (+1,650 Int proc — snapshot with Alter Time!). Off-Hand: |cffa335eeMajor Intellect|r. Shoulders: |cffa335eeGreater Crane Wing Inscription|r. Cloak: |cffa335eeSuperior Critical Strike|r. Chest: |cffa335eeGlorious Stats|r. Bracers: |cffa335eeSuper Intellect|r. Gloves: |cffa335eeSuperior Mastery|r. Legs: |cffa335eeGreater Cerulean Spellthread|r. Boots: |cffa335eePandaren's Step|r.
-• |cff00ff88Professions:|r |cff00ccffTailoring|r (Lightweave Embroidery +2,000 Int cloak proc for Combustion snapshotting) + |cff00ccffEngineering|r (Synapse Springs +1,920 Int on-use + Nitro Boosts in BGs) or |cff00ccffBlacksmithing|r (2 extra sockets = +320 Crit / Int).]=],
-[2] = [=[|cffffd100TALENTS, GLYPHS & ARENA / RBG COMPS (SEASON 15)|r
-
-• |cffffd100T1 (Lv.15):|r |cffffd100Presence of Mind|r (instant Pyroblast during burst or instant Polymorph CC setup — mandatory!).
-• |cffffd100T2 (Lv.30):|r |cffffd100Temporal Shield|r (4s 15% damage reduction + heals back 100% of damage taken over 6s — usable while stunned!).
-• |cffffd100T3 (Lv.45):|r |cffffd100Ring of Frost|r (10s AoE freeze after Dragon's Breath / Deep Freeze) or |cffffd100Frostjaw|r (4s root + silence on enemy healer).
-• |cffffd100T4 (Lv.60):|r |cffffd100Greater Invisibility|r (90% damage reduction for 3s + removes 2 DoTs + drops combat — best vs. caster cleaves) or |cffffd100Cauterize|r (cheat-death passive vs. double melee / RBG zergs).
-• |cffffd100T5 (Lv.75):|r |cffffd100Living Bomb|r (single-target/3-target DoT pressure + explosion — best for 2v2/3v3) or |cffffd100Nether Tempest|r (RBG AoE rot).
-• |cffffd100T6 (Lv.90):|r |cffffd100Incanter's Ward|r (+30% Spell Power when shield breaks — massive Ignite + Combustion multiplier!).
-
-|cffffd100MAJOR PVP GLYPHS|r
-• |cff66ccffMajor Glyphs:|r |cffa335eeGlyph of Polymorph|r (removes all DoTs from Polymorph target — mandatory so Ignite doesn't break Sheep!), |cffa335eeGlyph of Combustion|r (+100% Combustion duration & damage on 1.5m CD), |cffa335eeGlyph of Spellsteal|r (heals 5% max HP per dispelled buff).
-
-|cffffd100ARENA & RATED BATTLEGROUND COMPOSITIONS|r
-• |cffffd100|cff00ff88[2v2 Arena]|r Best Comps:|r |cffffd100Fire Mage + Sub Rogue / Disc Priest / Resto Druid|r (Dragon's Breath + Deep Freeze 4x Pyroblast 100-to-0 bursts!).
-• |cffffd100|cff66ccff[3v3 Arena]|r Tier 1 Comps:|r |cffffd100Spicy Chicken|r (Fire Mage / Balance Druid / Holy Paladin — #1 S15 Fire Comp!), |cffffd100RMD|r (Sub Rogue / Fire Mage / Resto Druid), |cffffd100FMP|r (Fire Mage / Feral Druid / Disc Priest).
-• |cffffd100|cffcc88ff[Rated BG]|r Teamfight Role:|r Mobile AoE Ignite Spreader (|cffffd100Inferno Blast|r spreads massive Pyroblast + Combustion Ignites across entire enemy clumps!).]=],
-[3] = [=[|cffffd100HOW TO PLAY: OPENER, 4X PYROBLAST ALTER TIME & COMBUSTION|r
-
-• |cffffd100[OPENER] First 10 Seconds (Double-Pyro Banking):|r
-  1. Start in |cffffd100Invisibility|r -> apply |cffffd100Living Bomb|r on 3 targets -> cast |cffffd100Scorch|r (castable while moving!) until you hold BOTH |cffffd100Pyroblast! (Hot Streak)|r AND |cffffd100Heating Up|r at the same time!
-  2. Never waste your double-proc on a healer with trinket/cooldowns up — wait for your Deep Freeze kill window!
-• |cffffd100[BURST & KILL WINDOW] Gladiator 4x Pyroblast + Combustion Sequence:|r
-  1. CC enemy healer: Blink -> |cffffd100Dragon's Breath|r (4s disorient) -> free-cast |cffffd100Polymorph|r -> chain |cffffd100Ring of Frost|r or |cffffd100Counterspell|r.
-  2. Freeze kill target with |cffffd100Frost Nova|r -> stun with |cffffd100Deep Freeze|r (5s stun — guarantees 100% Crit via Shatter!).
-  3. Pop |cffffd100Prideful On-Use Badge|r + |cffffd100Synapse Springs|r -> hit |cffffd100Alter Time|r (locks in Hot Streak + Heating Up + trinket buffs!).
-  4. Fire instant |cffffd100Pyroblast!|r -> |cffffd100Inferno Blast|r (guaranteed crit -> instant 2nd Pyroblast!) -> |cffffd100Pyroblast!|r -> press |cffffd100Alter Time|r back -> fire 3rd |cffffd100Pyroblast!|r -> |cffffd100Presence of Mind + Pyroblast|r (4th Pyro!) -> slam |cffffd100Combustion|r (stuns target for 3s + spreads massive Ignite via Inferno Blast!).]=],
-[4] = [=[|cffffd100DRAGON'S BREATH CC, DIMINISHING RETURNS & SURVIVAL|r
-
-• |cffffd100[DR] Three-School Fake-Casting & Diminishing Returns (#1 Gladiator Fire Skill):|r Fire Mage splits **three separate spell schools**: |cff00ccffFire|r (Scorch/Pyroblast/Dragon's Breath), |cff00ccffArcane|r (Polymorph/Spellsteal), and |cff00ccffFrost|r (Deep Freeze/Ring of Frost/Ice Block). Getting kicked on Scorch leaves BOTH Polymorph AND Deep Freeze 100% open!
-  1. |cff00ccffDisorient / Incap DR:|r |cffffd100Dragon's Breath|r (4s disorient) is on its own Disorient DR — separate from |cffffd100Polymorph|r (8s -> 4s -> 2s, Incap DR) and |cffffd100Ring of Frost|r (10s, Root/Freeze DR)! Chain Dragon's Breath (4s) -> Polymorph (8s) -> Ring of Frost (10s) -> Counterspell (4s) for **26 seconds of solo healer shutdown**!
-• |cffffd100[DEFENSE] Cooldown Rotation & Mobile Scorch Kiting:|r
-  1. |cff33ff66Melee Trains (TSG / Turbo / Kitty):|r Swap to |cffffd100Frost Armor|r (30% attacker slow), kite endlessly using mobile |cffffd100Scorch|r + |cffffd100Blazing Speed|r (+150% sprint breaking all snares!) + |cffffd100Frost Nova|r, and save |cffffd100Blink|r strictly to break stuns (Storm Bolt / Kidney Shot)!
-  2. |cff33ff66Incoming Burst Swap:|r Pre-pop |cffffd100Temporal Shield|r + |cffffd100Incanter's Ward|r (absorbs damage, boosts Spell Power by +30% for counter-Combustion, and heals back 100% of damage taken!).
-  3. |cff33ff66Emergency Escape:|r Use |cffffd100Greater Invisibility|r (90% DR + drops 2 DoTs) or |cffffd100Ice Block|r, and spam |cffffd100Spellsteal|r on enemy Freedom/Shields to heal 5% max HP per steal!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (FIRE MAGE)|r
-
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Trinket + Gloves + Alter Time Burst Prep:
@@ -3442,9 +2293,8 @@ TG.TwinStarPvPGuides["MONK_Brewmaster"] = {
   2. |cff33ff66Wave 2 — Magic Burst (Chaos Bolt / Deep Freeze / Combustion):|r Pop |cffffd100Diffuse Magic|r (90% magic damage reduction + reflects all DoTs/roots back onto casters!) or |cffffd100Zen Meditation|r (90% team magic redirect).
   3. |cff33ff66Wave 3 — 5+ Flag Carrier Debuff Stacks:|r Combine |cffffd100Fortifying Brew|r (+20% max HP + 25% damage reduction with glyph!) + |cffffd100Battlemaster Trinket|r -> spam |cffffd100Expel Harm|r (no CD below 35% HP!) + |cffffd100Chi Wave|r!
   4. |cff33ff66Root / Snare Escape:|r Hit |cffffd100Tiger's Lust|r (breaks all roots/snares + 70% sprint for 6s) or |cffffd100Nimble Brew|r (breaks stuns/fears/roots + 60% CC reduction for 6s)!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (BREWMASTER MONK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (BREWMASTER MONK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Emergency Fortifying Brew + Battlemaster Trinket + Guard:
@@ -3541,9 +2391,8 @@ TG.TwinStarPvPGuides["MONK_Mistweaver"] = {
   1. |cff33ff66Stunned Kill Attempt (Kidney Shot / Deep Freeze / Asphyxiate):|r With |cffffd100Glyph of Life Cocoon|r, you can cast |cffffd100Life Cocoon|r ON YOURSELF **while stunned** without wasting your PvP Medallion!
   2. |cff33ff66Second Stun / Fear Chain:|r Break Stuns, Fears, and Roots with |cffffd100Nimble Brew|r (2m CD — gives 60% CC reduction for 6s + heals!), saving your |cffffd100PvP Medallion|r for full Polymorph / Smoke Bomb / Cyclone lockouts!
   3. |cff33ff66Emergency Wall:|r Pop |cffffd100Fortifying Brew|r (+20% max HP + 20% DR) + |cffffd100Diffuse Magic|r (90% magic DR + reflects all DoTs/roots back!) -> spam instant |cffffd100Expel Harm|r!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (MISTWEAVER MONK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (MISTWEAVER MONK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Instant Thunder Focus Tea + Mouseover Surging Mist Heal:
@@ -3643,9 +2492,8 @@ TG.TwinStarPvPGuides["MONK_Windwalker"] = {
   1. |cff33ff66Pillar Escape:|r Always drop |cffffd100Transcendence|r behind a pillar before engaging — teleport out instantly whenever caught in Smoke Bomb, Ring of Frost, or Solar Beam!
   2. |cff33ff66Stun / Fear Break:|r Break Stuns, Fears, and Roots with |cffffd100Nimble Brew|r (2m CD — gives 60% CC reduction for 6s + heals!), saving your |cffffd100PvP Medallion|r for full Polymorph / Smoke Bomb / Cyclone lockouts.
   3. |cff33ff66Disarm & Off-Healing:|r Disarm enemy Warriors/DKs/Hunters during their burst with |cffffd100Grapple Weapon|r (8s disarm + steals weapon stats!), and off-heal your team with |cffffd100Healing Sphere|r + |cffffd100Chi Wave|r!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (WINDWALKER MONK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (WINDWALKER MONK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Tigereye Brew + Invoke Xuen + Trinket + Gloves + Rising Sun Kick:
@@ -3745,9 +2593,8 @@ TG.TwinStarPvPGuides["PALADIN_Holy"] = {
   1. |cff33ff66Physical Stuns & Burst (Kidney Shot / Storm Bolt):|r Strip physical stuns and Warrior/Rogue/Hunter burst off teammates with |cffffd100Hand of Protection|r (2 charges via Clemency — note: drops flags in RBG!).
   2. |cff33ff66Magic / Interrupt Immunity:|r Pop |cffffd100Divine Protection|r (-40% magic damage on 1m CD) + |cffffd100Devotion Aura|r (6s team-wide Silence/Interrupt immunity — lets you free-cast heals in front of enemy kicks!).
   3. |cff33ff66Final Life-Saver:|r Save |cffffd100Divine Shield (Bubble)|r for when your team is dying while you sit in a full CC chain with zero trinket/Sacrifice left!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (HOLY PALADIN)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (HOLY PALADIN)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Mouseover Hand of Sacrifice (CC-Break & Damage Transfer):
@@ -3843,9 +2690,8 @@ TG.TwinStarPvPGuides["PALADIN_Protection"] = {
   1. |cff33ff66Wave 1 — Initial Push:|r Pop |cffffd100Divine Protection|r (1m CD — -40% magic or -20%/-20% glyphed) + |cffffd100Sacred Shield|r + |cffffd100Shield of the Righteous|r.
   2. |cff33ff66Wave 2 — Heavy Burst (Shadow Blades / Recklessness / Chaos Bolt):|r Pop |cffffd100Ardent Defender|r (-20% damage taken + cheat-death heal if reduced to 0 HP!) + |cffffd100Avenging Wrath|r (+20% Word of Glory & Sacred Shield scaling!).
   3. |cff33ff66Wave 3 — 5+ Flag Carrier Debuff Stacks:|r Combine |cffffd100Guardian of Ancient Kings|r (-50% ALL damage taken for 12s!) + |cffffd100Battlemaster Trinket|r -> 5-stack Bastion |cffffd100Word of Glory|r + |cffffd100Execution Sentence|r!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (PROTECTION PALADIN)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (PROTECTION PALADIN)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Emergency Guardian of Ancient Kings + Battlemaster Trinket:
@@ -3946,9 +2792,8 @@ TG.TwinStarPvPGuides["PALADIN_Retribution"] = {
   1. |cff33ff66Permanent -10% Wall:|r Maintain |cffffd100Glyph of Templar's Verdict|r (-10% all damage taken for 6s after every TV) + |cffffd100Sacred Shield|r.
   2. |cff33ff66Incoming Burst Swap:|r Pop |cffffd100Divine Protection|r (1m CD — -40% magic or -20%/-20% glyphed) + |cffffd100Devotion Aura|r (6s Silence/Interrupt immunity for whole team!).
   3. |cff33ff66Final Life-Saver:|r Save |cffffd100Divine Shield (Bubble)|r for when your healer is locked in full CC and you have zero defensives left!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (RETRIBUTION PALADIN)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (RETRIBUTION PALADIN)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Avenging Wrath + Guardian + Trinket + Gloves + Hammer of Wrath:
@@ -4047,9 +2892,8 @@ TG.TwinStarPvPGuides["PRIEST_Discipline"] = {
 • |cffffd100[DEFENSE] Two-School Advantage & Cooldown Rotation:|r
   1. |cff33ff66Two-School Split:|r Discipline splits **Holy** (healing) and **Shadow** (Psychic Scream, Fade, Void Shift, Spectral Guise) — if kicked on Holy, immediately use Shadow abilities!
   2. |cff33ff66Incoming Burst Swap:|r Drop |cffffd100Power Word: Barrier|r (-25% all damage taken + zero cast pushback) + |cffffd100Pain Suppression|r (-40% damage taken — usable while stunned!) + |cffffd100Desperate Prayer|r (30% instant heal) + |cffffd100Spectral Guise|r (drops target/stealths out of casts!).]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (DISCIPLINE PRIEST)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (DISCIPLINE PRIEST)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Shadow Word: Death CC-Break (Focus / Nearest Enemy):
@@ -4142,9 +2986,8 @@ TG.TwinStarPvPGuides["PRIEST_Holy"] = {
 • |cffffd100[DEFENSE] Two-School Advantage & Surviving Melee Swaps:|r
   1. |cff33ff66Two-School Split:|r Holy Priest splits **Holy** (healing + Chastise) and **Shadow** (Psychic Scream, Fade, Void Shift, Spectral Guise) — if kicked on Holy, immediately use Shadow abilities!
   2. |cff33ff66Escape & Wall Rotation:|r Drop target/stealth out of casts with |cffffd100Spectral Guise|r + sprint around pillars with |cffffd100Angelic Feather|r, saving |cffffd100Guardian Spirit|r + |cffffd100Desperate Prayer|r for lethal burst windows!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (HOLY PRIEST)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (HOLY PRIEST)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Focus / Mouseover Holy Word: Chastise (30-Yard Instant Stun/Incap):
@@ -4243,9 +3086,8 @@ TG.TwinStarPvPGuides["PRIEST_Shadow"] = {
 • |cffffd100[DEFENSE] Surviving Melee Trains (Shadow is Primary Target):|r
   1. |cff33ff66Phantasm Root-Break & Kiting:|r Press |cffffd100Fade|r (Phantasm talent) to break roots/snares and kite around pillars while spamming instant |cffffd100Shadow Word: Pain|r and instant procs.
   2. |cff33ff66Dispersion Wall:|r Save |cffffd100Dispersion|r (-90% ALL damage taken for 6s + 36% mana regen — usable while stunned!) strictly for full Kidney Shot / Smoke Bomb or Recklessness/Shadow Blades swaps!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (SHADOW PRIEST)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (SHADOW PRIEST)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Shadowfiend + Trinket + Gloves + Devouring Plague:
@@ -4351,9 +3193,8 @@ TG.TwinStarPvPGuides["ROGUE_Assassination"] = {
   1. |cff33ff66Melee Trains (TSG / Turbo / Kitty):|r Combine |cffffd100Feint|r (-30% ALL DR) + |cffffd100Evasion|r (100% Dodge from front for 10s) + |cffffd100Dismantle|r (8s disarm on enemy Warrior/DK/Hunter!).
   2. |cff33ff66Magic Bursts (Deep Freeze / Chaos Bolt):|r Pop |cffffd100Cloak of Shadows|r (5s 100% spell immunity + clears all magic DoTs/roots).
   3. |cff33ff66Clean Pillar Reset:|r Vanish with |cffffd100Vanish|r + |cffffd100Burst of Speed|r (spammable 70% sprint that breaks all snares!) to eat/restealth behind a pillar!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (ASSASSINATION ROGUE)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (ASSASSINATION ROGUE)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Vendetta + Shadow Blades + Trinket + Gloves:
@@ -4457,9 +3298,8 @@ TG.TwinStarPvPGuides["ROGUE_Combat"] = {
   1. |cff33ff66Feint -30% ALL DR:|r Press |cffffd100Feint|r (with Elusiveness = -30% ALL damage taken for 5s, 0s CD!) before every enemy burst window (Warrior Recklessness, Mage Deep Freeze, Warlock Chaos Bolt).
   2. |cff33ff66Melee Trains (TSG / Kitty):|r Pop |cffffd100Combat Readiness|r (stacks up to -50% physical damage taken) + |cffffd100Evasion|r (100% Dodge from front) + |cffffd100Dismantle|r (8s disarm).
   3. |cff33ff66Magic Immunity & Reset:|r Save |cffffd100Cloak of Shadows|r (5s 100% spell immunity + clears all DoTs/roots) for magic swaps or clean |cffffd100Vanish|r + |cffffd100Burst of Speed|r resets!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (COMBAT ROGUE)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (COMBAT ROGUE)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Adrenaline Rush + Shadow Blades + Trinket + Gloves:
@@ -4564,9 +3404,8 @@ TG.TwinStarPvPGuides["ROGUE_Subtlety"] = {
 • |cffffd100[DEFENSE] Elusiveness Feint + Preparation Double-Cooldown Wall:|r
   1. |cff33ff66Feint -30% ALL DR + Recuperate:|r Keep |cffffd100Feint|r (Elusiveness = -30% ALL damage taken for 5s, 0s CD!) + |cffffd100Recuperate|r (3% max HP every 3s + Energy regen) active whenever targeted.
   2. |cff33ff66Double Evasion / Vanish Reset:|r Counter melee trains with |cffffd100Evasion|r (100% Dodge) + |cffffd100Dismantle|r (8s disarm) + |cffffd100Shiv|r (70% Crippling slow) -> reset with |cffffd100Vanish|r + |cffffd100Preparation|r (resets Vanish, Evasion, Sprint, and Dismantle!).]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (SUBTLETY ROGUE)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (SUBTLETY ROGUE)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Shadow Dance + Shadow Blades + Trinket + Gloves + Ambush:
@@ -4673,9 +3512,8 @@ TG.TwinStarPvPGuides["SHAMAN_Elemental"] = {
 • |cffffd100[DEFENSE] Surviving Melee Trains (Elemental is Primary Kill Target):|r
   1. |cff33ff66Permanent -10% Wall + Thunderstorm:|r Maintain |cffffd100Glyph of Lightning Shield|r (-10% ALL damage taken) + |cffffd100Healing Stream Totem|r; knock melee off bridges/pillars with |cffffd100Thunderstorm|r (**usable while stunned!**).
   2. |cff33ff66Burst Wall + Self-Heal:|r Pop |cffffd100Shamanistic Rage|r (-30% ALL damage taken for 15s on 1m CD — usable while stunned!) + |cffffd100Ancestral Guidance|r while bursting to heal yourself and your team to full!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (ELEMENTAL SHAMAN)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (ELEMENTAL SHAMAN)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Ascendance + Spiritwalker's Grace + Trinket + Gloves:
@@ -4778,9 +3616,8 @@ TG.TwinStarPvPGuides["SHAMAN_Enhancement"] = {
 • |cffffd100[DEFENSE] Cooldown Trading (Never Overlap!):|r
   1. |cff33ff66Permanent -10% Wall + Wolves Heal:|r Maintain |cffffd100Glyph of Lightning Shield|r (-10% ALL damage taken) + |cffffd100Glyph of Feral Spirit|r (+60% wolf healing).
   2. |cff33ff66Burst Wall + Self-Dispel:|r Pop |cffffd100Shamanistic Rage|r (-30% ALL damage taken for 15s on 1m CD — usable while stunned + strips all harmful magic DoTs with glyph!) + |cffffd100Astral Shift|r (-40% DR) during heavy swaps!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (ENHANCEMENT SHAMAN)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (ENHANCEMENT SHAMAN)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Ascendance + Feral Spirit + Trinket + Gloves + Stormstrike:
@@ -4880,9 +3717,8 @@ TG.TwinStarPvPGuides["SHAMAN_Restoration"] = {
 • |cffffd100[DEFENSE] Fake-Casting & Surviving Melee Trains (Never Overlap!):|r
   1. |cff33ff66Fake-Cast Nature School:|r All Shaman heals + Hex share Nature school — fake-cast Healing Surge at 40% cast bar against Warriors/DKs/Mages, OR pop |cffffd100Spiritwalker's Grace|r (20s cast-while-moving + interrupt immunity!).
   2. |cff33ff66Melee Train Wall:|r Maintain |cffffd100Water Shield|r + |cffffd100Earth Shield|r on yourself, drop |cffffd100Earthgrab Totem|r + |cffffd100Frost Shock|r, kite in |cffffd100Ghost Wolf|r, and rotate |cffffd100Shamanistic Rage|r (-30% ALL DR on 1m CD — usable while stunned!) + |cffffd100Astral Shift|r (-40% DR)!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (RESTO SHAMAN)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (RESTO SHAMAN)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Focus / Mouseover Wind Shear Interrupt (12s CD — Stops Cast):
@@ -4980,9 +3816,8 @@ TG.TwinStarPvPGuides["WARLOCK_Affliction"] = {
   1. |cff33ff66Wave 1 — Initial Melee Connect:|r Pop |cffffd100Sacrificial Pact|r (huge 1m CD absorb shield using pet HP — usable while stunned!) + |cffffd100Howl of Terror|r -> teleport via |cffffd100Demonic Circle|r.
   2. |cff33ff66Wave 2 — Heavy Burst (Recklessness / Shadow Blades):|r Combine |cffffd100Unending Resolve|r (-40% ALL damage taken + 8s interrupt/silence immunity!) + |cffffd100Dark Regeneration|r + |cffffd100Healthstone|r.
   3. |cff33ff66Wave 3 — Lethal Swap / CC Break:|r Use |cffffd100Unbound Will|r (breaks stuns/fears/roots on 1m CD) or |cffffd100Dark Bargain|r (8s total damage immunity)!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (AFFLICTION WARLOCK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (AFFLICTION WARLOCK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Dark Soul + On-Use Trinket + Gloves + Soulburn:
@@ -5085,9 +3920,8 @@ TG.TwinStarPvPGuides["WARLOCK_Demonology"] = {
 • |cffffd100[DEFENSE] Dark Apotheosis Tank Stance & Cooldown Rotation:|r
   1. |cff33ff66Melee Train Wall:|r With |cffffd100Glyph of Demon Hunting|r, toggle |cffffd100Dark Apotheosis|r when tunneled by TSG / Turbo — grants +20% physical damage reduction, +20% Mastery armor, and instant |cffffd100Demonic Slash|r while kiting to your |cffffd100Demonic Circle|r!
   2. |cff33ff66Cooldown Rotation:|r Rotate |cffffd100Sacrificial Pact|r (1m CD absorb — usable while stunned!) -> |cffffd100Unending Resolve|r (-40% ALL DR + 8s interrupt immunity) + |cffffd100Dark Regeneration|r + |cffffd100Healthstone|r -> |cffffd100Unbound Will|r (CC break)!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (DEMONOLOGY WARLOCK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (DEMONOLOGY WARLOCK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Metamorphosis + Dark Soul + Imp Swarm + Trinket + Gloves:
@@ -5190,9 +4024,8 @@ TG.TwinStarPvPGuides["WARLOCK_Destruction"] = {
 • |cffffd100[DEFENSE] Ember Tap Self-Healing & Cooldown Rotation:|r
   1. |cff33ff66Ember Tap Mastery-Scaled Self-Heal:|r Each Burning Ember spent on |cffffd100Ember Tap|r heals you for **30–40% of your max HP** (amplified by Mastery + Dark Regeneration!) — spend 1–2 Embers to survive whenever your healer sits in CC!
   2. |cff33ff66Melee Train Wall:|r Rotate |cffffd100Sacrificial Pact|r (1m CD absorb — usable while stunned!) -> |cffffd100Demonic Circle: Teleport|r behind pillar -> |cffffd100Unending Resolve|r (-40% ALL DR + 8s interrupt immunity!) + |cffffd100Dark Regeneration|r + |cffffd100Healthstone|r -> |cffffd100Unbound Will|r (CC break)!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (DESTRUCTION WARLOCK)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (DESTRUCTION WARLOCK)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Dark Soul + On-Use Trinket + Gloves + Chaos Bolt:
@@ -5296,9 +4129,8 @@ TG.TwinStarPvPGuides["WARRIOR_Arms"] = {
 • |cffffd100[DEFENSE] Cooldown Rotation (Never Overlap!):|r
   1. |cff33ff66Melee Trains (TSG / Turbo / Kitty):|r Swap to |cffffd100Defensive Stance|r + |cffffd100Die by the Sword|r (100% Parry + 20% DR for 8s!) + |cffffd100Disarm|r (8s disarm on enemy Warrior/DK/Hunter!).
   2. |cff33ff66CC Break & Second Wind:|r Break Fears/Saps/Incapacitates with |cffffd100Berserker Rage|r (+10% physical damage + enrage!), and kite around pillars below 35% HP so |cffffd100Second Wind|r + |cffffd100Enraged Regeneration|r heal you back to full!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (ARMS WARRIOR)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (ARMS WARRIOR)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Recklessness + Skull Banner + Trinket + Gloves + Colossus Smash:
@@ -5401,9 +4233,8 @@ TG.TwinStarPvPGuides["WARRIOR_Fury"] = {
 • |cffffd100[DEFENSE] Cooldown Rotation (Never Overlap!):|r
   1. |cff33ff66Melee Trains (TSG / Turbo / Kitty):|r Swap to |cffffd100Defensive Stance|r + |cffffd100Die by the Sword|r (100% Parry + 20% DR for 8s!) + |cffffd100Disarm|r (8s disarm on enemy Warrior/DK/Hunter!).
   2. |cff33ff66CC Break & Second Wind:|r Break Fears/Saps/Incapacitates with |cffffd100Berserker Rage|r (+10% physical damage + activates Raging Blow!), and kite around pillars below 35% HP so |cffffd100Second Wind|r + |cffffd100Bloodthirst|r (heals 2% max HP every 4.5s!) heal you back to full!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (FURY WARRIOR)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (FURY WARRIOR)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. One-Button Recklessness + Skull Banner + Berserker Rage + Trinket + Gloves:
@@ -5506,9 +4337,8 @@ TG.TwinStarPvPGuides["WARRIOR_Protection"] = {
   1. |cff33ff66Wave 1 — Initial Push:|r Pop |cffffd100Demoralizing Shout|r (-20% damage dealt by all nearby enemies for 10s!) + |cffffd100Disarm|r (8s disarm on enemy Warrior/DK/Hunter) + 60-Rage |cffffd100Shield Barrier|r.
   2. |cff33ff66Wave 2 — Heavy Burst (Shadow Blades / Recklessness / Chaos Bolt):|r Pop |cffffd100Shield Wall|r (-40% ALL damage taken for 12s!).
   3. |cff33ff66Wave 3 — 5+ Flag Carrier Debuff Stacks:|r Combine |cffffd100Last Stand|r (+30% max HP for 20s!) + |cffffd100Rallying Cry|r (+20% team max HP!) + |cffffd100Battlemaster Trinket|r -> hit |cffffd100Enraged Regeneration|r (heals 30% of that massive boosted HP pool!) + |cffffd100Impending Victory|r!]=],
-[5] = [=[|cffffd100ARENA & RBG MACROS + RECOMMENDED PVP ADDONS (PROTECTION WARRIOR)|r
+[5] = [=[|cffffd100ARENA & RBG MACROS (PROTECTION WARRIOR)|r
 
-• |cffffd100Essential PvP Addons (TwinStar 5.4.8):|r |cff00ccffGladius|r (arena frames, DR & trinket tracker), |cff00ccffOmniBar|r (tracks enemy kicks & offensive CDs), |cff00ccffLoseControl|r (shows CC icons on player/party), |cff00ccffBattlegroundTargets|r (RBG enemy healer & FC targeting).
 
 |cffffd100RECOMMENDED PVP MACROS (CLICK BOX -> CTRL+C)|r
 • 1. Emergency Last Stand + Rallying Cry + Battlemaster + Enraged Regeneration:

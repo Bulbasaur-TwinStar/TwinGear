@@ -1,4 +1,4 @@
-BINDING_HEADER_TWINGEAR = "TwinGear 2.5.0"
+BINDING_HEADER_TWINGEAR = "TwinGear 2.5.1"
 BINDING_NAME_TWINGEAR_TOGGLE = "Toggle TwinGear Window"
 
 local addonName, TG = ...
@@ -530,7 +530,7 @@ function TG:ScanUnit(unit, showUI)
     local armorOk = (armorPieces > 0 and d.wrongArmor == 0)
     local prev = TG.Cache[name]
     if prev and prev.isSynced and not isSelf then
-        d.stats, d.isSynced, d.syncedRaids, d.syncedCM, d.syncedCMList, d.syncedProfs = prev.stats, true, prev.syncedRaids, prev.syncedCM, prev.syncedCMList, prev.syncedProfs
+        d.stats, d.isSynced, d.syncedRaids, d.syncedCM, d.syncedCMList, d.syncedProfs, d.syncedPvP = prev.stats, true, prev.syncedRaids, prev.syncedCM, prev.syncedCMList, prev.syncedProfs, prev.syncedPvP
     else
         d.stats = isSelf and TG:GetSelfStats() or TG:EstimateTargetStats(unit, class, specID, rawLines, armorOk)
         d.isSynced = isSelf
@@ -628,7 +628,7 @@ ev:SetScript("OnEvent", function(self, event, arg1)
                 TG.SetMiniMode(true)
             end
         end)
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.5.0 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.5.1 loaded. Type |cffffd100/tg|r to open or |cffffd100/tg help|r for commands.")
         TG:ScanUnit("player", false)
         if TG.SaveCurrentAlt and TG.Cache[GetUnitName("player", true)] then
             TG:SaveCurrentAlt(TG.Cache[GetUnitName("player", true)])
@@ -760,7 +760,7 @@ SlashCmdList["TWINGEAR"] = function(msg)
     if not TG.Frame then return end
     local cmd = string.lower(strtrim(msg or ""))
     if cmd == "help" then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.5.0 commands:")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Twin|r|cff00ff00Gear|r v2.5.1 commands:")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg|r - Toggle main window")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg scan|r - Open Group Scan & scan party/raid")
         DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100/tg tooltip|r - Toggle iLvl in player tooltip")

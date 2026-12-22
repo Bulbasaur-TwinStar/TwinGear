@@ -618,121 +618,145 @@ TG.TwinStarGuides = TG.TwinStarGuides or {}
 TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
-|cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffcc88ffMastery (Blood Shield)|r > |cffff4444Parry|r > |cffff9933Dodge|r > |cff66ccffStamina|r
-• |cff66ccffWhy Mastery #1 Secondary Stat + Riposte (Parry/Dodge -> Crit)?|r Mastery: Blood Shield turns every |cff66ccffDeath Strike|r heal into a massive physical absorb shield (up to 150%+ of the heal!), while |cffcc88ffRiposte|r converts 75% of your Parry + Dodge rating into Critical Strike for massive Vengeance DPS & Rune regeneration!
-• |cff00ff88Reforging Rule (MoP 5.4.8):|r Reforge Haste/Crit/Dodge into Hit (7.50% / 2,550; 2,210 Draenei) and Expertise (7.50% / 2,550; 2,210 Orc w/ Axe or Human w/ Sword/Mace), then stack Mastery -> Parry (keep Parry ~2x Dodge for optimal Riposte Crit)!
+|cff66ccffStamina (to Survive Spike)|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffcc88ffMastery (Blood Shield)|r > |cffff9933Parry|r > |cffccccccDodge|r > |cffff9933Haste|r
+• |cff66ccffWhy Mastery #1 Avoidance/Mitigation Stat?|r Every |cff66ccffDeath Strike|r heals you and grants a physical absorb shield (|cffcc88ffBlood Shield|r) scaling directly with Mastery — completely smoothing out massive 25HC melee hits from Garrosh, Thok, and Malkorok!
+• |cff66ccffParry vs Dodge (Riposte 5.4.8):|r In Patch 5.4.8, |cffcc88ffRiposte|r converts 75% of your Parry + Dodge rating into Critical Strike! Always stack Parry higher than Dodge (Parry gives slightly better DR and scales with Strength).
+• |cff00ff88Reforging Rule (MoP 5.4.8):|r Reforge Haste/Dodge/Crit into Hit (7.50% / 2,550 rating; 2,210 Draenei) and Expertise soft cap (7.50% / 2,550 rating; 2,210 Orc with Axe or Human with Sword/Mace — prevents Death Strike misses/parries!), then dump everything into Mastery -> Parry!
 
 |cffffd100GEMS, ENCHANTS & CONSUMABLES|r
-• |cffcc88ffMeta:|r Indomitable Primal Diamond (Legendary Tank — 20% physical DR proc!) / Austere Primal Diamond
-• |cffff4444Red:|r Fine Vermilion Onyx (+160 Parry / +160 Mastery) or Defender's Imperial Amethyst (+160 Parry / +120 Stam)
-• |cffffd100Yellow:|r Fractured Sun's Radiance (+320 Mastery) or Puissant Wild Jade (+160 Mastery / +120 Stam)
-• |cff4488ffBlue:|r Sensei's Wild Jade (+160 Mastery / +160 Hit) or Solid River's Heart (+240 Stamina — for heavy magic/spike progression)
+• |cffcc88ffMeta:|r Indomitable Primal Diamond (Legendary Tank) / Austere Primal Diamond
+• |cffff4444Red:|r Keen Vermilion Onyx (+160 Parry / +160 Mastery) or Defender's Imperial Amethyst (+80 Parry / +120 Stam)
+• |cffffd100Yellow:|r Fractured Sun's Radiance (+320 Mastery)
+• |cff4488ffBlue:|r Puissant Wild Jade (+160 Mastery / +120 Stam) or Sensei's Wild Jade (+160 Mastery / +160 Hit)
 
-• |cff66ccffEnchants:|r Shoulders: Greater Ox Horn | Cloak: +180 Crit (or +200 Dodge) | Chest: +80 Stats (or +300 Stam) | Bracers: +180 Mastery (or +170 Dodge) | Gloves: +170 Mastery (or +170 Expertise) | Legs: Ironscale Leg Armor | Boots: Pandaren's Step (+140 Mastery + Run Speed) | 2H Runeforge: Rune of the Stoneskin Gargoyle (+4% Stam + +2% Armor) or Rune of Swordshattering (+4% Parry)
-• |cff00ff88Consumables:|r Flask of the Earth (+1,500 Stam) or Winter's Bite (+1,000 Str for Vengeance DPS) | Chun Tian Spring Rolls (+450 Stam) | Potion of the Mountains (+4,000 Armor)
+• |cff66ccffEnchants:|r Shoulders: Greater Ox Horn | Cloak: +300 Stamina (or +180 Crit for DPS) | Chest: +300 Stamina (or +80 Stats) | Bracers: +170 Dodge (or +180 Mastery) | Gloves: +170 Mastery | Legs: Ironscale Leg Armor | Boots: Pandaren's Step (+140 Mastery + Run Speed) | Weapon (2H): Rune of the Stoneskin Gargoyle (or Rune of Swordshattering)
+• |cff66ccffConsumables:|r Flask of the Earth (+1,500 Stam) or Flask of Winter's Bite (+1,000 Str) | Mogu Fish Stew / Chun Tian Spring Rolls | Armor Potion (+4,000 Armor) / Potion of Mogu Power
 
-|cffffd100TANK GEMMING STRATEGY — WHY & WHEN TO SWAP|r
-• |cff66ccffWhy Two Setups?|r In MoP 5.4.8, |cff66ccffRiposte|r converts 75% of your Parry + Dodge into Crit, while |cff66ccffVengeance|r scales Attack Power from damage taken:
-• |cffff993325HC Progression (Tank Survival):|r Stack Mastery + Stamina hybrid gems for massive |cff66ccffBlood Shield|r absorption against heavy boss melee spikes.
-• |cff00ff8810HC / Farm (Tank DPS):|r Stack Parry/Dodge gems (triggering |cff66ccffRiposte|r Crit) + DPS cloak/trinkets for huge Rune Strike & Blood Boil DPS.
+|cffffd100BEST PROFESSIONS (TANK SURVIVAL & UTILITY)|r
+1. |cffffd100Blacksmithing:|r +2 extra sockets (+640 Mastery or +480 Stamina) — #1 flexible tank profession.
+2. |cffffd100Engineering:|r Nitro Boosts (essential mobility for Blood DK!) + Synapse Springs (+1,920 Str for Vengeance burst) + Phase Fingers (+480 Dodge).
+3. |cffffd100Leatherworking / Jewelcrafting:|r Fur Lining (+750 Stamina) / +480 Mastery via Serpent's Eyes.]=],
 
-|cffffd100BIS PROFESSIONS & RACIALS|r
-• |cff66ccffTop Professions:|r |cffffd100Blacksmithing|r (+2 sockets = +640 Mastery or +480 Stam) + |cffffd100Engineering|r (Phase Fingers +2,880 Dodge every 1m + Synapse Springs +1,920 Str!) or |cffffd100Leatherworking|r (+750 Stamina bracer enchant)
-• |cff66ccffBest Racials:|r Horde: |cff00ff88Orc|r (+1% Axe Exp w/ Xal'atoh + Blood Fury) / |cff00ff88Tauren|r (+5% Base Health) | Alliance: |cff00ff88Night Elf|r (+2% Dodge — #1 Alliance Tank!) / |cff00ff88Human|r (+1% Sword/Mace Exp)
-• |cffffd10025HC Progression vs 10HC Farm:|r |cffff993325HC Prog:|r Stack Mastery + Riposte Parry/Dodge gems for heavy physical mitigation. |cff00ff8810HC Farm:|r Prioritize Riposte Parry/Dodge gems + DPS cloak/trinkets for maximum Vengeance AoE.
+[2] = [=[|cffffd100RECOMMENDED TALENTS (MoP 5.4.8 — TwinStar Helios SoO)|r
+
+• |cffffd100T15 — Roiling Blood:|r [Best Overall] |cff66ccffBlood Boil|r automatically spreads |cffcc88ffBlood Plague|r and |cffcc88ffFrost Fever|r to all nearby targets — mandatory for SoO add waves (Galakras, Spoils, Garrosh).
+• |cffffd100T30 — Purgatory:|r [Mandatory Raid Tank] Fatal blows place you in |cffcc88ffShroud of Purgatory|r for 3 sec instead of killing you; healing received absorbs the fatal damage. Saves wipes on 25HC! (Use |cff66ccffAnti-Magic Zone|r only when heavy raid magic DR is assigned.)
+• |cffffd100T45 — Death's Advance:|r [Best Overall] +10% passive movement speed and active +30% speed burst while preventing slows below 100% — essential for Blood DK's low mobility. (|cff66ccffChilblains|r for kiting adds on Garrosh/Sha.)
+• |cffffd100T60 — Death Pact:|r [Best Emergency Heal] Instantly heals 50% of max HP by sacrificing your |cff66ccffRaise Dead|r ghoul on a 2-min CD. (|cff66ccffDeath Siphon|r is strong for DPS-oriented farming.)
+• |cffffd100T75 — Runic Corruption:|r [Best Smooth Rune Regen] Spending Runic Power via |cff66ccffRune Strike|r gives a 45% chance to increase rune regeneration by +100% for 3 sec — smooth, predictable Death Strike flow without overcapping.
+• |cffffd100T90 — Remorseless Winter / Gorefiend's Grasp:|r [Fight-Specific] |cff66ccffGorefiend's Grasp|r grips all adds onto the boss (mandatory on Galakras, Spoils, Sha of Pride, Garrosh); |cff66ccffRemorseless Winter|r for AoE stuns on adds.
+
+|cffffd100GLYPHS (MoP 5.4.8)|r
+• |cff00ff88Major 1:|r Glyph of Vampiric Blood (Increases healing received by an additional +15% during Vampiric Blood — removes the max HP bonus, turning it into a massive Death Strike healing amplifier!)
+• |cff00ff88Major 2:|r Glyph of Anti-Magic Shell (Causes Anti-Magic Shell to absorb all magic damage up to its cap instead of 75% — huge for soaking 25HC magic mechanics)
+• |cff00ff88Major 3:|r Glyph of Outbreak (Removes the 30-sec CD on Outbreak, costing 30 Runic Power instead — instant disease refresh anytime)
+• |cffccccccMinor:|r Glyph of Path of Frost | Glyph of Tranquil Grip | Glyph of Resilient Grip]=],
+
+[3] = [=[|cffffd100PULL OPENER & SINGLE-TARGET ROTATION (MoP 5.4.8)|r
+
+|cffffd100PRE-PULL & OPENER (BOSS TANKING)|r
+1. |cffff9933-12s Pre-Pull:|r Cast |cff66ccffArmy of the Dead|r (4-sec channel — grants massive pre-pull damage reduction while channeling and establishes snap threat).
+2. |cffff9933-1s Pre-Pull:|r Drink |cff66ccffArmor Potion|r (or Potion of Mogu Power) -> cast |cff66ccffOutbreak|r as you run in -> |cff66ccffDeath Grip|r / |cff66ccffDark Command|r if needed.
+3. |cff66ccffDeath Strike|r (immediately build your first |cffcc88ffBlood Shield|r and activate |cffcc88ffBlade Barrier|r by keeping Blood Runes on CD).
+4. |cff66ccffHeart Strike|r x2 (spend both Blood Runes -> converts them to Death Runes via |cffcc88ffReaping|r for extra Death Strikes).
+5. |cff66ccffRune Strike|r (dump Runic Power to proc |cffcc88ffRunic Corruption|r and refresh runes faster).
+
+|cffffd100ACTIVE MITIGATION & PRIORITY ROTATION|r
+• |cffffd1001. Death Strike (Core Survival):|r Always spend Frost + Unholy (or Death) Runes on |cff66ccffDeath Strike|r right after taking a heavy boss hit to maximize healing + |cffcc88ffBlood Shield|r size. Never waste Death Strike at 100% HP unless runes would cap!
+• |cffffd1002. Keep Both Diseases Active:|r Maintain |cffcc88ffBlood Plague|r and |cffcc88ffFrost Fever|r 100% of the time (|cffcc88ffScarlet Fever|r reduces boss physical damage by 10%!). Refresh via |cff66ccffOutbreak|r or |cff66ccffBlood Boil|r (with |cffcc88ffCrimson Scourge|r free procs).
+• |cffffd1003. Heart Strike (Blood Runes):|r Spend Blood Runes on |cff66ccffHeart Strike|r (cleaves up to 3 targets) so |cffcc88ffReaping|r turns them into Death Runes for your next Death Strike.
+• |cffffd1004. Rune Strike (Runic Power Dump):|r Cast |cff66ccffRune Strike|r whenever above 60 Runic Power (or whenever runes are recharging) to trigger |cffcc88ffRunic Corruption|r.
+• |cffffd1005. Soul Reaper (<35% Boss HP):|r Use |cff66ccffSoul Reaper|r on cooldown below 35% HP for huge Vengeance-scaled execute damage + +50% Haste when target dies.]=],
+
+[4] = [=[|cffffd100AOE & MULTI-TARGET TANKING (2+ TARGETS)|r
+
+• |cffffd1002-3 Targets (Cleave):|r
+   -> Apply diseases via |cff66ccffOutbreak|r -> |cff66ccffBlood Boil|r (spreads diseases automatically with |cffcc88ffRoiling Blood|r).
+   -> Drop |cff66ccffDeath and Decay|r on cooldown (especially on free |cffcc88ffCrimson Scourge|r procs!).
+   -> Use |cff66ccffHeart Strike|r on Blood Runes (hits 3 targets) and |cff66ccffDeath Strike|r on Frost/Unholy/Death Runes for continuous |cffcc88ffBlood Shield|r.
+
+• |cffffd1004+ Targets (Heavy AoE Waves — Galakras, Spoils, Garrosh):|r
+   -> Group mobs tightly with |cff66ccffGorefiend's Grasp|r -> stun with |cff66ccffRemorseless Winter|r.
+   -> Drop |cff66ccffDeath and Decay|r -> spam |cff66ccffBlood Boil|r using Blood + Death Runes (with high Vengeance, Blood Boil deals massive AoE threat and refreshes diseases!).
+   -> Keep 1 pair of Frost/Unholy Runes ready for emergency |cff66ccffDeath Strike|r heals whenever your HP drops.]=],
+
+[5] = [=[|cffffd100DEFENSIVE COOLDOWNS, PROCS & MACROS (MoP 5.4.8)|r
+
+|cffffd100DEFENSIVE COOLDOWN ROTATION|r
+• |cff66ccffBone Shield (1-min CD):|r Keep up on cooldown (20% flat damage reduction for 6 charges — pop pre-pull and every minute).
+• |cff66ccffVampiric Blood (1-min CD):|r Pair with |cff66ccffGlyph of Vampiric Blood|r (+40% healing received for 10 sec) right before big tank hits or before chaining 2x |cff66ccffDeath Strike|r.
+• |cff66ccffAnti-Magic Shell (45-sec CD):|r Pop before every magic tank buster or raid magic burst — absorbs huge damage and floods you with Runic Power!
+• |cff66ccffRune Tap (30-sec CD):|r Instant 10% max HP heal for 1 Blood Rune (or free via |cffcc88ffWill of the Necropolis|r when dropping below 30% HP!).
+• |cff66ccffIcebound Fortitude (3-min CD):|r Major 50% damage reduction + stun immunity for 12 sec — save for lethal boss phases (Garrosh Empowered Whirling, Malkorok Blood Rage).
+• |cff66ccffDancing Rune Weapon (1.5-min CD):|r +20% Parry for 12 sec + doubles disease/melee damage and threat; also generates double Blood Shield if used before Death Strike.
+• |cff66ccffRaise Dead + Death Pact (2-min CD):|r Emergency 50% max HP instant heal when |cffcc88ffPurgatory|r triggers!
+
+|cffffd100KEY PROCS TO TRACK|r
+• |cffcc88ffScent of Blood (Up to 5 Stacks):|r Auto-attacks/dodges/parries stack up to 5x (+20% Death Strike healing & +10 Runic Power per stack) — try to cast Death Strike at 4-5 stacks when safe!
+• |cffcc88ffCrimson Scourge:|r Free |cff66ccffBlood Boil|r or |cff66ccffDeath and Decay|r — always spend immediately.
+• |cffcc88ffWill of the Necropolis:|r Dropping below 30% HP grants 25% damage reduction for 8 sec and resets |cff66ccffRune Tap|r for free.
+
+|cffffd100RECOMMENDED MACROS|r
+• |cffffd1001. Emergency Ghoul + Death Pact Macro (1-Button 50% Heal):|r
+#showtooltip Death Pact
+/cast [nopet] Raise Dead
+/cast Death Pact
+
+• |cffffd1002. Vampiric Blood + Death Strike Burst Heal:|r
+#showtooltip Vampiric Blood
+/cast Vampiric Blood
+/cast Death Strike
+
+• |cffffd1003. Cursor Death and Decay:|r
+#showtooltip Death and Decay
+/cast [@cursor] Death and Decay
+
+• |cffffd1004. Mouseover Death Grip:|r
+#showtooltip Death Grip
+/cast [@mouseover,harm,nodead] Death Grip
 ]=],
-[2] = [=[|cffffd100RECOMMENDED TALENTS (MoP 5.4.8 — Tier 56 – Tier 90)|r
-• |cffffd100T56:|r |cff66ccffPlague Leech|r [25s CD — consumes diseases to activate 1 Frost + 1 Unholy Death Rune for extra Death Strikes w/ Glyph of Outbreak — #1 ST!] or |cff66ccffRoiling Blood|r [Blood Boil spreads diseases automatically — #1 AoE / frequent add waves!]
-• |cffffd100T57:|r |cff66ccffAnti-Magic Zone|r [40% raid-wide DR bubble for 3s, 2m CD — #1 raid utility!] or |cff66ccffLichborne|r (self-heal w/ Death Coil) / |cff66ccffPurgatory|r (3m CD cheat-death)
-• |cffffd100T58:|r |cff66ccffDeath's Advance|r [+10% passive speed + 30% sprint for 6s on 30s CD — #1 default!] or |cff66ccffAsphyxiate|r (30s CD 5s stun/silence)
-• |cffffd100T60:|r |cff66ccffDeath Pact|r [50% max HP instant heal at zero rune/RP cost, 2m CD — #1 default choice!]
-• |cffffd100T75:|r |cff66ccffBlood Tap|r [Manual Death Rune activation at 5 charges off-GCD — stack Blood Shield on demand before heavy boss hits!] or |cff66ccffRunic Corruption|r [Smooth passive rune regen + higher DPS]
-• |cffffd100T90:|r |cff66ccffGorefiend's Grasp|r [20-yd AoE mass-grip on 1m CD — mandatory for grouping adds in SoO!] or |cff66ccffRemorseless Winter|r (AoE stun for add waves)
 
-|cffffd100MAJOR & MINOR GLYPHS|r
-• |cff66ccffGlyph of Outbreak|r (Removes Outbreak's cooldown for 30 Runic Power — mandatory in 5.4 to chain Plague Leech into extra Death Strikes!)
-• |cff66ccffGlyph of Anti-Magic Shell|r (Increases AMS magic absorption from 75% to 100% up to 50% max HP!)
-• |cff66ccffGlyph of Regenerative Magic|r (Reduces AMS cooldown by up to 50% when AMS expires without being fully broken!)
-• |cff66ccffGlyph of Festering Blood|r / |cff66ccffGlyph of Vampiric Blood|r (Swap for high burst AoE threat or +15% healing received without HP boost)]=],
-[3] = [=[|cffffd100PRE-PULL & OPENER (MoP 5.4.8 — Double Bone Shield + Blood Shield!)|r
-1. |cff888888T-15s:|r Activate |cff66ccffBlood Presence|r + |cff66ccffHorn of Winter|r -> cast |cff66ccffBone Shield|r early (6 charges, 5m duration, 1m CD — lets you refresh it twice in combat!).
-2. |cff888888T-1s:|r Pop |cff00ff88Potion of the Mountains|r (+4,000 Armor) or |cff00ff88Potion of Mogu Power|r (+4,000 Str) -> cast |cff66ccffOutbreak|r on pull (applies Frost Fever & Blood Plague).
-3. |cff00ff88Pull Mitigation:|r Cast |cff66ccffDeath Strike|r (builds |cffcc88ffBlood Shield|r & converts Frost/Unholy runes into Death Runes via |cffcc88ffBlood Rites|r) -> spend Blood Runes on |cff66ccffHeart Strike|r -> dump Runic Power with |cff66ccffRune Strike|r (builds |cffcc88ffBlood Charges|r for Blood Tap!).
+[6] = [=[|cffffd100BIS GEAR LIST — BLOOD DEATH KNIGHT (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeFaceguard of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeBlackfuse's Blasting Cord|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderguards of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Qian-Le, Courage of Niuzao|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeEarthbreaker's Steaming Chestplate|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Wrists:|r |cffa335eeArcsmasher Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Hands:|r |cffa335eeHandguards of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeAshen Wall Girdle|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLegguards of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Klaxxi)|r
+• |cffffd100Feet:|r |cffa335eeMalkorok's Giant Stompers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeGalakrond Control Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sun Tenderheart)|r
+• |cffffd100Trinket 2:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Weapon:|r |cffa335eeGar'tok, Strength of the Faithful|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
 
-|cffffd100SINGLE-TARGET TANKING & ACTIVE MITIGATION PRIORITY|r
-|cffffd1001.|r Maintain |cffcc88ffFrost Fever|r & |cffcc88ffBlood Plague|r at 100% uptime: refresh with |cff66ccffBlood Boil|r (|cffcc88ffScarlet Fever|r refreshes diseases & applies -10% physical damage |cffcc88ffWeakened Blows|r!), or recast |cff66ccffOutbreak|r.
-|cffffd1002.|r Cast |cff66ccffDeath Strike|r using Frost/Unholy/Death runes: time it right AFTER taking a heavy hit (heals 20% of damage taken in the last 5s, boosted up to +100% by 5x |cffcc88ffScent of Blood|r!) OR chain multiple Death Strikes before a tank-swap / lethal hit to stack |cffcc88ffBlood Shield|r (up to 100% of max HP!).
-|cffffd1003.|r Cast |cff66ccffPlague Leech|r on cooldown when both Frost & Unholy runes are depleted -> immediately reapply diseases with glyphed |cff66ccffOutbreak|r (30 RP, 0s CD!) for extra Death Strikes.
-|cffffd1004.|r Spend Blood Runes on |cff66ccffSoul Reaper|r on cooldown below 35% HP, or |cff66ccffHeart Strike|r above 35% HP (NEVER spend Death Runes on Heart Strike!).
-|cffffd1005.|r Dump Runic Power with |cff66ccffRune Strike|r -> spend |cffcc88ffCrimson Scourge|r procs on |cff66ccffDeath and Decay|r (if target stays inside) or |cff66ccffBlood Boil|r -> filler |cff66ccffHorn of Winter|r.]=],
-[4] = [=[|cffffd100MULTI-TARGET & AOE TANKING (2–3 vs. 4+ Targets!)|r
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
 
-|cffffd1001.|r |cff00ff88Group & Spread Diseases:|r Use |cff66ccffGorefiend's Grasp|r to pull scattered adds onto you -> spread diseases across all targets with |cff66ccffBlood Boil|r (|cffcc88ffRoiling Blood|r) or |cff66ccffUnholy Blight|r.
-|cffffd1002.|r |cff00ff882–3 Targets (Cleave):|r Spend Blood Runes on |cff66ccffHeart Strike|r (cleaves up to 3 targets), drop |cff66ccffDeath and Decay|r on cooldown, and keep |cffcc88ffBlood Shield|r active with |cff66ccffDeath Strike|r.
-|cffffd1003.|r |cff00ff884+ Targets (Heavy AoE):|r Switch Blood & Death Runes to |cff66ccffBlood Boil|r (scales heavily with Vengeance!) + |cff66ccffDeath and Decay|r on cooldown -> prioritize free |cffcc88ffCrimson Scourge|r procs on |cff66ccffDeath and Decay|r first, then |cff66ccffBlood Boil|r -> dump Runic Power with |cff66ccffRune Strike|r.]=],
-[5] = [=[|cffffd100SURVIVAL COOLDOWNS, BLOOD TAP & RAID UTILITY|r
-• |cffffd100Proactive Mitigation CDs:|r |cff66ccffIcebound Fortitude|r (-50% all damage for 12s, 3m CD), |cff66ccffBone Shield|r (-20% all damage for 6 hits, 1m CD), |cff66ccffDancing Rune Weapon|r (+20% Parry for 12s, free in 5.4!), and |cff66ccffAnti-Magic Shell|r (absorbs 100% magic damage w/ Glyph up to 50% max HP + blocks magic debuffs!).
-• |cffffd100Reactive & Healing CDs:|r |cff66ccffVampiric Blood|r (+40% healing received w/ Glyph for 10s, 1m CD — pair with Death Strike!), |cff66ccffRune Tap|r (10% HP heal; |cffcc88ffWill of the Necropolis|r resets its CD, makes it free & grants -25% DR for 8s when dropping below 30% HP!), and |cff66ccffDeath Pact|r (50% max HP instant heal via Ghoul sacrifice, 2m CD).
-• |cffffd100Blood Tap & Empower Rune Weapon:|r Pool |cffcc88ffBlood Charges|r (up to 12; never overcap) and press |cff66ccffBlood Tap|r (5 charges = 1 Death Rune off-GCD) + |cff66ccffEmpower Rune Weapon|r (5m CD) whenever you need emergency back-to-back |cff66ccffDeath Strikes|r!
-• |cffffd100Raid Utility & Control:|r |cff66ccffAnti-Magic Zone|r (40% raid-wide DR bubble), |cff66ccffRaise Ally|r (instant combat res), |cff66ccffGorefiend's Grasp|r, |cff66ccffDeath Grip|r, |cff66ccffDark Command|r, |cff66ccffMind Freeze|r, and |cff66ccffDark Simulacrum|r.
-|cffffd100RECOMMENDED BLOOD DK MACROS|r
+   |cff66ccff»|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588]|r — best all-around defensive trinket.
+   |cff66ccff»|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588]|r — best cooldown reduction trinket.
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582]|r — viable alternative for more DPS.
 
-• |cffffd1001. Blood Tap Off-GCD Rune:|r
-|cff66ccff#showtooltip Blood Tap|r
-|cff66ccff/cast Blood Tap|r
-|cffccccccSpends 10 Blood Charges off-GCD for an instant Death Strike rune.|r
+• |cffffd100Weapons:|r
 
-• |cffffd1002. One-Button Death Pact Heal:|r
-|cff66ccff#showtooltip Death Pact|r
-|cff66ccff/cast Raise Dead|r
-|cff66ccff/cast Death Pact|r
-|cffccccccSummons your Ghoul and sacrifices it for an instant 50% HP emergency heal.|r
+   |cff66ccff»|r |cffa335eeGar'tok, Strength of the Faithful|r |cffff8000[572 -> 588]|r — best overall 2H weapon.
+   |cff66ccff»|r |cffa335eeBritomart's Jagged Pike|r |cffff8000[566 -> 582]|r — best co-BIS 2H weapon.
+   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[566 -> 582]|r — strong alternative if Expertise is already capped.
 
-• |cffffd1003. Cancel Hand of Protection:|r
-|cff66ccff/cancelaura Hand of Protection|r
-|cffccccccRemoves Hand of Protection immediately so the boss never drops threat onto the raid.|r
+• |cffffd100Tier Sets & Off-Pieces:|r Drop Tier 15 immediately for higher ilvl; aim for 4-piece Tier 16 with these off-sets:
 
-• |cffffd1004. Mouseover Raise Ally (Battle Rez):|r
-|cff66ccff#showtooltip Raise Ally|r
-|cff66ccff/cast [@mouseover,help][@target] Raise Ally|r
-|cffccccccBattle-rezzes a dead raid member on mouseover without losing boss aggro or target.|r
+   |cff66ccff»|r |cffa335eeEarthbreaker's Steaming Chestplate|r |cffff8000[572 -> 588]|r — off-set for Avoidance setup.
+   |cff66ccff»|r |cffa335eeLegplates of Unthinking Strife|r |cffff8000[566 -> 582]|r — off-set for Mastery build.
+   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588]|r — alternative off-set for Mastery build.
 
-• |cffffd1005. Stopcasting Mind Freeze:|r
-|cff66ccff#showtooltip Mind Freeze|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,exists][@target] Mind Freeze|r
-|cffccccccInterrupts your focus target if set, otherwise your current target.|r
-]=],
-[6] = [=[|cffffd100BIS GEAR LIST — BLOOD DEATH KNIGHT (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeFaceguard of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeShoulderguards of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Qian-Ying, Fortitude of Niuzao|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeChestguard of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBubble-Burst Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Hands:|r |cffa335eeHandguards of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeAshen Wall Girdle|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeMalkorok's Giant Stompers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Trinket 2:|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Two-Hand Weapon:|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+|cffffd1002. WEAPON CHOICE|r
+• Only Two-Handed Axes, Two-Handed Swords, or Two-Handed Maces with Strength as primary stat are viable.]=],
+}
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Plate T16 causes Dancing Rune Weapon to grant free Death & Blood Runes and amplifies Death Strike; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with massive Mastery + Riposte Crit + 2 Red Sockets!
-   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100DPS / Farm Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r — Swap on 10HC & farm fights once survival is safe for huge Vengeance AoE cleave.
-   |cff66ccff»|r |cffff8000Gong-Lu, Strength of Xuen|r  |cffff8000[600 -> 616 4/4 Legendary]|r
-• |cffffd100Vengeance DPS Trinket:|r |cffa335eeThok's Tail Tip|r — Replaces Rook's Unlucky Talisman on physical/farm bosses to boost both Blood Shield Mastery and Riposte Crit damage.
-   |cff66ccff»|r |cffa335eeThok's Tail Tip|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 2H Sword (Human Exp):|r |cffa335eeGreatsword of Pride's Fall|r — Equal 588 2H weapon with native Hit + Mastery for Human Expertise racial.
-   |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Decapitator|r — Best pre-588 2H Axe with 2 Red Sockets for extra Mastery/Parry.
-   |cff66ccff»|r |cffe6cc80Hellscream's Decapitator|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["DEATHKNIGHT_Frost"] = {
+TG.TwinStarGuides["DEATHKNIGHT_Frost"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff00ff88Dual-Wield Masterfrost (#1 SoO Overall):|r
@@ -754,7 +778,7 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 
 |cffffd100BIS PROFESSIONS & RACIALS|r
 • |cff66ccffTop Professions:|r |cffffd100Engineering|r (Synapse Springs +1,920 Str every 1m — aligns with Pillar of Frost!) + |cffffd100Blacksmithing|r (+2 sockets = +640 Mastery/Haste)
-• |cff66ccffBest Racials:|r Horde: |cff00ff88Orc|r (Blood Fury +4,514 AP + +1% Axe Expertise w/ Haromm's Frozen Crescent — #1 Frost DPS!) / |cff00ff88Troll|r (Berserking +20% Haste) | Alliance: |cff00ff88Human|r (+1% Sword/Mace Exp w/ Xifeng) / |cff00ff88Worgen|r (+1% Crit)]=],
+• |cff66ccffBest Racials:|r Horde: |cff00ff88Orc|r (Blood Fury +4,514 AP + +1% Axe Expertise w/ Malkorok's Skullcleaver — #1 Frost DPS!) / |cff00ff88Troll|r (Berserking +20% Haste) | Alliance: |cff00ff88Human|r (+1% Sword/Mace Exp w/ Xifeng) / |cff00ff88Worgen|r (+1% Crit)]=],
 [2] = [=[|cffffd100RECOMMENDED TALENTS (MoP 5.4.8 — Tier 56 – Tier 90)|r
 • |cffffd100T56:|r |cff66ccffPlague Leech|r [25s CD — consume diseases right before Blood Plague expires for free Death Runes — #1 DPS!] or |cff66ccffUnholy Blight|r [90s CD instant AoE disease spread — avoid Roiling Blood since Frost never casts Blood Boil!]
 • |cffffd100T57:|r |cff66ccffAnti-Magic Zone|r [40% raid-wide DR bubble for 3s, 2m CD — #1 raid utility!] or |cff66ccffLichborne|r (Fear break + emergency self-heal) / |cff66ccffPurgatory|r (3m CD cheat-death)
@@ -818,37 +842,46 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 |cff66ccff/stopcasting|r
 |cff66ccff/cast [@focus,exists][@target] Mind Freeze|r
 |cffccccccInterrupts your focus target if set, otherwise your current target.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — FROST DEATH KNIGHT (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eePauldrons of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeBreastplate of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Blind Hatred|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeGauntlets of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeGreaves of Sublime Superiority|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeSignet of Bloodied Fury|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Trinket 1:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Main-Hand (DW):|r |cffa335eeHaromm's Frozen Crescent|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Off-Hand (DW):|r |cffa335eeXifeng, Longblade of the Titanic Guardian|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
+[6] = [=[|cffffd100BIS GEAR LIST — FROST DEATH KNIGHT (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelmet of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Shoulders:|r |cffa335eePauldrons of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeBreastplate of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Blind Hatred|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeHandguards of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeAshen Wall Girdle|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Feet:|r |cffa335eeTreads of Unchained Hate|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeDevilfang Band|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Trinket 1:|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Trinket 2:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Main Hand:|r |cffa335eeMalkorok's Skullcleaver|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Off-Hand:|r |cffa335eeMalkorok's Skullcleaver|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battleplate T16 grants +100% Howling Blast damage & empowers Frost Strike after Pillar of Frost; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with massive Mastery + 2 Red Sockets!
-   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Human 1H Mace (Expertise Racial):|r |cffa335eeSiegecrafter's Forge Hammer|r — Pair with Xifeng on Human to get +1% Expertise in both hands (Orcs prefer 2x Haromm's Frozen Crescent for +1% Axe Expertise).
-   |cff66ccff»|r |cffa335eeSiegecrafter's Forge Hammer|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd1002H Obliterate Frost Build:|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r — Top 588 2H weapon if playing Haste > Crit 2H Obliterate on pure single-target fights.
-   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Short Burst / Cleave Trinket:|r |cffa335eeSkeer's Bloodsoaked Talisman|r — Strong alternative if Thok's Tail Tip hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeSkeer's Bloodsoaked Talisman|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 DW Heirlooms:|r 2x |cffe6cc80Hellscream's Doomblade|r — Best pre-588 DW weapons (4 Red Sockets = +1,280 Mastery!).
-   |cff66ccff»|r |cffe6cc80Hellscream's Doomblade|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["DEATHKNIGHT_Unholy"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582]|r — #1 overall DPS trinket.
+   |cff66ccff»|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588]|r — close #2; strong DPS + faster personal CDs.
+   |cff66ccff»|r |cffa335eeSkeer's Bloodsoaked Talisman|r |cffff8000[566 -> 582]|r — viable alternative if top two haven't dropped.
+   |cff66ccff»|r |cffa335eeFusion-Fire Core|r |cffff8000[572 -> 588]|r — best for heavy cleave (Spoils, Galakras), weak on single-target.
+
+• |cffffd100Weapons (Item Level First):|r
+
+   |cff66ccff»|r |cffa335eeMalkorok's Skullcleaver|r |cffff8000[572 -> 588]|r — top 1H with Mastery (x2 for Dual-Wield).
+   |cff66ccff»|r |cffa335eeHellscream's Doomblade|r |cffff8000[574 -> 590]|r — top 1H Heirloom (x2 for Dual-Wield).
+   |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r |cffff8000[572 -> 588]|r — top 2H with Critical Strike.
+   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[566 -> 582]|r — strong 2H alternative.
+   |cff66ccff»|r |cffa335eeHellscream's Decapitator|r |cffff8000[574 -> 590]|r — top 2H Heirloom.
+
+• |cffffd100Tier Sets & Off-Piece:|r Drop Tier 15 immediately for higher ilvl; both Tier 16 bonuses (~2% DPS each) are high priority with WF Legs off-set:
+
+   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588]|r — ideal Tier 16 off-set piece.]=],
+}
+
+TG.TwinStarGuides["DEATHKNIGHT_Unholy"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cffff4444Strength|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffccccccCritical Strike|r > |cffcc88ffMastery (Dreadblade)|r > |cffff9933Haste|r
@@ -925,34 +958,46 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 |cff66ccff#showtooltip Mind Freeze|r
 |cff66ccff/cast [@focus,exists][@target] Mind Freeze|r
 |cffccccccInterrupts your focus target or current target off-GCD.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — UNHOLY DEATH KNIGHT (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eePauldrons of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeBreastplate of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Blind Hatred|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeGauntlets of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeGreaves of Sublime Superiority|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeSignet of Bloodied Fury|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Trinket 1:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Two-Hand Weapon:|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — UNHOLY DEATH KNIGHT (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelmet of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Shoulders:|r |cffa335eeDarkfallen Shoulderplates|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Protectors)|r
+• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeBreastplate of Shamanic Mirrors|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Blind Hatred|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeHandguards of Cyclopean Dread|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Feet:|r |cffa335eeWolf-Rider Spurs|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeSorrowpath Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Trinket 2:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Weapon:|r |cffa335eeGreatsword of Pride's Fall|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battleplate T16 grants +1,500 Strength whenever your Ghoul gains Shadow Infusion & empowers Death Coil; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with Expertise + Mastery + 2 Red Sockets!
-   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Human 2H Sword (Expertise Racial):|r |cffa335eeGreatsword of Pride's Fall|r — Equal 588 2H weapon and #1 choice for Human Alliance Unholy (+1% Sword Expertise).
-   |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Short Burst / Cleave Trinket:|r |cffa335eeSkeer's Bloodsoaked Talisman|r — Huge ramping Crit proc if Thok's Tail Tip hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeSkeer's Bloodsoaked Talisman|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 2H Heirloom:|r |cffe6cc80Hellscream's Decapitator|r — Best pre-588 2H Axe with 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Decapitator|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["DRUID_Balance"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582]|r — #1 overall DPS trinket.
+   |cff66ccff»|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588]|r — close #2; strong DPS + faster personal CDs.
+   |cff66ccff»|r |cffa335eeSkeer's Bloodsoaked Talisman|r |cffff8000[566 -> 582]|r — viable alternative if top two haven't dropped.
+   |cff66ccff»|r |cffa335eeFusion-Fire Core|r |cffff8000[572 -> 588]|r — best for heavy cleave (Spoils, Galakras), weak on single-target.
+
+• |cffffd100Weapons (Item Level First — Stat Weights Very Close):|r
+
+   |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r |cffff8000[572 -> 588]|r — top 2H Warforged sword.
+   |cff66ccff»|r |cffa335eeGar'tok, Strength of the Faithful|r |cffff8000[572 -> 588]|r — top 2H Warforged mace.
+   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[566 -> 582]|r — top 2H axe.
+   |cff66ccff»|r |cffa335eeHellscream's Decapitator|r |cffff8000[574 -> 590]|r — top 2H Heirloom.
+
+• |cffffd100Tier 16 Set Bonuses & Off-Pieces:|r Bonuses are weak (<1% DPS), so eventually drop 4-piece for 2-piece + these Warforged off-sets:
+
+   |cff66ccff»|r |cffa335eeDarkfallen Shoulderplates|r |cffff8000[572 -> 588]|r — ideal Warforged Shoulders off-set.
+   |cff66ccff»|r |cffa335eeBreastplate of Shamanic Mirrors|r |cffff8000[572 -> 588]|r — ideal Warforged Chest off-set.
+   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588]|r — ideal Warforged Legs off-set.]=],
+}
+
+TG.TwinStarGuides["DRUID_Balance"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit / Spirit (15.00% / 5,100)|r > |cffccccccCritical Strike|r > |cffff9933Haste (to Breakpoint)|r > |cffcc88ffMastery (Total Eclipse)|r > |cffff9933Haste|r
@@ -1036,37 +1081,45 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 |cff66ccff/cast [@mouseover,help,nodead][@player] Innervate|r
 |cffccccccCasts Innervate on a healer on mouseover (or yourself if no friendly mouseover).|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — BALANCE DRUID (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelm of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRobes of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Purified Spirit|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Hands:|r |cffa335eeKlaxxi Grips of Rejuvenation|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Waist:|r |cffa335eeSeal of Karmic Return|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Legs:|r |cffa335eeLegwraps of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eeBoots of Perilous Infusion|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — BALANCE DRUID (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeCover of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderwraps of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeVestment of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Averted Fatality|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDragonmaw Emergency Strap|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Legs:|r |cffa335eeShado-Pan Reliquary Kilt|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Spoils)|r
+• |cffffd100Feet:|r |cffa335eeBoots of Broken Reliance|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Ring 2:|r |cffa335eeSignet of the Dinomancers|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Warmace|r |cffff8000[574 -> 590 4/4 Heir]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eePurehearted Cricket Cage|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Protectors)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Regalia T16 triggers bonus Starfire/Wrath damage & faster Eclipse cycling; |cffa335eeKlaxxi Grips of Rejuvenation|r replaces T16 Hands with massive Crit + Haste + 2 Sockets (Spirit converts 1:1 to Hit via Balance of Power!).
-   |cff66ccff»|r |cffa335eeKlaxxi Grips of Rejuvenation|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Multi-Dot Snapshotting Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on Council / multi-target fights to snapshot mega-buffed Moonfire & Sunfire at 10 stacks.
-   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["DRUID_Feral"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — mandatory #1 main trinket in Tier 16.
+   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588]|r — top secondary trinket (no stats, easy swap without reforging).
+   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582]|r — equal to Kardris at same ilvl; snapshot Moonfire/Sunfire at 10 stacks.
+   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r |cffff8000[572 -> 588]|r — strong secondary for cleave/AoE fights (no stats, easy swap).
+
+• |cffffd100Weapons:|r
+
+   |cff66ccff»|r |cffa335eeHellscream's Warmace|r |cffff8000[574 -> 590]|r — top 1H Heirloom weapon.
+   |cff66ccff»|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588]|r — top 1H Warforged mace.
+   |cff66ccff»|r |cffa335eePurehearted Cricket Cage|r |cffff8000[572 -> 588]|r — top Warforged Off-Hand.
+   |cff66ccff»|r |cffa335eeGaze of Arrogance|r |cffff8000[572 -> 588]|r — top 2H Staff option.
+
+• |cffffd100Tier Sets & Off-Piece:|r Break Tier 15 4-piece as soon as you get 2-piece Tier 16; drop Tier 15 2-piece once you get 4-piece Tier 16 with off-set:
+
+   |cff66ccff»|r |cffa335eeShado-Pan Reliquary Kilt|r |cffff8000[566 -> 582]|r — ideal Tier 16 off-set piece.]=],
+}
+
+TG.TwinStarGuides["DRUID_Feral"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff00ff96Agility|r > |cffcc88ffMastery (Razor Claws)|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffccccccCritical Strike|r > |cffff9933Haste|r
@@ -1143,34 +1196,45 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 |cff66ccff#showtooltip Skull Bash|r
 |cff66ccff/cast [@focus,exists][@target] Skull Bash|r
 |cffccccccInterrupts your focus target if set, otherwise your current target.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — FERAL DRUID (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadpiece of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBomber's Blackened Wristwatch|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGrips of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eePandaren Roofsprinters|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Two-Hand Weapon:|r |cffa335eeHalberd of Inner Shadows|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
+[6] = [=[|cffffd100BIS GEAR LIST — FERAL DRUID (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadpiece of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeRaiment of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeLaser Burn Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGrips of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Feet:|r |cffa335eeUnrepentant Heels|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeRune of Re-Origination|r |cffff8000[541 -> 549 2/2 HC]|r |cffaaaaaa(Lei Shen)|r
+• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Weapon:|r |cffa335eeHalberd of Inner Shadows|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battlegear T16 causes Tiger's Fury to grant +3 Combo Points on your next 3 Shreds/Rakes/Mangles; |cffa335eeRiou's Vigilant Leggings|r replaces T16 Legs with massive Mastery + Crit + 3 Sockets!
-   |cff66ccff»|r |cffa335eeRiou's Vigilant Leggings|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Rune of Re-Origination (ToT HC TF):|r |cffa335eeRune of Re-Origination|r — Situational single-target bleed snapshotting alternative if you balance Crit, Haste & Mastery equally (588 Haromm's + AoC is more reliable overall).
-   |cff66ccff»|r |cffa335eeRune of Re-Origination|r  |cffff8000[541 -> 557 4/4 HC TF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeKor'kron Spire of Supremacy|r — Equal 588 Agility Staff with Mastery + Crit if Halberd hasn't dropped.
-   |cff66ccff»|r |cffa335eeKor'kron Spire of Supremacy|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Pig Sticker|r — Best pre-588 2H Polearm with 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Pig Sticker|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["DRUID_Guardian"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeRune of Re-Origination|r |cffff8000[541 -> 549]|r — #1 single-target trinket (only if Heroic 543+).
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #1 Siege of Orgrimmar trinket.
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[572 -> 588]|r — replaces Rune if you don't have Heroic Rune.
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588]|r — pulls ahead on multi-target; boosts 4pc set value.
+   |cff66ccff»|r |cffa335eeSigil of Rampage|r |cffff8000[572 -> 588]|r — strong multi-target / cleave trinket.
+
+• |cffffd100Weapons (Item Level First):|r
+
+   |cff66ccff»|r |cffa335eeHalberd of Inner Shadows|r |cffff8000[572 -> 588]|r — top Warforged Polearm.
+   |cff66ccff»|r |cffa335eeTrident of Corrupted Waters|r |cffff8000[572 -> 588]|r — top Warforged Polearm (Immerseus).
+   |cff66ccff»|r |cffa335eeKor'kron Spire of Supremacy|r |cffff8000[572 -> 588]|r — top Warforged Staff.
+   |cff66ccff»|r |cffa335eeHellscream's Pig Sticker|r |cffff8000[574 -> 590]|r — top Heirloom Polearm.
+
+• |cffffd100Tier Sets & Off-Piece:|r Go with highest total ilvl (T16 2pc ~ T15 4pc). With Assurance of Consequence, keep 4pc T15 unless 2pc/2pc gives +1–2 avg ilvl:
+
+   |cff66ccff»|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588]|r — ideal Warforged Tier 16 off-set piece.]=],
+}
+
+TG.TwinStarGuides["DRUID_Guardian"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffStamina (to Comfort)|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (15.00% / 5,100)|r > |cffff9933Critical Strike|r > |cffccccccHaste|r > |cff00ff96Agility|r > |cffcc88ffMastery / Dodge|r
@@ -1251,33 +1315,40 @@ TG.TwinStarGuides["DEATHKNIGHT_Blood"] = {
 |cff66ccff#showtooltip Skull Bash|r
 |cff66ccff/cast [@focus,exists][@target] Skull Bash|r
 |cffccccccOff-GCD interrupt on your focus target or current target.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — GUARDIAN DRUID (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadpiece of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Qian-Le, Courage of Niuzao|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBomber's Blackened Wristwatch|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGrips of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eePandaren Roofsprinters|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Trinket 2:|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Two-Hand Weapon:|r |cffa335eeHalberd of Inner Shadows|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
+[6] = [=[|cffffd100BIS GEAR LIST — GUARDIAN DRUID (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadguard of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderguards of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Qian-Le, Courage of Niuzao|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeLaser Burn Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeSiid's Silent Stranglers|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(SoO Trash)|r
+• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeBreeches of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeUnrepentant Heels|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Weapon:|r |cffa335eeTrident of Corrupted Waters|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 turns Frenzied Regeneration into a huge HoT after Savage Defense; |cffa335eeRiou's Vigilant Leggings|r replaces T16 Legs with massive Mastery + Crit + 3 Sockets.
-   |cff66ccff»|r |cffa335eeRiou's Vigilant Leggings|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100DPS / 10HC Farm Cloak & Trinkets:|r |cffff8000Fen-Yu, Fury of Xuen|r + |cffa335eeAssurance of Consequence|r (lowers Barkskin & Survival Instincts CD!) + |cffa335eeHaromm's Talisman|r for huge Vengeance DPS.
-   |cff66ccff»|r |cffff8000Fen-Yu, Fury of Xuen|r  |cffff8000[600 -> 616 4/4 Legendary]|r
-   |cff66ccff»|r |cffa335eeAssurance of Consequence|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeHaromm's Talisman|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Pig Sticker|r — Best pre-588 2H Polearm with 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Pig Sticker|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588]|r — always take as your #1 first trinket.
+   |cff66ccff»|r |cffa335eeTalisman of Bloodlust|r |cffff8000[541 -> 549]|r — best 2nd trinket for maximum Rage generation.
+   |cff66ccff»|r |cffa335eeSigil of Rampage|r |cffff8000[566 -> 582]|r — best 2nd trinket for DPS (cleave/AoE).
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — best 2nd trinket for single-target DPS.
+   |cff66ccff»|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588]|r — 2nd trinket option for survivability (AoE DR).
+   |cff66ccff»|r |cffa335eeCurse of Hubris|r |cffff8000[566 -> 582]|r — 2nd trinket option for survivability.
+
+• |cffffd100Best Weapon:|r
+
+   |cff66ccff»|r |cffa335eeTrident of Corrupted Waters|r |cffff8000[572 -> 588]|r — #1 BiS Polearm (Immerseus).
+
+• |cffffd100Tier Sets & Off-Piece:|r Break Tier 15 immediately. Aim for 5pc T16 on Normal; on Heroic use 4pc T16 + upgraded trash Hands:
+
+   |cff66ccff»|r |cffa335eeSiid's Silent Stranglers|r |cffff8000[566 -> 582]|r — Heroic off-set Hands (Siege of Orgrimmar trash).]=],
 }
 
 TG.TwinStarGuides["DRUID_Restoration"] = {
@@ -1368,36 +1439,31 @@ TG.TwinStarGuides["DRUID_Restoration"] = {
 |cff66ccff#showtooltip Rebirth|r
 |cff66ccff/cast [@mouseover,help,dead][@target,dead] Rebirth|r
 |cffccccccInstant mouseover combat rez (use the same template for Innervate).|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — RESTORATION DRUID (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelm of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRobes of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Purified Spirit|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Hands:|r |cffa335eeKlaxxi Grips of Rejuvenation|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Waist:|r |cffa335eeSeal of Karmic Return|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Legs:|r |cffa335eeLegwraps of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eeBoots of Perilous Infusion|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Acid-Grooved Tooth|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — RESTORATION DRUID (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelm of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Shoulders:|r |cffa335eeMantle of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeRobes of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Purified Spirit|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeHandwraps of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeSeal of Karmic Return|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of the Shattered Vale|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeSalt Water Sandals|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Ring 2:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 2:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Warmace|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes Rejuvenation have a chance to trigger a free Sage Mender Healing Touch; |cffa335eeKlaxxi Grips of Rejuvenation|r replaces T16 Hands to reach the 13,163 Haste breakpoint effortlessly.
-   |cff66ccff»|r |cffa335eeKlaxxi Grips of Rejuvenation|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth if you need massive Spirit regeneration on long 25HC progression fights.
-   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 Healer 2H Staff with native Spirit + Mastery (or |cffa335eeGaze of Arrogance|r for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582]|r — #1 BiS healing trinket; replace T15 trinkets ASAP even with Normal before HC (Sha of Pride).
+   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582]|r — #2 BiS healing trinket (Siegecrafter).
+
+• |cffffd100Set Bonuses & Gearing:|r Tier 16 2-piece bonus is a must-have ASAP. Aim for Tier 16 4-piece bonus if raiding 25-man (otherwise ignore it). Always prioritise Tier pieces over higher ilvl non-set items.]=],
 }
 
 TG.TwinStarGuides["HUNTER_BeastMastery"] = {
@@ -1475,35 +1541,36 @@ TG.TwinStarGuides["HUNTER_BeastMastery"] = {
 • |cffffd1003. Cancel Deterrence:|r
 |cff66ccff/cancelaura Deterrence|r
 |cffccccccSeparate keybind to cancel Deterrence immediately after soaking a mechanic.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — BEASTMASTERY HUNTER (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadguard of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeHandguards of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeCannoneer's Multipocket Gunbelt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Feet:|r |cffa335eeRavager's Pathwalkers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Ranged Weapon:|r |cffa335eeDagryn's Discarded Longbow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
+[6] = [=[|cffffd100BIS GEAR LIST — BEAST MASTERY HUNTER (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadguard of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeChitin-Link Chain Belt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Legs:|r |cffa335eeRavager's Flexing Pantaloons|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Feet:|r |cffa335eeTreads of Unchained Venom|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Thok)|r
+• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 1:|r |cffa335eeTicking Ebon Detonator|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Trinket 2:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Ranged:|r |cffa335eeHisek's Reserve Longbow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Paragons)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes Cobra Shot & Arcane Shot empower your pet with huge stacking damage during Bestial Wrath; |cffa335eeLeggings of Unabashed Anger|r replaces T16 Legs with pure Crit + Mastery + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLeggings of Unabashed Anger|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Bow (Paragons):|r |cffa335eeHisek's Reserve Longbow|r — Equal 588 WF Bow (Trolls gain +1% Crit with Bows).
-   |cff66ccff»|r |cffa335eeHisek's Reserve Longbow|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Crossbow (Protectors):|r |cffa335eeDeath Lotus Crossbow|r — Equal 588 WF Crossbow (strong for Dwarf Gun/Crossbow racial).
-   |cff66ccff»|r |cffa335eeDeath Lotus Crossbow|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Burst / Movement Trinket:|r |cffa335eeTicking Ebon Detonator|r — Ramping Agility proc if Haromm's Talisman hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Warbow|r — Best pre-588 Bow with Crit/Mastery + 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Warbow|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[572 -> 588]|r — #1 BiS Agility trinket (Siegecrafter Blackfuse).
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588]|r — #2 BiS cooldown-reduction trinket (Sha of Pride).
+
+• |cffffd100Best Weapon:|r
+
+   |cff66ccff»|r |cffa335eeHisek's Reserve Longbow|r |cffff8000[572 -> 588]|r — #1 BiS Ranged weapon (Paragons of the Klaxxi).
+
+• |cffffd100Tier Sets & Off-Piece:|r Drop Tier 15 as soon as you get Tier 16 (especially 4pc T16). Prioritise Tier pieces over higher ilvl non-set pieces:
+
+   |cff66ccff»|r |cffa335eeRavager's Flexing Pantaloons|r |cffff8000[572 -> 588]|r — ideal Warforged Tier 16 off-set piece.]=],
 }
 
 TG.TwinStarGuides["HUNTER_Marksmanship"] = {
@@ -1585,143 +1652,172 @@ TG.TwinStarGuides["HUNTER_Marksmanship"] = {
 |cff66ccff/cast Mend Pet|r
 |cffccccccSends your pet onto your target while healing it.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — MARKSMANSHIP HUNTER (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadguard of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeHandguards of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeCannoneer's Multipocket Gunbelt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Feet:|r |cffa335eeRavager's Pathwalkers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Ranged Weapon:|r |cffa335eeDagryn's Discarded Longbow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
+[6] = [=[|cffffd100BIS GEAR LIST — MARKSMANSHIP HUNTER (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadguard of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeCannoneer's Multipocket Gunbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha)|r
+• |cffffd100Feet:|r |cffa335eeMinelayer's Padded Boots|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Trinket 2:|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Weapon:|r |cffa335eeHisek's Reserve Longbow|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes Aimed Shot & Arcane Shot reduce Rapid Fire CD by 4s per cast; |cffa335eeLeggings of Unabashed Anger|r replaces T16 Legs with pure Crit + Mastery + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLeggings of Unabashed Anger|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Bow (Paragons):|r |cffa335eeHisek's Reserve Longbow|r — Equal 588 WF Bow (Trolls gain +1% Crit with Bows).
-   |cff66ccff»|r |cffa335eeHisek's Reserve Longbow|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Crossbow (Protectors):|r |cffa335eeDeath Lotus Crossbow|r — Equal 588 WF Crossbow (strong for Dwarf Gun/Crossbow racial).
-   |cff66ccff»|r |cffa335eeDeath Lotus Crossbow|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Burst / Movement Trinket:|r |cffa335eeTicking Ebon Detonator|r — Ramping Agility proc if Haromm's Talisman hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Warbow|r — Best pre-588 Bow with Crit/Mastery + 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Warbow|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #1 BiS Multistrike trinket (Dark Shamans).
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582]|r — #2 BiS cooldown-reduction trinket (Sha of Pride).
+
+• |cffffd100Best Weapon:|r
+
+   |cff66ccff»|r |cffa335eeHisek's Reserve Longbow|r |cffff8000[566 -> 582]|r — #1 BiS Ranged weapon (Paragons of the Klaxxi).
+
+• |cffffd100Tier Sets & Off-Piece:|r Drop Tier 15 as soon as you get Tier 16 (especially 4pc T16). Prioritise Tier pieces over higher ilvl non-set pieces:
+
+   |cff66ccff»|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588]|r — ideal Warforged Tier 16 off-set piece.]=],
 }
 
 TG.TwinStarGuides["HUNTER_Survival"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
-|cff00ff96Agility|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffff9933Critical Strike|r > |cffff9933Haste|r > |cffcc88ffMastery (Essence of the Viper)|r
-• |cff66ccffWhy Crit > Haste > Mastery in 5.4.8?|r Ranged attacks in MoP ARE dodgeable (so 7.50% Expertise is mandatory!). Critical Strike maximizes |cff66ccffExplosive Shot|r, |cff66ccffBlack Arrow|r, |cff66ccffKill Shot|r, and |cff66ccffSerpent Sting|r damage, while Haste accelerates Cobra Shot Focus regen and Black Arrow / Serpent Sting ticks!
-• |cff00ff88Reforging Rule (MoP 5.4.8):|r Reforge Mastery into Hit (7.50% / 2,550 rating; 2,210 Draenei) and Expertise (7.50% / 2,550 rating; 2,210 Troll with Bow / Dwarf with Gun), then dump everything into Critical Strike -> Haste.
+|cff00ff96Agility|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffccccccCritical Strike|r > |cffff9933Haste|r > |cffcc88ffMastery (Essence of the Viper)|r
+• |cff66ccffWhy Critical Strike #1 Secondary Stat?|r Survival has high natural weapon/nature scaling, and Critical Strikes amplify |cff66ccffExplosive Shot|r, |cff66ccffBlack Arrow|r, and |cff66ccffArcane Shot|r directly alongside |cffa335eeHaromm's Talisman|r multistrikes and |cffcc88ffThrill of the Hunt|r Focus-free casts!
+• |cff66ccffHaste vs Mastery (5.4.8):|r Haste increases Focus regeneration, auto-shot speed, and |cff66ccffStampede|r / |cff66ccffDire Beast|r pet attacks, outperforming Mastery on single-target while Mastery remains very close on heavy Serpent Spread AoE.
+• |cff00ff88Reforging Rule (MoP 5.4.8):|r Reforge Mastery (and excess Haste) into Hit (7.50% / 2,550 rating; 2,210 Draenei) and Expertise (7.50% / 2,550 rating — mandatory so ranged shots cannot be dodged!), then stack Critical Strike -> Haste!
 
 |cffffd100GEMS, ENCHANTS & CONSUMABLES|r
 • |cffcc88ffMeta:|r Capacitive Primal Diamond (Legendary DPS) / Agile Primal Diamond
 • |cffff4444Red:|r Deadly Vermilion Onyx (+80 Agi / +160 Crit) or Delicate Primordial Ruby (+160 Agi)
-• |cffffd100Yellow:|r Smooth Sun's Radiance (+320 Crit) or Deadly Vermilion Onyx (+80 Agi / +160 Crit)
-• |cff4488ffBlue:|r Piercing Wild Jade (+160 Crit / +160 Hit) or Glinting Imperial Amethyst (+80 Agi / +160 Hit)
+• |cffffd100Yellow:|r Smooth Sun's Radiance (+320 Crit) or Deadly Vermilion Onyx
+• |cff4488ffBlue:|r Glinting Imperial Amethyst (+80 Agi / +160 Hit) or Piercing Wild Jade (+160 Crit / +160 Hit)
 
-• |cff66ccffEnchants:|r Shoulders: Greater Tiger Claw | Cloak: +180 Crit | Chest: +80 Stats | Bracers: +180 Agi | Gloves: +170 Haste (or +170 Expertise) | Legs: Shadowleather Leg Armor | Boots: Blurred Speed (+140 Agi + Run Speed) | Ranged Weapon: Lord Blastington's Scope of Doom (+1,800 Agi proc!)
-• |cff00ff88Consumables:|r Flask of Spring Blossoms (+1,000 Agi) | Sea Mist Rice Noodles (+300 Agi) | Virmen's Bite (+4,000 Agi)
+• |cff66ccffEnchants:|r Shoulders: Greater Tiger Claw | Cloak: +180 Critical Strike | Chest: +80 All Stats | Bracers: +180 Agility | Gloves: +170 Haste (or Engineering Synapse Springs) | Legs: Shadowleather Leg Armor | Boots: Blurred Speed (+140 Agi + Run Speed) | Ranged Weapon: Lord Blastington's Scope of Doom (+1,800 Agi proc)
+• |cff66ccffConsumables:|r Flask of Spring Blossoms (+1,000 Agi) | Sea Mist Rice Noodles (+300 Agi) | Virmen's Bite (+4,000 Agi Potion)
 
-|cffffd100BIS PROFESSIONS & RACIALS|r
-• |cff66ccffTop Professions:|r |cffffd100Engineering|r (Synapse Springs +1,920 Agi every 1m — aligns with trinkets & Rapid Fire!) + |cffffd100Blacksmithing|r (+2 sockets = +640 Crit or +320 Agi) or |cffffd100Leatherworking|r (+500 Agi bracer enchant)
-• |cff66ccffBest Racials:|r Horde: |cff00ff88Troll|r (Berserking +20% Haste + +1% Bow Crit — #1 SV DPS!) > |cff00ff88Orc|r (Blood Fury +4,514 AP) | Alliance: |cff00ff88Worgen|r (+1% Crit) > |cffccccccDraenei|r (+1% Hit) / |cffccccccDwarf|r (+1% Gun Crit)]=],
+|cffffd100BEST PROFESSIONS (MAX DPS)|r
+1. |cffffd100Engineering:|r Synapse Springs (+1,920 Agi every 1 min) + Nitro Boosts + Goblin Glider — #1 DPS profession.
+2. |cffffd100Blacksmithing:|r +2 extra sockets (+640 Crit) — #2 DPS profession.
+3. |cffffd100Leatherworking / Alchemy:|r Fur Lining (+500 Agi) / Mixology (+320 Agi).]=],
 
-[2] = [=[|cffffd100RECOMMENDED TALENTS (MoP 5.4.8 — Tier 15 – Tier 90)|r
-• |cffffd100T15:|r |cff66ccffCrouching Tiger, Hidden Chimera|r [-60s Deterrence CD & -10s Disengage CD — #1 for most raid encounters!] or |cff66ccffPosthaste|r (breaks roots + 60% sprint for 8s after Disengage)
-• |cffffd100T30:|r |cff66ccffBinding Shot|r [45s CD 5s AoE stun / instant interrupt when placed at target edge — #1 raid utility!] or |cff66ccffWyvern Sting|r / |cff66ccffIntimidation|r
-• |cffffd100T45:|r |cff66ccffAspect of the Iron Hawk|r [-10% passive damage reduction — #1 for progression!] or |cff66ccffExhilaration|r (30% self-heal + 100% pet heal, 2m CD)
-• |cffffd100T60:|r |cff66ccffFervor|r [50 Focus to you & pet + 50 Focus over 10s — #1 controlled Focus burst for A Murder of Crows & Multi-Shot AoE!] or |cff66ccffThrill of the Hunt|r (passive -20 Focus on 3 Arcane/Multi-Shots)
-• |cffffd100T75:|r |cff66ccffA Murder of Crows|r [2m CD, 1m CD below 20% HP — #1 pure single-target DPS!] or |cff66ccffBlink Strikes|r [+50% pet Basic Attack damage + 30-yd teleport — #1 for AoE & target-switching!]
-• |cffffd100T90:|r |cff66ccffGlaive Toss|r [15s CD — #1 single-target DPS!] or |cff66ccffBarrage|r [20s CD — #1 for AoE / add waves!]
+[2] = [=[|cffffd100RECOMMENDED TALENTS (MoP 5.4.8 — TwinStar Helios SoO)|r
 
-|cffffd100PET SPEC, MAJOR & MINOR GLYPHS|r
-• |cff00ff88Pet Spec:|r |cff66ccffFerocity|r (Highest raid DPS — grants |cff66ccffRabid|r; bring Wolf / Cat / Hyena / Dragonhawk if missing a raid buff!)
-• |cff66ccffGlyph of Animal Bond|r (+10% healing received for both you & your pet — mandatory!)
-• |cff66ccffGlyph of Deterrence|r (Increases Deterrence damage reduction from 30% to 50% — mandatory!)
-• |cff66ccffGlyph of Liberation|r (Heals 5% max HP on Disengage) / |cff66ccffGlyph of Disengage|r / |cff66ccffGlyph of Tranquilizing Shot|r
-• |cff00ff88Minor Glyphs:|r |cff66ccffGlyph of Lesser Proportion|r (shrinks pet size) + |cff66ccffGlyph of Aspect of the Cheetah|r]=],
-[3] = [=[|cffffd100PRE-PULL & OPENER (MoP 5.4.8 — Explosive Shot + Black Arrow + Stampede!)|r
-1. |cff888888T-2s:|r Activate |cff66ccffAspect of the Hawk|r (or |cff66ccffIron Hawk|r) -> apply |cff66ccffHunter's Mark|r -> pop |cff00ff88Virmen's Bite|r (+4,000 Agi) -> pre-cast |cff66ccffCobra Shot|r.
-2. |cff00ff88Pull Sequence:|r Cast |cff66ccffExplosive Shot|r -> |cff66ccffBlack Arrow|r + |cff66ccffRapid Fire|r -> |cff66ccffStampede|r -> |cff66ccffA Murder of Crows|r + |cff66ccffFervor|r -> |cff66ccffGlaive Toss|r -> |cff66ccffSerpent Sting|r -> |cff66ccffExplosive Shot|r.
+• |cffffd100T15 — Posthaste:|r [Best Overall] |cff66ccffDisengage|r frees you from all movement-impairing effects and boosts movement speed by +60% for 8 sec — unbeatable for SoO mechanics.
+• |cffffd100T30 — Binding Shot / Wyvern Sting:|r [Utility] |cff66ccffBinding Shot|r provides an AoE stun on add waves (Galakras, Spoils, Garrosh); |cff66ccffWyvern Sting|r for 30-sec single-target CC.
+• |cffffd100T45 — Iron Hawk:|r [Mandatory Raid Survival] Reduces all damage taken by 10% passively — essential for 25HC progression. (|cff66ccffSpirit Bond|r for soloing/heavy rot fights.)
+• |cffffd100T60 — Thrill of the Hunt:|r [Best Overall] Spending Focus has a 30% chance to make your next 3 |cff66ccffArcane Shot|r or |cff66ccffMulti-Shot|r casts cost 20 less Focus — massive DPS gain on both single-target and AoE! (|cff66ccffDire Beast|r is close on pure single-target.)
+• |cffffd100T75 — A Murder of Crows / Blink Strikes:|r [Fight-Specific] |cff66ccffA Murder of Crows|r for pure single-target & execute (<20% HP resets CD to 1 min!); |cff66ccffBlink Strikes|r for heavy add-switching and cleave fights.
+• |cffffd100T90 — Glaive Toss:|r [Best Overall] Low Focus cost (15 Focus), 15-sec CD, high single-target & cleave damage that scales with Attack Power. (|cff66ccffBarrage|r only for massive burst AoE waves.)
 
-|cffffd100SINGLE-TARGET PRIORITY (Lock and Load & Focus Pooling)|r
-|cffffd1001.|r Keep |cff66ccffHunter's Mark|r active on the target.
-|cffffd1002.|r Apply |cff66ccffSerpent Sting|r once (refreshed automatically by |cff66ccffCobra Shot|r).
-|cffffd1003.|r Cast |cff66ccffExplosive Shot|r strictly on cooldown (6s CD): whenever |cffcc88ffLock and Load|r procs (20% chance per Black Arrow tick, or trapping an add with Ice/Freezing Trap), fire all 3 back-to-back Explosive Shots immediately (dots roll safely without clipping!).
-|cffffd1004.|r Cast |cff66ccffKill Shot|r on cooldown below 20% HP.
-|cffffd1005.|r Cast |cff66ccffBlack Arrow|r on cooldown (24s CD — only if the target will live for its full 20s duration!).
-|cffffd1006.|r Cast |cff66ccffGlaive Toss|r (15s CD) -> dump excess Focus with |cff66ccffArcane Shot|r (never drop so low that you delay Explosive Shot or Black Arrow!) -> regenerate Focus with |cff66ccffCobra Shot|r.]=],
-[4] = [=[|cffffd100MULTI-TARGET & AOE ROTATION (Serpent Spread + Explosive Trap!)|r
+|cffffd100GLYPHS (MoP 5.4.8)|r
+• |cff00ff88Major 1:|r Glyph of Animal Bond (Increases all healing done to you and your pet by +10% — huge survivability)
+• |cff00ff88Major 2:|r Glyph of Deterrence (Increases damage reduction of Deterrence from 30% to 50% against AoE/unavoidable mechanics)
+• |cff00ff88Major 3:|r Glyph of Liberation (Heals you for 5% of max HP every time you use Disengage — pairs with Posthaste!)
+• |cffccccccMinor:|r Glyph of Fetch | Glyph of Aspect of the Cheetah | Glyph of Revive Pet]=],
 
-|cffffd1001.|r |cff00ff882–3 Targets (Cleave):|r Run your single-target rotation, replacing Arcane Shot with |cff66ccffMulti-Shot|r (applies |cff66ccffSerpent Sting|r to all hit enemies via |cffcc88ffSerpent Spread|r!) and dropping |cff66ccffExplosive Trap|r under stacked enemies (distribute |cffcc88ffLock and Load|r Explosive Shots across targets A -> B -> C).
-|cffffd1002.|r |cff00ff884+ Targets (Heavy AoE):|r Abandon Arcane Shot & hard-cast Explosive Shot -> spam |cff66ccffMulti-Shot|r as often as Focus allows -> drop |cff66ccffExplosive Trap|r under stacked packs -> cast |cff66ccffBlack Arrow|r on a long-living target -> spend |cffcc88ffLock and Load|r procs on |cff66ccffExplosive Shot|r -> |cff66ccffKill Shot|r (<20% HP) -> |cff66ccffCobra Shot|r.]=],
-[5] = [=[|cffffd100COOLDOWNS, LOCK AND LOAD TRICKS & RAID UTILITY|r
-• |cffffd100Rapid Fire (3m CD — Reduced by Assurance of Consequence):|r +40% ranged haste for 15s — with |cff00ff882-Set Tier 16|r, use strictly on cooldown (do not hold it or stack it with Bloodlust/Heroism).
-• |cffffd100Stampede (5m CD) & Rabid (90s Pet CD):|r Cast |cff66ccffStampede|r on pull and during burn phases paired with your 2nd Virmen's Bite potion; use Ferocity pet's |cff66ccffRabid|r (+70% pet attack speed) on cooldown.
-• |cffffd100Free Ice Trap Lock and Load Trick:|r Dropping |cff66ccffIce Trap|r on spawnable adds triggers a guaranteed |cffcc88ffLock and Load|r proc (10s ICD — note: bosses are immune, and |cffcc88ffEntrapment|r will root adds for 4s!).
-|cffffd100RECOMMENDED SURVIVAL MACROS|r
+[3] = [=[|cffffd100PULL OPENER & SINGLE-TARGET ROTATION (MoP 5.4.8)|r
 
-• |cffffd1001. Smart Misdirection:|r
-|cff66ccff#showtooltip Misdirection|r
-|cff66ccff/cast [@mouseover,help,nodead][@focus,help,nodead][@pet,nodead] Misdirection|r
-|cffccccccMisdirects onto your mouseover or focus tank cleanly.|r
+|cffffd100PRE-PULL & OPENER (MAX BURST)|r
+1. |cffff9933-2s Pre-Pull:|r Apply |cff66ccffHunter's Mark|r -> drink |cff66ccffVirmen's Bite|r potion -> pre-cast |cff66ccffGlaive Toss|r (or |cff66ccffCobra Shot|r) at -1s.
+2. |cffff99330.0s (Pull):|r Cast |cff66ccffBlack Arrow|r (starts ticking immediately to proc |cffcc88ffLock and Load|r).
+3. Cast |cff66ccffStampede|r + |cff66ccffRapid Fire|r + Engineering Gloves + |cff66ccffA Murder of Crows|r.
+4. Cast |cff66ccffExplosive Shot|r (and immediately chain all free |cffcc88ffLock and Load|r Explosive Shots!).
+5. Cast |cff66ccffSerpent Sting|r (then keep it refreshed automatically via |cff66ccffCobra Shot|r).
+6. Dump excess Focus with |cff66ccffArcane Shot|r (prioritizing |cffcc88ffThrill of the Hunt|r stacks) and rebuild Focus with |cff66ccffCobra Shot|r.
 
-• |cffffd1002. Cancel Deterrence:|r
-|cff66ccff/cancelaura Deterrence|r
-|cffccccccSeparate keybind to resume DPS right after soaking a boss ability.|r
-• |cffffd100Raid Utility & Survival:|r |cff66ccffTrueshot Aura|r (+10% AP), |cff66ccffTranquilizing Shot|r (Enrage & Magic dispel), |cff66ccffCounter Shot|r (24s interrupt), |cff66ccffBinding Shot|r (AoE stun), |cff66ccffDeterrence|r (50% DR + deflection w/ Glyph), and |cff66ccffFeign Death|r.
+|cffffd100SINGLE-TARGET PRIORITY ROTATION|r
+• |cffffd1001. Explosive Shot:|r Cast on cooldown AND immediately whenever |cffcc88ffLock and Load|r procs (2 free charges, no CD — never clip the dot, cast back-to-back as Explosive Shot damage rolls/stacks in MoP 5.4!).
+• |cffffd1002. Black Arrow:|r Keep on cooldown on targets that will live at least 15+ sec (triggers |cffcc88ffLock and Load|r).
+• |cffffd1003. Serpent Sting:|r Apply once per target; |cff66ccffCobra Shot|r automatically extends its duration by +6 sec per cast.
+• |cffffd1004. A Murder of Crows:|r Cast on cooldown (and execute below 20% HP).
+• |cffffd1005. Glaive Toss:|r Cast every 15 sec on cooldown (highest damage-per-Focus filler).
+• |cffffd1006. Arcane Shot (Focus Dump):|r Cast whenever above 65-70 Focus (or at 30+ Focus during |cffcc88ffThrill of the Hunt|r) so you never Focus-cap.
+• |cffffd1007. Cobra Shot (Focus Builder):|r Cast whenever low on Focus to regenerate +14 Focus and extend |cffcc88ffSerpent Sting|r.]=],
 
-• |cffffd1003. Stopcasting Counter Shot:|r
-|cff66ccff#showtooltip Counter Shot|r
-|cff66ccff/stopcasting|r
-|cff66ccff/cast [@focus,exists][@target] Counter Shot|r
-|cffccccccCancels current Cobra Shot to interrupt your focus target or current target.|r
+[4] = [=[|cffffd100AOE & CLEAVE ROTATION (2+ TARGETS)|r
 
-• |cffffd1004. Pet Attack + Mend Pet:|r
-|cff66ccff#showtooltip Mend Pet|r
-|cff66ccff/petattack [@target,harm,nodead]|r
-|cff66ccff/cast Mend Pet|r
-|cffccccccSends your pet onto your target while keeping Mend Pet active.|r
+• |cffffd1002-3 Targets (Cleave):|r
+   -> Maintain |cff66ccffSerpent Sting|r on all targets (apply via 1x |cff66ccffMulti-Shot|r thanks to |cffcc88ffSerpent Spread|r!).
+   -> Keep |cff66ccffBlack Arrow|r on the primary target to feed |cffcc88ffLock and Load|r procs.
+   -> Cast |cff66ccffExplosive Shot|r on cooldown + all |cffcc88ffLock and Load|r procs -> cast |cff66ccffGlaive Toss|r through all targets -> dump Focus with |cff66ccffMulti-Shot|r (if |cffcc88ffThrill of the Hunt|r is up) or |cff66ccffArcane Shot|r.
+
+• |cffffd1004+ Targets (Heavy AoE Waves — Galakras, Spoils, Garrosh):|r
+   -> Drop |cff66ccffExplosive Trap|r under the pack (ticks fast and triggers |cffcc88ffLock and Load|r!).
+   -> Cast |cff66ccffMulti-Shot|r (applies |cffcc88ffSerpent Sting|r to every enemy via |cffcc88ffSerpent Spread|r — huge instant + periodic damage!).
+   -> Cast |cff66ccffGlaive Toss|r / |cff66ccffBarrage|r on cooldown -> spend free |cffcc88ffLock and Load|r charges on |cff66ccffExplosive Shot|r -> spam |cff66ccffMulti-Shot|r (especially with |cffcc88ffThrill of the Hunt|r!) and weave |cff66ccffCobra Shot|r only when out of Focus.]=],
+
+[5] = [=[|cffffd100COOLDOWNS, PROCS & MACROS (MoP 5.4.8)|r
+
+|cffffd100MAJOR OFFENSIVE COOLDOWNS|r
+• |cff66ccffStampede (5-min CD -> reduced by Assurance of Consequence!):|r Summons all 5 active pets for 20 sec — always align with |cff66ccffRapid Fire|r, Bloodlust/Heroism, and trinket procs (|cffa335eeTicking Ebon Detonator|r / |cffa335eeHaromm's Talisman|r).
+• |cff66ccffRapid Fire (3-min CD -> reduced by Assurance of Consequence!):|r +40% Ranged Haste for 15 sec — use on pull and on cooldown; skyrockets Focus regeneration and Cobra Shot speed.
+• |cff66ccffA Murder of Crows (2-min CD):|r Align with trinket procs; below 20% boss HP its CD resets to 1 min if the target dies or is used in execute phase.
+• |cff66ccffDeterrence (3-min CD -> reduced by Assurance of Consequence!):|r 2 charges! Deflects 100% of attacks + 50% AoE DR (with glyph) for 5 sec — best raid soak CD in the game.
+
+|cffffd100KEY PROCS TO TRACK|r
+• |cffcc88ffLock and Load (2 Charges):|r Triggered by |cff66ccffBlack Arrow|r / |cff66ccffExplosive Trap|r ticks — makes your next 2 |cff66ccffExplosive Shot|r casts completely free with zero cooldown! Spend immediately.
+• |cffcc88ffThrill of the Hunt (3 Stacks):|r Reduces Focus cost of your next 3 |cff66ccffArcane Shot|r or |cff66ccffMulti-Shot|r casts by 20 Focus — huge for burst AoE and Focus efficiency.
+• |cffcc88ffTier 16 4-Piece Bonus:|r |cff66ccffExplosive Shot|r has a 40% chance to not consume a charge of |cffcc88ffLock and Load|r — allows chains of 4-6 consecutive free Explosive Shots!
+
+|cffffd100RECOMMENDED MACROS|r
+• |cffffd1001. Burst Opener Macro (Rapid Fire + Gloves + Racial):|r
+#showtooltip Rapid Fire
+/cast Rapid Fire
+/use 10
+/cast Blood Fury
+/cast Berserking
+
+• |cffffd1002. Explosive Shot + Cancel Deterrence/Hand of Protection:|r
+#showtooltip Explosive Shot
+/cancelaura Deterrence
+/cancelaura Hand of Protection
+/cast Explosive Shot
+
+• |cffffd1003. Cursor Explosive Trap (No Ground Target Click):|r
+#showtooltip Explosive Trap
+/cast [@cursor] Explosive Trap
+
+• |cffffd1004. Misdirection to Focus / Tank Macro:|r
+#showtooltip Misdirection
+/cast [@focus,help,nodead][@pet,exists,nodead] Misdirection
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — SURVIVAL HUNTER (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadguard of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeHandguards of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeCannoneer's Multipocket Gunbelt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Feet:|r |cffa335eeRavager's Pathwalkers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Ranged Weapon:|r |cffa335eeDagryn's Discarded Longbow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 gives Lock and Load Explosive Shots a 40% chance to not consume a charge (massive burst!); |cffa335eeLeggings of Unabashed Anger|r replaces T16 Legs with pure Crit + Mastery + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLeggings of Unabashed Anger|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Bow (Paragons):|r |cffa335eeHisek's Reserve Longbow|r — Equal 588 WF Bow (Trolls gain +1% Crit with Bows).
-   |cff66ccff»|r |cffa335eeHisek's Reserve Longbow|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Crossbow (Protectors):|r |cffa335eeDeath Lotus Crossbow|r — Equal 588 WF Crossbow (strong for Dwarf Gun/Crossbow racial).
-   |cff66ccff»|r |cffa335eeDeath Lotus Crossbow|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Burst / Movement Trinket:|r |cffa335eeTicking Ebon Detonator|r — Ramping Agility proc if Haromm's Talisman hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Warbow|r — Best pre-588 Bow with Crit/Mastery + 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Warbow|r  |cffff8000[582 HC Heirloom]|r
-]=],
+[6] = [=[|cffffd100BIS GEAR LIST — SURVIVAL HUNTER (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadguard of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Unblinking Vigil|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeCannoneer's Multipocket Gunbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha)|r
+• |cffffd100Feet:|r |cffa335eeMinelayer's Padded Boots|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Weapon:|r |cffa335eeHisek's Reserve Longbow|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582]|r — #1 BiS cooldown-reduction trinket (Sha of Pride).
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #2 BiS Multistrike trinket (Dark Shamans).
+
+• |cffffd100Best Weapon:|r
+
+   |cff66ccff»|r |cffa335eeHisek's Reserve Longbow|r |cffff8000[566 -> 582]|r — #1 BiS Ranged weapon (Paragons of the Klaxxi).
+
+• |cffffd100Tier Sets & Off-Piece:|r Drop Tier 15 as soon as you get Tier 16 (especially 4pc T16). Prioritise Tier pieces over higher ilvl non-set pieces:
+
+   |cff66ccff»|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588]|r — ideal Warforged Tier 16 off-set piece.]=],
 }
 
 TG.TwinStarGuides["MAGE_Arcane"] = {
@@ -1808,36 +1904,42 @@ TG.TwinStarGuides["MAGE_Arcane"] = {
 |cff66ccff/cast Blink|r
 |cffccccccCancels your current cast so Blink teleports you out of danger instantly.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — ARCANE MAGE (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeChronomancer Hood|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeChronomancer Mantle|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeChronomancer Robes|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeAvool's Ancestral Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Hands:|r |cffa335eeChronomancer Gloves|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Broken Pact|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Feet:|r |cffa335eeBone-Inlaid Sandals|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — ARCANE MAGE (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeChronomancer Hood|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeChronomancer Mantle|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeChronomancer Robes|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Broken Causation|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeChronomancer Gloves|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeMiasmic Skullbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeToxic Tornado Treads|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeExtinguished Ember of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 2:|r |cffa335eePetrified Pennyroyal Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Main Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Chronomancer T16 gives Arcane Missiles a 25% chance to make your next Arcane Blast free; |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with pure Haste + Mastery + 2 Red Sockets (zero wasted Spirit!).
-   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Long Single-Target Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on stationary long fights to snapshot Nether Tempest at 10 Intellect stacks.
-   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 DPS 2H Staff with native Hit + Mastery (frees up Hit reforges into Haste/Mastery; or Gaze of Arrogance for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["MAGE_Fire"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #1 BiS caster amplification trinket (Immerseus).
+   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588]|r — #2 BiS multistrike trinket (Dark Shamans).
+
+• |cffffd100Weapons:|r
+
+   |cff66ccff»|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588]|r — top 1H Warforged Main Hand (General Nazgrim).
+   |cff66ccff»|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588]|r — top Warforged Off-Hand (Iron Juggernaut).
+   |cff66ccff»|r |cffa335eeGaze of Arrogance|r |cffff8000[572 -> 588]|r — top 2H Staff option (Sha of Pride).
+
+• |cffffd100Tier Sets & Off-Piece:|r Go for both Tier 16 set bonuses as soon as you can, and always prioritise Tier pieces over higher ilvl non-set pieces:
+
+   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r |cffff8000[566 -> 582]|r — ideal Heroic Tier 16 off-set piece.]=],
+}
+
+TG.TwinStarGuides["MAGE_Fire"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit (15.00% / 5,100)|r > |cffccccccCritical Strike|r > |cffcc88ffMastery (Ignite)|r > |cffff9933Haste|r
@@ -1917,36 +2019,42 @@ TG.TwinStarGuides["MAGE_Arcane"] = {
 |cff66ccff/cast [@focus,exists][@target] Counterspell|r
 |cffccccccCancels current Fireball cast to interrupt your focus target or current target.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — FIRE MAGE (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeChronomancer Hood|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeChronomancer Mantle|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeChronomancer Robes|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Sonic Projection|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Hands:|r |cffa335eeChronomancer Gloves|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Broken Pact|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Feet:|r |cffa335eeToxic Tornado Treads|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Off-Hand:|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
+[6] = [=[|cffffd100BIS GEAR LIST — FIRE MAGE (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeChronomancer Hood|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeChronomancer Mantle|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeChronomancer Robes|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Broken Causation|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeChronomancer Gloves|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeMiasmic Skullbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeToxic Tornado Treads|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeExtinguished Ember of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 2:|r |cffa335eePetrified Pennyroyal Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Main Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Chronomancer T16 grants guaranteed Pyroblast crits for massive Combustion Ignites; |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with 2 Red Sockets (huge Crit/Mastery!).
-   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff (Crit / Mastery):|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (strong Critical Mass + Ignite scaling) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r — Equal 588 Off-Hand if Juggernaut's Power Core hasn't dropped.
-   |cff66ccff»|r |cffa335eeRevelations of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["MAGE_Frost"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #1 BiS caster amplification trinket (Immerseus).
+   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582]|r — #2 BiS ramping Intellect proc trinket (Garrosh Hellscream).
+
+• |cffffd100Weapons:|r
+
+   |cff66ccff»|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588]|r — top 1H Warforged Main Hand (General Nazgrim).
+   |cff66ccff»|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588]|r — top Warforged Off-Hand (Iron Juggernaut).
+   |cff66ccff»|r |cffa335eeGaze of Arrogance|r |cffff8000[572 -> 588]|r — top 2H Staff option (Sha of Pride).
+
+• |cffffd100Tier Sets & Off-Piece:|r Equip Tier 16 2-piece and 4-piece bonuses as soon as you get them, and always prioritise Tier pieces over higher ilvl non-set pieces:
+
+   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r |cffff8000[566 -> 582]|r — ideal Heroic Tier 16 off-set piece.]=],
+}
+
+TG.TwinStarGuides["MAGE_Frost"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit (15.00% / 5,100)|r > |cffff9933Haste (to 14,242)|r > |cffcc88ffMastery (Icicles)|r > |cffff9933Haste|r > |cffccccccCritical Strike (to 24% Shatter Cap)|r
@@ -2032,36 +2140,44 @@ TG.TwinStarGuides["MAGE_Arcane"] = {
 |cff66ccff/cast Ice Block|r
 |cffccccccCancels cast for instant immunity; press again to cancel Ice Block immediately.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — FROST MAGE (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeChronomancer Hood|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeChronomancer Mantle|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeChronomancer Robes|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of the Broken Fault|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Hands:|r |cffa335eeChronomancer Gloves|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeSash of the Last Guardian|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Feet:|r |cffa335eeToxic Tornado Treads|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — FROST MAGE (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeChronomancer Hood|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeChronomancer Mantle|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeChronomancer Robes|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Broken Causation|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeChronomancer Gloves|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeMiasmic Skullbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeToxic Tornado Treads|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeExtinguished Ember of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 2:|r |cffa335eePetrified Pennyroyal Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Main Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 drops a massive frozen boulder on the target every time Brain Freeze is consumed; |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with pure Haste + Mastery and 2 Red Sockets (to hit 14,242 Haste cap!).
-   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Council / Multi-Dot Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on Council fights to snapshot Nether Tempest & Frozen Orb at 10 stacks.
-   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Main Trinket:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #1 mandatory BiS amplification trinket (Immerseus).
+
+• |cffffd100Secondary Trinket Options:|r
+
+   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588]|r — #2 BiS Multistrike trinket; no passive stats so easy to swap without reforging.
+   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582]|r — equal to Kardris at same ilvl; snapshot Living Bomb / Nether Tempest at 10 stacks.
+   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r |cffff8000[572 -> 588]|r — situational Cleave trinket (or single-target if 12+ ilvl higher).
+
+• |cffffd100Weapons:|r
+
+   |cff66ccff»|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588]|r — top 1H Warforged Main Hand (General Nazgrim).
+   |cff66ccff»|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588]|r — top Warforged Off-Hand (Iron Juggernaut).
+   |cff66ccff»|r |cffa335eeGaze of Arrogance|r |cffff8000[572 -> 588]|r — top 2H Staff option (Sha of Pride).
+
+• |cffffd100Tier Sets & Off-Pieces:|r T16 2pc is mandatory; T16 4pc is ~2% passive DPS (Warforged off-pieces can beat 4pc):
+
+   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r |cffff8000[566 -> 582]|r — ideal Heroic Tier 16 off-set piece.]=],
 }
 
 TG.TwinStarGuides["MONK_Brewmaster"] = {
@@ -2145,36 +2261,40 @@ TG.TwinStarGuides["MONK_Brewmaster"] = {
 |cff66ccff#showtooltip Detox|r
 |cff66ccff/cast [@mouseover,help,nodead][@player] Detox|r
 |cffccccccDispels Poison/Disease on mouseover raid frames.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — BREWMASTER MONK (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadpiece of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Qian-Le, Courage of Niuzao|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBomber's Blackened Wristwatch|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGrips of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eePandaren Roofsprinters|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Trinket 2:|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Main-Hand (DW):|r |cffa335eeEnchanted Shao-Tien Saber|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Off-Hand (DW):|r |cffa335eeSoftfoot's Last Resort|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
+[6] = [=[|cffffd100BIS GEAR LIST — BREWMASTER MONK (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeCrown of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderguards of the Righteous Stand|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeChestguard of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha)|r
+• |cffffd100Wrists:|r |cffa335eeLaser Burn Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGauntlets of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeStonetoe's Tormented Treads|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 1:|r |cffa335eeTicking Ebon Detonator|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Blackfuse)|r
+• |cffffd100Trinket 2:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Cleaver|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eeKorven's Crimson Crescent|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Paragons)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 heals you for 15% of all Stagger damage purified by Purifying Brew; |cffa335eeRiou's Vigilant Leggings|r replaces T16 Legs with massive Mastery + Crit + 3 Sockets.
-   |cff66ccff»|r |cffa335eeRiou's Vigilant Leggings|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Polearm:|r |cffa335eeHalberd of Inner Shadows|r — Best 588 2H Agility polearm alternative (DW gives faster Elusive Brew stacks & 2x Dancing Steel procs).
-   |cff66ccff»|r |cffa335eeHalberd of Inner Shadows|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100DPS / 10HC Farm Cloak & Trinket:|r |cffff8000Fen-Yu, Fury of Xuen|r + |cffa335eeHaromm's Talisman|r — Top DPS swap once survival is safe.
-   |cff66ccff»|r |cffff8000Fen-Yu, Fury of Xuen|r  |cffff8000[600 -> 616 4/4 Legendary]|r
-   |cff66ccff»|r |cffa335eeHaromm's Talisman|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r 2x |cffe6cc80Hellscream's Cleaver|r / |cffe6cc80Hellscream's Pig Sticker|r — Best pre-588 tanking weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Cleaver|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Pig Sticker|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[572 -> 588]|r — #1 BiS Agility/Crit proc trinket (Blackfuse).
+   |cff66ccff»|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588]|r — #2 BiS cooldown reduction trinket (Malkorok).
+
+• |cffffd100Weapons (Crit vs Mastery):|r Dual-wielding and 2H are very close in threat and DPS:
+
+   |cff66ccff»|r |cffa335eeHellscream's Cleaver|r |cffff8000[574 -> 590]|r — ideal 1H Heirloom for Critical Strike (x2).
+   |cff66ccff»|r |cffa335eeKorven's Crimson Crescent|r |cffff8000[572 -> 588]|r — realistic Warforged 1H for Critical Strike (x2).
+   |cff66ccff»|r |cffa335eeHellscream's Pig Sticker|r |cffff8000[574 -> 590]|r — ideal 2H Heirloom Polearm for Mastery.
+   |cff66ccff»|r |cffa335eeHalberd of Inner Shadows|r |cffff8000[572 -> 588]|r — realistic Warforged 2H Polearm for Mastery.
+
+• |cffffd100Tier Sets & Off-Piece:|r 4pc Tier 16 is very strong; all 5 T16 pieces work for Crit, while Mastery prefers a Warforged off-set shoulder:
+
+   |cff66ccff»|r |cffa335eeShoulderguards of the Righteous Stand|r |cffff8000[572 -> 588]|r — top Warforged Mastery off-set shoulders.]=],
 }
 
 TG.TwinStarGuides["MONK_Mistweaver"] = {
@@ -2266,36 +2386,32 @@ TG.TwinStarGuides["MONK_Mistweaver"] = {
 |cff66ccff/cast Revival|r
 |cffccccccCancels current channel so raid-wide Revival heal + mass dispel lands immediately.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — MISTWEAVER MONK (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelm of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeVest of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Purified Spirit|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Hands:|r |cffa335eeKlaxxi Grips of Rejuvenation|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Waist:|r |cffa335eeSeal of Karmic Return|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Legs:|r |cffa335eeLegwraps of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eeBoots of Perilous Infusion|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Acid-Grooved Tooth|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — MISTWEAVER MONK (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelm of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeMantle of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeVest of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Purified Spirit|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Hands:|r |cffa335eeHandwraps of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDragonmaw Emergency Strap|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Legs:|r |cffa335eeLegwraps of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeSalt Water Sandals|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Ring 2:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Trinket 2:|r |cffa335eeThok's Acid-Grooved Tooth|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Thok)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Warmace|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 gives Uplift a chance to generate free Chi & extra Gift of the Serpent spheres; |cffa335eeKlaxxi Grips of Rejuvenation|r replaces T16 Gloves with huge Haste + Crit to hit the 6,141 / 9,158 Haste breakpoint.
-   |cff66ccff»|r |cffa335eeKlaxxi Grips of Rejuvenation|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth on heavy progression fights where Mana Tea alone isn't enough.
-   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 Healer 2H Staff with native Spirit + Mastery (or |cffa335eeGaze of Arrogance|r for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 healer weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Trinkets (3-Way Tie):|r Any two of these three trinkets are equally strong for Mistweaver:
+
+   |cff66ccff»|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588]|r — top static Spirit and stat amplification (Norushen).
+   |cff66ccff»|r |cffa335eeThok's Acid-Grooved Tooth|r |cffff8000[572 -> 588]|r — smart AoE cleave heal proc (Thok).
+   |cff66ccff»|r |cffa335eeNazgrim's Burnished Insignia|r |cffff8000[572 -> 588]|r — multistrike healing proc (Nazgrim).
+
+• |cffffd100Set Bonuses & Gearing:|r Always prioritise Tier pieces over higher ilvl non-set items. Replace your Tier 15 4pc as soon as you acquire Tier 16 2pc, and keep both 2pc bonuses active until you collect 4 pieces of Tier 16.]=],
 }
 
 TG.TwinStarGuides["MONK_Windwalker"] = {
@@ -2375,35 +2491,35 @@ TG.TwinStarGuides["MONK_Windwalker"] = {
 |cff66ccff/cast [@mouseover,help,nodead][@player] Detox|r
 |cffccccccDispels Poison/Disease on mouseover raid frames without dropping your target.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — WINDWALKER MONK (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadpiece of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBomber's Blackened Wristwatch|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGrips of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eePandaren Roofsprinters|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand (DW):|r |cffa335eeEnchanted Shao-Tien Saber|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Off-Hand (DW):|r |cffa335eeSoftfoot's Last Resort|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
+[6] = [=[|cffffd100BIS GEAR LIST — WINDWALKER MONK (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadpiece of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderguards of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeLaser Burn Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGrips of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Seven Sacred Seals|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeUnrepentant Heels|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 1:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Trinket 2:|r |cffa335eeTicking Ebon Detonator|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Cleaver|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eeHellscream's Cleaver|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes every 4th Tigereye Brew stack generate a free Chi + empowers Rising Sun Kick / Blackout Kick; |cffa335eeRiou's Vigilant Leggings|r replaces T16 Legs with massive Mastery + Crit + 3 Sockets.
-   |cff66ccff»|r |cffa335eeRiou's Vigilant Leggings|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Rune of Re-Origination (ToT HC TF):|r |cffa335eeRune of Re-Origination|r — Pure single-target Mastery-stacking alternative when reforging Mastery slightly above Crit & Haste (588 Haromm's + AoC is stronger on cleave/AoE).
-   |cff66ccff»|r |cffa335eeRune of Re-Origination|r  |cffff8000[541 -> 557 4/4 HC TF]|r
-• |cffffd100Alternative 588 2H Polearm:|r |cffa335eeHalberd of Inner Shadows|r — Top 588 2H option if 2x 1H haven't dropped yet (DW wins slightly via 2x Dancing Steel procs).
-   |cff66ccff»|r |cffa335eeHalberd of Inner Shadows|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r 2x |cffe6cc80Hellscream's Cleaver|r / |cffe6cc80Hellscream's Pig Sticker|r — Best pre-588 Monk weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Cleaver|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Pig Sticker|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #1 BiS trinket (Dark Shamans).
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[572 -> 588]|r — #2 BiS trinket (Siegecrafter).
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588]|r — viable alternative (Sha of Pride).
+
+• |cffffd100Weapons & Gear Rules:|r
+
+   |cff66ccff»|r |cffa335eeHellscream's Cleaver|r |cffff8000[574 -> 590]|r — dual-wield 2.6-speed 1H weapons before Heroic Warforged.
+   |cff66ccff»|r |cffffd100Gearing Priority:|r Always prioritise Tier set pieces over higher ilvl non-set items.]=],
 }
 
 TG.TwinStarGuides["PALADIN_Holy"] = {
@@ -2493,35 +2609,31 @@ TG.TwinStarGuides["PALADIN_Holy"] = {
 |cff66ccff/cast Divine Shield|r
 |cffccccccInstant immunity to survive lethal mechanics; press again to cancel early.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — HOLY PALADIN (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadguard of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeBreastplate of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeSmoldering Drakescale Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeGloves of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeWindfire Legplates|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Feet:|r |cffa335eeWaterwalker Greatboots|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Acid-Grooved Tooth|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Shield:|r |cffa335eeNorushen's Enigmatic Barrier|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
+[6] = [=[|cffffd100BIS GEAR LIST — HOLY PALADIN (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadguard of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Shoulders:|r |cffa335eeMantle of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeBreastplate of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeSmoldering Drakescale Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Hands:|r |cffa335eeGloves of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeGreatbelt of Living Waters|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Legs:|r |cffa335eeWindfire Legplates|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Feet:|r |cffa335eeWaterwalker Greatboots|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Ring 2:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 2:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Warmace|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eeHellscream's Barrier|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes every 3rd Holy Radiance empower your next Holy Shock (+50% healing & +1 extra Holy Power); |cffa335eeWindfire Legplates|r replaces T16 Legs with pure Spirit + Mastery Plate + 2 Red Sockets!
-   |cff66ccff»|r |cffa335eeWindfire Legplates|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth if you need extra Spirit regeneration on long 25HC progression fights.
-   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r — Equal 588 WF off-hand if Norushen's shield hasn't dropped (Shield gives huge bonus Armor).
-   |cff66ccff»|r |cffa335eeRevelations of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's Warmace|r + |cffe6cc80Hellscream's Barrier|r — Best pre-588 Holy Paladin weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Warmace|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Barrier|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582]|r — #1 BiS healing trinket (Sha of Pride).
+   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582]|r — #2 BiS healing trinket (Siegecrafter).
+
+• |cffffd100Set Bonuses & Gearing:|r Break Tier 15 set bonuses as soon as you get higher ilvl gear. Both Tier 16 set bonuses (2P and 4P) are strong, so always prioritise Tier pieces over higher ilvl non-set items.]=],
 }
 
 TG.TwinStarGuides["PALADIN_Protection"] = {
@@ -2602,36 +2714,33 @@ TG.TwinStarGuides["PALADIN_Protection"] = {
 |cff66ccff#showtooltip Rebuke|r
 |cff66ccff/cast [@focus,exists][@target] Rebuke|r
 |cffccccccInterrupts your focus target or current target.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — PROTECTION PALADIN (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeFaceguard of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeShoulderguards of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Qian-Ying, Fortitude of Niuzao|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeChestguard of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBubble-Burst Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Hands:|r |cffa335eeHandguards of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeAshen Wall Girdle|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeMalkorok's Giant Stompers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Trinket 2:|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Main-Hand:|r |cffa335eeSiegecrafter's Forge Hammer|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Shield:|r |cffa335eeBulwark of the Fallen General|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
+[6] = [=[|cffffd100BIS GEAR LIST — PROTECTION PALADIN (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeFaceguard of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderguards of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Qian-Ying, Fortitude of Niuzao|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeChestguard of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBlood Rage Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Hands:|r |cffa335eeShockstriker Gauntlets|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Legs:|r |cffa335eeLegguards of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeMalkorok's Giant Stompers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeRing of the Iron Tomb|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Thok)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Slicer|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eeHellscream's Shield Wall|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes your next Word of Glory / Eternal Flame free at 3+ Bastion of Glory stacks; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with pure Mastery + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Haste / Human Sword Option:|r |cffa335eeXifeng, Longblade of the Titanic Guardian|r — Equal 588 Haste + Hit sword (strong for Human +1% Sword Expertise racial).
-   |cff66ccff»|r |cffa335eeXifeng, Longblade of the Titanic Guardian|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100DPS / 10HC Farm Cloak & Trinket:|r |cffff8000Gong-Lu, Strength of Xuen|r + |cffa335eeThok's Tail Tip|r — Amplifies Haste, Mastery & Riposte Crit on farm fights.
-   |cff66ccff»|r |cffff8000Gong-Lu, Strength of Xuen|r  |cffff8000[600 -> 616 4/4 Legendary]|r
-   |cff66ccff»|r |cffa335eeThok's Tail Tip|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's Doomblade|r + |cffe6cc80Hellscream's Shield Wall|r — Best pre-588 tanking weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Doomblade|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Shield Wall|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588]|r — #1 BiS trinket for Protection Paladin (Malkorok).
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[572 -> 588]|r — best Haste/DPS option for 2nd trinket (Thok).
+   |cff66ccff»|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588]|r — strong Stamina/mitigation option (Fallen Protectors).
+   |cff66ccff»|r |cffa335eeCurse of Hubris|r |cffff8000[566 -> 582]|r — alternative Stamina trinket (Garrosh).
+
+• |cffffd100Set Bonuses & Gearing:|r Tier 16 2P is weak; keep Tier 15 4P (or 2P) until you can jump straight to Tier 16 4P for the Stamina and mitigation upgrade. Always prioritise Tier pieces over higher ilvl non-set items.]=],
 }
 
 TG.TwinStarGuides["PALADIN_Retribution"] = {
@@ -2709,35 +2818,30 @@ TG.TwinStarGuides["PALADIN_Retribution"] = {
 |cff66ccff/cast [@mouseover,help,nodead][@player] Cleanse|r
 |cffccccccDispels Poison/Disease on mouseover raid frames without dropping your target.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — RETRIBUTION PALADIN (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eePauldrons of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeBattleplate of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Blind Hatred|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeGauntlets of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeGreaves of Sublime Superiority|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeSignet of Bloodied Fury|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Trinket 1:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Two-Hand Weapon:|r |cffa335eeGreatsword of Pride's Fall|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
+[6] = [=[|cffffd100BIS GEAR LIST — RETRIBUTION PALADIN (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelmet of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Shoulders:|r |cffa335eePauldrons of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeBattleplate of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBubble-Burst Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Hands:|r |cffa335eeGauntlets of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eePoisonbinder Girth|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Legs:|r |cffa335eeLegplates of Winged Triumph|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeGreaves of Sublime Superiority|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeSorrowpath Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Trinket 2:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Weapon:|r |cffa335eeGreatsword of Pride's Fall|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes your Holy Power spenders proc free +50% damage Divine Storms (huge single-target & AoE boost!); |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with pure Mastery + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Axe (Garrosh):|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r — Equal 588 2H Mastery + Crit Axe (Humans prefer Greatsword of Pride's Fall for +1% Sword Expertise).
-   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Polearm (Spoils):|r |cffa335eeBritomart's Jagged Pike|r — Expertise + Crit Polearm (frees up Expertise reforges into Haste/Mastery).
-   |cff66ccff»|r |cffa335eeBritomart's Jagged Pike|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Short Burst / Cleave Trinket:|r |cffa335eeSkeer's Bloodsoaked Talisman|r — Ramping Crit proc if Thok's Tail Tip hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeSkeer's Bloodsoaked Talisman|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Decapitator|r — Best pre-588 2H weapon with 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Decapitator|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582]|r — #1 BiS trinket for Retribution Paladin (Thok).
+   |cff66ccff»|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588]|r — #2 BiS trinket for Retribution Paladin (Galakras).
+
+• |cffffd100Set Bonuses & Weapons:|r Tier 16 2P is weak while 4P is very strong; hold 4P Tier 15 until you can equip 4P Tier 16. Always take the highest item level 2H weapon (prioritise Haste if below 40% Haste cap) and Tier pieces over non-set items.]=],
 }
 
 TG.TwinStarGuides["PRIEST_Discipline"] = {
@@ -2821,36 +2925,31 @@ TG.TwinStarGuides["PRIEST_Discipline"] = {
 |cff66ccff/cast [@mouseover,help,nodead][@target,help,nodead] Leap of Faith|r
 |cffccccccPulls a raid member out of danger on mouseover without losing your target.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — DISCIPLINE PRIEST (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeCowl of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeShoulderpads of Dou Dou Chong|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRobes of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of the Broken Fault|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeHandwraps of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeMiasmic Skullbelt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Legs:|r |cffa335eeLegwraps of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eeSandals of Two Little Bees|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — DISCIPLINE PRIEST (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeCowl of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Shoulders:|r |cffa335eeMantle of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeRobes of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of the Broken Fault|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeHandwraps of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeSash of the Last Guardian|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeSandals of Two Little Bees|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Ring 2:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 2:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Warmace|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eePurehearted Cricket Cage|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes Spirit Shell grant +10% Mastery & +4,500 Crit during its duration; |cffa335eeShoulderpads of Dou Dou Chong|r replaces T16 Shoulders with pure Spirit + Crit and 2 Sockets.
-   |cff66ccff»|r |cffa335eeShoulderpads of Dou Dou Chong|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy Healing / Progression Trinket:|r |cffa335eeThok's Acid-Grooved Tooth|r — Replaces Purified Bindings if Caster DPS need Bindings first or on pure AoE healing encounters.
-   |cff66ccff»|r |cffa335eeThok's Acid-Grooved Tooth|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 Priest weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582]|r — #1 BiS healing trinket; replace T15 trinkets ASAP before going for HC (Sha of Pride).
+   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582]|r — #2 BiS healing trinket (Siegecrafter).
+
+• |cffffd100Set Bonuses & Gearing:|r Tier 16 2-piece bonus is a must-have ASAP. Aim for Tier 16 4-piece bonus if raiding 25-man (otherwise ignore it). Always prioritise Tier pieces over higher ilvl non-set items.]=],
 }
 
 TG.TwinStarGuides["PRIEST_Holy"] = {
@@ -2935,37 +3034,35 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
 |cff66ccff/cast [@mouseover,help,nodead][@target,help,nodead] Leap of Faith|r
 |cffccccccPulls an ally out of lethal mechanics on mouseover.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — HOLY PRIEST (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeCowl of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRobes of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of the Broken Fault|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeBlight Hurlers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Broken Pact|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Legs:|r |cffa335eeLegwraps of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eeToxic Tornado Treads|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeSignet of the Dinomancers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Acid-Grooved Tooth|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — HOLY PRIEST (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeCowl of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Shoulders:|r |cffa335eeMantle of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeRobes of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of the Broken Fault|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeHandwraps of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeSash of the Last Guardian|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeSandals of Two Little Bees|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Ring 2:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 2:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Main Hand:|r |cffa335eeHellscream's Warmace|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eePurehearted Cricket Cage|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Vestments T16 makes Circle of Healing & Prayer of Mending trigger Serendipity (faster, cheaper Prayer of Healing!); |cffa335eeBlight Hurlers|r replaces T16 Hands with ideal Haste + Mastery stats.
-   |cff66ccff»|r |cffa335eeBlight Hurlers|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth on long progression fights where extra Spirit regeneration is needed.
-   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 Priest weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["PRIEST_Shadow"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582]|r — #1 BiS healing trinket; replace T15 trinkets ASAP before going for HC (Sha of Pride).
+   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582]|r — #2 BiS healing trinket (Siegecrafter).
+   |cff66ccff»|r |cffa335eeNazgrim's Burnished Insignia|r |cffff8000[572 -> 588]|r — viable alternative if one of the top two trinkets does not drop (Nazgrim).
+
+• |cffffd100Set Bonuses & Gearing:|r Tier 16 2-piece bonus is a must-have ASAP. Aim for Tier 16 4-piece bonus if raiding 25-man (otherwise ignore it). Always prioritise Tier pieces over higher ilvl non-set items.]=],
+}
+
+TG.TwinStarGuides["PRIEST_Shadow"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit / Spirit (15.00% / 5,100)|r > |cffff9933Haste (to Breakpoint)|r > |cffff9933Critical Strike|r > |cffcc88ffMastery (Shadowy Recall)|r > |cffff9933Haste|r
@@ -3042,37 +3139,36 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
 |cff66ccff/cast [@mouseover,help,nodead][@player] Power Word: Shield|r
 |cffccccccApplies instant Body and Soul speed boost on mouseover or self without dropping target.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — SHADOW PRIEST (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHood of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeShoulderguards of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRaiment of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeAvool's Ancestral Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Hands:|r |cffa335eeGloves of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Broken Pact|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Feet:|r |cffa335eeSandals of Two Little Bees|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — SHADOW PRIEST (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHood of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeAshflare Pendant|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderguards of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeRaiment of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Broken Causation|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeBelt of Ominous Trembles|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of the Ternion Glory|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeSha-Seared Sandals|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Ring 1:|r |cffa335eeExtinguished Ember of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 2:|r |cffa335eePetrified Pennyroyal Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Main Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Regalia T16 increases Mind Blast & Shadow Word: Death damage by 20% after consuming 3 Shadow Orbs; |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with massive Haste + Mastery and 2 Red Sockets (Spirit converts 1:1 to Hit via Twisted Faith!).
-   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Council / Multi-Dot Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on Council fights to snapshot SW:Pain & Vampiric Touch at 10 stacks.
-   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeGaze of Arrogance|r — Top 588 2H Staff with native Crit + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeGaze of Arrogance|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 Shadow weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["ROGUE_Assassination"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #1 BiS trinket; get any version ASAP (Immerseus).
+   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582]|r — #2 high-skillcap DoT snapshotting trinket (Garrosh).
+   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588]|r — passive Multistrike alternative, easier to use than Black Blood (Dark Shamans).
+   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r |cffff8000[572 -> 588]|r — strong situational Cleave trinket for multi-target/add fights (Malkorok).
+
+• |cffffd100Set Bonuses & Gearing:|r Tier 16 2P is a must-have ASAP (553 T16 2P > 543 T15 4P). Humans prefer Spirit over Hit on identical items due to The Human Spirit (+3% Spirit). Always prioritise Tier pieces over higher ilvl non-set items.]=],
+}
+
+TG.TwinStarGuides["ROGUE_Assassination"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff00ff96Agility|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffcc88ffMastery (Potent Poisons)|r > |cffff9933Haste|r > |cffccccccCritical Strike|r
@@ -3147,36 +3243,35 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
 |cff66ccff#showtooltip Redirect|r
 |cff66ccff/cast [@focus,exists][@target] Redirect|r
 |cffccccccTransfers combo points onto a priority add without dropping your main target.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — ASSASSINATION ROGUE (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBomber's Blackened Wristwatch|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGloves of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eePandaren Roofsprinters|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand (1.80 Dagger):|r |cffa335eeNazgrim's Gutripper|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Off-Hand (1.80 Dagger):|r |cffa335eeHvitserk's Formidable Shanker|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
+[6] = [=[|cffffd100BIS GEAR LIST — ASSASSINATION ROGUE (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelmet of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeLaser Burn Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLegguards of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeStonetoe's Tormented Treads|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Trinket 2:|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Main Hand:|r |cffa335eeNazgrim's Gutripper|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eeHellscream's Razor|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 increases Mutilate & Dispatch Crit chance by 10% per stack (up to +30% Crit!); |cffa335eeRiou's Vigilant Leggings|r replaces T16 Legs with massive Mastery + Crit + 3 Sockets!
-   |cff66ccff»|r |cffa335eeRiou's Vigilant Leggings|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd1001.80 Dual-Dagger Rule:|r Assassination MUST equip 1.80 speed daggers in BOTH hands to cast Mutilate & Dispatch (you can also dual-wield two |cffa335eeNazgrim's Gutripper|r or |cffa335eeNorushen's Shortblade|r).
-   |cff66ccff»|r |cffa335eeNazgrim's Gutripper|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeNorushen's Shortblade|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Short Burst Trinket:|r |cffa335eeTicking Ebon Detonator|r — Ramping Agility proc if Haromm's Talisman hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r 2x |cffe6cc80Hellscream's Razor|r — Best pre-588 daggers (4 Red Sockets total!).
-   |cff66ccff»|r |cffe6cc80Hellscream's Razor|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["ROGUE_Combat"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #1 theoretical BiS trinket (Dark Shamans).
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[566 -> 582]|r — #2 theoretical BiS trinket (Siegecrafter).
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582]|r — #3 theoretical, but top in practice due to predictable ICD procs and Cloak of Shadows CDR (mandatory on HC Blackfuse/Garrosh) (Sha of Pride).
+
+• |cffffd100Weapons, Set Bonuses & Gearing:|r Always use Daggers in both hands (highest damage dagger in MH). Hellscream's Razor [574 -> 590] is best unless you get a 572/588 WF Dagger. Tier 16 2P is a must-have ASAP (4P is good, lower priority). Always prioritise Tier pieces over higher ilvl non-set items.]=],
+}
+
+TG.TwinStarGuides["ROGUE_Combat"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff00ff96Agility|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffff9933Haste|r > |cffcc88ffMastery (Main Gauche)|r > |cffccccccCritical Strike|r
@@ -3252,36 +3347,36 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
 |cff66ccff/cast [mod:ctrl,@focus,exists][@target] Kick|r
 |cffccccccKicks your current target normally, or your focus target when holding Ctrl.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — COMBAT ROGUE (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBomber's Blackened Wristwatch|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGloves of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eePandaren Roofsprinters|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand (2.60 Slow):|r |cffa335eeSoftfoot's Last Resort|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Off-Hand (1.80 Dagger):|r |cffa335eeHvitserk's Formidable Shanker|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
+[6] = [=[|cffffd100BIS GEAR LIST — COMBAT ROGUE (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelmet of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeLaser Burn Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLegguards of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeStonetoe's Tormented Treads|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Main Hand:|r |cffa335eeSeismic Bore|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Off-Hand:|r |cffa335eeNazgrim's Gutripper|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Weapon Speed Rule:|r 4-Set T16 amplifies Sinister Strike & Revealing Strike damage; always use a **slow 2.60 Main-Hand** (|cffa335eeSoftfoot's Last Resort|r or |cffa335eeEnchanted Shao-Tien Saber|r for Human Sword Expertise) + **fast 1.80 Off-Hand Dagger** for maximum Combat Potency Energy!
-   |cff66ccff»|r |cffa335eeSoftfoot's Last Resort|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeEnchanted Shao-Tien Saber|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Short Burst Trinket:|r |cffa335eeTicking Ebon Detonator|r — Ramping Agility proc if Haromm's Talisman hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's Cleaver|r (2.60 MH) + |cffe6cc80Hellscream's Razor|r (1.80 OH) — Best pre-588 Combat weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Cleaver|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Razor|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80582 HC Heirloom|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["ROGUE_Subtlety"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582]|r — #1 BiS trinket by far; get any version ASAP (Sha of Pride).
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #2 BiS trinket for single-target (Dark Shamans).
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[566 -> 582]|r — #3 alternative secondary trinket (Siegecrafter).
+   |cff66ccff»|r |cffa335eeSigil of Rampage|r |cffff8000[566 -> 582]|r — best secondary trinket on constant-cleave fights like Galakras (Spoils).
+
+• |cffffd100Weapons, Set Bonuses & Gearing:|r Always use a 2.6 speed weapon in MH (highest damage weapon in MH); OH can be a Dagger or 2.6 speed weapon (Combat Potency). Hellscream's Cleaver / Hellscream's Razor [574 -> 590] are best unless you get 572/588 WF weapons. Keep T15 4P until you get T16 2P + high ilvl off-sets or T16 4P. Always prioritise Tier pieces over higher ilvl non-set items.]=],
+}
+
+TG.TwinStarGuides["ROGUE_Subtlety"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff00ff96Agility|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffcc88ffMastery (Executioner)|r > |cffff9933Haste|r > |cffccccccCritical Strike|r
@@ -3360,35 +3455,36 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
 |cff66ccff/cast [mod:ctrl,@focus,exists][@target] Kick|r
 |cffccccccInterrupts your current target normally, or your focus target when holding Ctrl.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — SUBTLETY ROGUE (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBomber's Blackened Wristwatch|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGloves of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeRiou's Vigilant Leggings|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Feet:|r |cffa335eePandaren Roofsprinters|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand (1.80 Dagger):|r |cffa335eeHvitserk's Formidable Shanker|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Off-Hand (1.80 Dagger):|r |cffa335eeNazgrim's Gutripper|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
+[6] = [=[|cffffd100BIS GEAR LIST — SUBTLETY ROGUE (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelmet of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeLaser Burn Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGloves of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDamron's Belt of Darkness|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLegguards of the Barbed Assassin|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeStonetoe's Tormented Treads|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Main Hand:|r |cffa335eeNazgrim's Gutripper|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eeHellscream's Razor|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes every 4th Ambush cost 0 Energy and generate +2 Combo Points during Shadow Dance; |cffa335eeRiou's Vigilant Leggings|r replaces T16 Legs with massive Mastery + Crit + 3 Sockets!
-   |cff66ccff»|r |cffa335eeRiou's Vigilant Leggings|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd1001.80 Main-Hand Dagger Rule:|r Subtlety MUST equip a 1.80 Dagger in Main-Hand for Ambush & Backstab (Off-Hand can also be |cffa335eeNorushen's Shortblade|r).
-   |cff66ccff»|r |cffa335eeNorushen's Shortblade|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Short Burst Trinket:|r |cffa335eeTicking Ebon Detonator|r — Ramping Agility proc that aligns with 1m Shadow Dance windows.
-   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r 2x |cffe6cc80Hellscream's Razor|r — Best pre-588 daggers (4 Red Sockets total!).
-   |cff66ccff»|r |cffe6cc80Hellscream's Razor|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["SHAMAN_Elemental"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582]|r — #1 BiS trinket by far; get any version ASAP (Sha of Pride).
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #2 BiS trinket for single-target (Dark Shamans).
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[566 -> 582]|r — #3 alternative secondary trinket (Siegecrafter).
+   |cff66ccff»|r |cffa335eeSigil of Rampage|r |cffff8000[566 -> 582]|r — best secondary trinket on constant-cleave fights like Galakras (Spoils).
+
+• |cffffd100Weapons, Set Bonuses & Gearing:|r Always use Daggers in both hands (highest damage dagger in MH). Hellscream's Razor [574 -> 590] is best unless you get a 572/588 WF Dagger (or a 2.6 OH weapon at least +20 ilvls higher than your OH Dagger). Replace T15 immediately for higher ilvl; aim for T16 2P (very good), only use T16 4P if you lack higher ilvl off-sets. Always prioritise Tier pieces over higher ilvl non-set items.]=],
+}
+
+TG.TwinStarGuides["SHAMAN_Elemental"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit / Spirit (15.00% / 5,100)|r > |cffcc88ffMastery (Elemental Overload)|r > |cffff9933Haste|r > |cffccccccCritical Strike|r
@@ -3464,35 +3560,32 @@ TG.TwinStarGuides["PRIEST_Holy"] = {
 |cff66ccff/cast Ancestral Swiftness|r
 |cff66ccff/cast Lightning Bolt|r
 |cffccccccFires an instant Lightning Bolt while moving.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — ELEMENTAL SHAMAN (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHeadpiece of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeHauberk of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeCavemaker Wristguards|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Hands:|r |cffa335eeGloves of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Iron Prison|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Feet:|r |cffa335eeSabatons of Defilement|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Shield:|r |cffa335eeNorushen's Enigmatic Barrier|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
+[6] = [=[|cffffd100BIS GEAR LIST — ELEMENTAL SHAMAN (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHeadpiece of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderwraps of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeHauberk of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeCavemaker Wristguards|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGloves of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeBelt of the Iron Prison|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLeggings of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeTreads of Autonomic Motion|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Ring 2:|r |cffa335eeSeal of Sullen Fury|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Main Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Off-Hand:|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 makes Fulmination summon Lightning Elementals that spam high-damage Lightning Bolts; |cffa335eeLeggings of Unabashed Anger|r (Mail Legs!) replaces T16 Legs with pure Crit + Mastery + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLeggings of Unabashed Anger|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy AoE Cleave Trinket:|r |cffa335eeFrenzied Crystal of Rage|r — Swaps in for Kardris' Toxic Totem on sustained 3+ target AoE fights (Galakras, Spoils, Garrosh).
-   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r — Equal 588 Off-Hand with Mastery + Haste if Norushen's Shield hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeRevelations of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's Warmace|r + |cffe6cc80Hellscream's Barrier|r — Best pre-588 Elemental weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Warmace|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Barrier|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #1 BiS trinket for both single-target and AoE fights (Immerseus).
+   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588]|r — #2 BiS trinket for single-target fights (Dark Shamans).
+   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r |cffff8000[572 -> 588]|r — #2 BiS trinket for AoE fights (Malkorok).
+
+• |cffffd100Set Bonuses & Gearing:|r For single-target fights, Tier 15 set bonuses are very strong — keep T15 until you get much higher ilvl T16 pieces (e.g. wait for 2P HC T16 before breaking 4P HC T15). For multi-target/AoE fights, T15 bonuses are worthless, so drop them immediately. Always prioritise Tier pieces over higher ilvl non-set items.]=],
 }
 TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
@@ -3567,35 +3660,36 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 |cff66ccff/cast Ancestral Swiftness|r
 |cff66ccff/cast Lightning Bolt|r
 |cffccccccInstant Lightning Bolt or Chain Lightning when moving out of melee.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — ENHANCEMENT SHAMAN (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Shoulders:|r |cffa335eeSpaulders of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeCuirass of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Hands:|r |cffa335eeGrips of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeArrowflight Girdle|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Unabashed Anger|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Feet:|r |cffa335eeMinelayer's Padded Boots|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Ring 1:|r |cffa335eeKil'ruk's Band of Ascendancy|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Ring 2:|r |cffa335eeReality Ripper Ring|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Trinket 1:|r |cffa335eeAssurance of Consequence|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand (2.60 Slow):|r |cffa335eeKorven's Crimson Crescent|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Off-Hand (2.60 Slow):|r |cffa335eeSeismic Bore|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
+[6] = [=[|cffffd100BIS GEAR LIST — ENHANCEMENT SHAMAN (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeHelmet of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeImmerseus' Crystalline Eye|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Shoulders:|r |cffa335eeSpaulders of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Fen-Yu, Fury of Xuen|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeCuirass of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBracers of Infinite Pipes|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Hands:|r |cffa335eeGrips of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeCannoneer's Multipocket Gunbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Legs:|r |cffa335eeLegguards of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Paragons)|r
+• |cffffd100Feet:|r |cffa335eeMinelayer's Padded Boots|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of Restless Energy|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Ring 2:|r |cffa335eeSwift Serpent Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Trinket 2:|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Main Hand:|r |cffa335eeSeismic Bore|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Off-Hand:|r |cffa335eeHellscream's Cleaver|r |cffff8000[574 -> 590 4/4 Heirloom]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battlegear T16 triggers free Fire Nova & Stormstrike resets; |cffa335eeLeggings of Unabashed Anger|r replaces T16 Legs with massive Mastery + Crit + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLeggings of Unabashed Anger|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd1002x 2.60 Slow Weapon Rule:|r Enhancement MUST dual-wield two slow 2.60 Agility weapons (|cffa335eeSoftfoot's Last Resort|r is an equal 588 2.60 Fist option; Orcs gain +1% Expertise with Axes/Fists).
-   |cff66ccff»|r |cffa335eeSoftfoot's Last Resort|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Short Burst Trinket:|r |cffa335eeTicking Ebon Detonator|r — Ramping Agility proc to sync with Ascendance + Feral Spirit.
-   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r 2x |cffe6cc80Hellscream's Cleaver|r — Best pre-588 2.60 Axes (4 Red Sockets total!).
-   |cff66ccff»|r |cffe6cc80Hellscream's Cleaver|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["SHAMAN_Restoration"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeHaromm's Talisman|r |cffff8000[572 -> 588]|r — #1 BiS trinket in all situations (Dark Shamans).
+   |cff66ccff»|r |cffa335eeAssurance of Consequence|r |cffff8000[566 -> 582]|r — #2 BiS single-target trinket for most fight lengths (Sha of Pride).
+   |cff66ccff»|r |cffa335eeTicking Ebon Detonator|r |cffff8000[566 -> 582]|r — strong situational swap for AoE and specific fight lengths (Siegecrafter).
+   |cff66ccff»|r |cffa335eeSigil of Rampage|r |cffff8000[566 -> 582]|r — best AoE trinket if 3+ targets are up on average (Spoils).
+
+• |cffffd100Weapons, Set Bonuses & Gearing:|r Always dual-wield slow 2.60 Fist Weapons, 1H Axes, or 1H Maces (higher damage weapon in MH). Seismic Bore [572 -> 588] and Korven's Crimson Crescent [566 -> 582] are top; Softfoot's Last Resort is weakest (Hit/Crit). Without WF weapons, Hellscream's Cleaver [574 -> 590] is best. Drop T15 as soon as you get T16 bonuses. Always prioritise Tier pieces over higher ilvl non-set items.]=],
+}
+
+TG.TwinStarGuides["SHAMAN_Restoration"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff00ff88Spirit (to Comfort)|r > |cff66ccffIntellect|r > |cffff9933Haste (to Soft Cap)|r > |cffccccccCritical Strike|r > |cffcc88ffMastery (Deep Healing)|r
@@ -3683,36 +3777,34 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 |cff66ccff/cast Elemental Mastery|r
 |cff66ccff/cast Healing Tide Totem|r
 |cffccccccAdds +30% Haste for extra Healing Tide Totem ticks.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — RESTORATION SHAMAN (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeFaceguard of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeTunic of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeCavemaker Wristguards|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Hands:|r |cffa335eeHandwraps of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeChitin-Link Chain Belt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Legs:|r |cffa335eeShadow-Binder's Kilt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Feet:|r |cffa335eeSabatons of Defilement|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Ring 2:|r |cffa335eeSignet of the Dinomancers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Acid-Grooved Tooth|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Main-Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Shield:|r |cffa335eeNorushen's Enigmatic Barrier|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
+[6] = [=[|cffffd100BIS GEAR LIST — RESTORATION SHAMAN (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeFaceguard of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeNecklace of Fading Light|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeShoulderguards of Dark Meditations|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Cloak:|r |cffff8000Jina-Kang, Kindness of Chi-Ji|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeTunic of Celestial Harmony|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeCavemaker Wristguards|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Hands:|r |cffa335eeGrips of Tidal Force|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Waist:|r |cffa335eeBelt of the Iron Prison|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeShadow-Binder's Kilt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Feet:|r |cffa335eeSabatons of Defilement|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Ring 1:|r |cffa335eeSeal of Eternal Sorrow|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Ring 2:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Trinket 1:|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Trinket 2:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Main Hand:|r |cffa335eeKardris' Scepter|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Off-Hand:|r |cffa335eeJuggernaut's Power Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Vestments T16 causes Healing Rain & Chain Heal to summon Spiritwalkers that cast free smart-heals; |cffa335eeShadow-Binder's Kilt|r replaces T16 Legs with top Spirit + Crit stats!
-   |cff66ccff»|r |cffa335eeShadow-Binder's Kilt|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy Mana Regen Trinket:|r |cffa335eeDysmorphic Samophlange of Discontinuity|r — Replaces Thok's Tooth on heavy progression fights where extra Spirit regeneration is needed.
-   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 Haste Shield:|r |cffa335eeVisage of the Monstrous|r — Equal 588 Shield with Spirit + Haste to reach the 8,882 / 15,316 Haste cap.
-   |cff66ccff»|r |cffa335eeVisage of the Monstrous|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's Warmace|r + |cffe6cc80Hellscream's Barrier|r — Best pre-588 Restoration weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Warmace|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Barrier|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["WARLOCK_Affliction"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePrismatic Prison of Pride|r |cffff8000[566 -> 582]|r — #1 BiS healer trinket; higher ilvl is always better (Sha of Pride).
+   |cff66ccff»|r |cffa335eeDysmorphic Samophlange of Discontinuity|r |cffff8000[566 -> 582]|r — #2 BiS healer trinket; higher ilvl is always better (Siegecrafter).
+
+• |cffffd100Set Bonuses, Haste Caps & Gearing:|r For progression, stick to Tier 15 2-piece (extra Healing Stream Totem target gives another player 10% DR via Glyph of Healing Stream Totem) and aim for the 49.98% Haste cap. After progression, switch to Tier 16 2-piece and drop to the 33.29% Haste cap (since T16 pieces have Mastery). Always prioritise Tier pieces over higher ilvl non-set items.]=],
+}
+
+TG.TwinStarGuides["WARLOCK_Affliction"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit (15.00% / 5,100)|r > |cffff9933Haste (to Breakpoint)|r > |cffcc88ffMastery (Potent Afflictions)|r > |cffff9933Haste|r > |cffccccccCritical Strike|r
@@ -3810,37 +3902,39 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 |cff66ccff/cast [@mouseover,help,nodead][@target] Soulstone|r
 |cffccccccFast combat rez on raid frames without losing your boss target.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — AFFLICTION WARLOCK (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHood of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRobes of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeAvool's Ancestral Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Hands:|r |cffa335eeGloves of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Broken Pact|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Feet:|r |cffa335eeBone-Inlaid Sandals|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Main-Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — AFFLICTION WARLOCK (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeT16 Set Helm|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeGuardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeT16 Set Mantle|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho Cloak|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeT16 Set Robes|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBroken Causation|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeT16 Set Gloves|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeMiasmic Skullbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Legs:|r |cffa335eeFurious Flame|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeUnresolved Shadows|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Ring 1:|r |cffa335eeGalakras Ember|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 2:|r |cffa335eePennyroyal Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eeBlack Blood|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Trinket 2:|r |cffa335eePurified Bindings|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Main Hand:|r |cffa335eeArcweaver Sword|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eePower Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Regalia T16 grants +15% Crit to Malefic Grasp/Drain Soul and triggers frequent Haunt Soul Shard refunds; |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with pure Haste + Mastery + 2 Red Sockets (zero wasted Spirit!).
-   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Movement / Short-Fight Trinkets:|r |cffa335eeKardris' Toxic Totem|r (best before Black Blood) or |cffa335eeFrenzied Crystal of Rage|r (heavy cleave fights).
-   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeLever of the Megantholithic Apparatus|r — Top 588 DPS 2H Staff with native Hit + Mastery (frees up Hit reforges into Haste/Mastery; or Gaze of Arrogance for Crit + Mastery) if 1H + Off-Hand haven't dropped yet.
-   |cff66ccff»|r |cffa335eeLever of the Megantholithic Apparatus|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["WARLOCK_Demonology"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582]|r — #1 BiS trinket; get any version ASAP and refresh DoTs at 10 stacks (Garrosh).
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #2 BiS trinket once near full Heroic gear (Immerseus).
+   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588]|r — best #2 trinket before full Heroic gear (Dark Shamans).
+   |cff66ccff»|r |cffa335eeWushoolay's Final Choice|r |cffff8000[535 -> 543]|r — strong early #2 option until Kardris' Toxic Totem (Council of Elders).
+   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r |cffff8000[572 -> 588]|r — best #2 trinket on cleave encounters (Malkorok).
+
+• |cffffd100Set Bonuses & Gearing:|r Grab Tier 16 2P/4P ASAP and drop Tier 15 whenever you get higher ilvl gear (always prioritise Tier pieces over non-sets). With all 5 T16 pieces at equal ilvl, swap the legs to:
+
+   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588]|r — best off-set piece of equal or higher ilvl (Iron Juggernaut).]=],
+}
+
+TG.TwinStarGuides["WARLOCK_Demonology"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit (15.00% / 5,100)|r > |cffff9933Haste (to Breakpoint)|r > |cffcc88ffMastery (Master Demonologist)|r > |cffccccccCritical Strike|r > |cffff9933Haste|r
@@ -3922,36 +4016,37 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 |cff66ccff/cast [@mouseover,help][@target] Soulstone|r
 |cffccccccInstant mouseover combat rez on raid frames.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — DEMONOLOGY WARLOCK (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHood of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRobes of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeAvool's Ancestral Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Hands:|r |cffa335eeGloves of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Broken Pact|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Feet:|r |cffa335eeBone-Inlaid Sandals|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Main-Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — DEMONOLOGY WARLOCK (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeT16 Set Helm|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeGuardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeT16 Set Mantle|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho Cloak|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeT16 Set Robes|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBroken Causation|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeT16 Set Gloves|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeMiasmic Skullbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Legs:|r |cffa335eeFurious Flame|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeToxic Tornado|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeGalakras Ember|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 2:|r |cffa335eePennyroyal Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeBlack Blood|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Main Hand:|r |cffa335eeArcweaver Sword|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eePower Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Regalia T16 causes Hand of Gul'dan & Chaos Wave to empower your Demons & trigger free Soul Fires; |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with pure Haste + Mastery + 2 Red Sockets!
-   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Heavy AoE Cleave Trinket:|r |cffa335eeFrenzied Crystal of Rage|r — Replaces Black Blood on heavy multi-target fights (Galakras, Spoils, Garrosh).
-   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 2H Staff with native Haste + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven\'t dropped yet.
-   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["WARLOCK_Destruction"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #1 BiS trinket by far; grab any version ASAP and upgrade it (Immerseus).
+   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r |cffff8000[566 -> 582]|r — #2 BiS on single-target fights; refresh DoTs at 10 stacks (Garrosh).
+   |cff66ccff»|r |cffa335eeFrenzied Crystal of Rage|r |cffff8000[572 -> 588]|r — #2 BiS on cleave encounters (Malkorok).
+
+• |cffffd100Set Bonuses & Gearing:|r Both Tier 16 bonuses are strong — get them ASAP and drop Tier 15 whenever you get higher ilvl gear (always prioritise Tier pieces over non-sets). With all 5 T16 pieces at equal ilvl, swap the legs to:
+
+   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588]|r — best off-set piece of equal or higher ilvl (Iron Juggernaut).]=],
+}
+
+TG.TwinStarGuides["WARLOCK_Destruction"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff66ccffIntellect|r > |cff00ff88Hit (15.00% / 5,100)|r > |cffcc88ffMastery (Emberstorm)|r > |cffccccccCritical Strike|r > |cffff9933Haste|r
@@ -4030,36 +4125,36 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 |cff66ccff/cast [@mouseover,help][@target] Soulstone|r
 |cffccccccFast combat rez on raid frames without dropping your boss target.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — DESTRUCTION WARLOCK (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHood of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeUntainted Guardian's Chain|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeMantle of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Xing-Ho, Breath of Yu'lon|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeRobes of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeAvool's Ancestral Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Spoils of Pandaria)|r
-• |cffffd100Hands:|r |cffa335eeGloves of the Horned Nightmare|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeBelt of the Broken Pact|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Legs:|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Feet:|r |cffa335eeBone-Inlaid Sandals|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Ring 1:|r |cffa335eeLaser-Slice Signet|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Ring 2:|r |cffa335eeIyyokuk's Hereditary Seal|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Paragons of the Klaxxi)|r
-• |cffffd100Trinket 1:|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Trinket 2:|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Kor'kron Dark Shaman)|r
-• |cffffd100Main-Hand:|r |cffa335eeArcweaver Spell Sword|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Off-Hand:|r |cffa335eeRevelations of Y'Shaarj|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — DESTRUCTION WARLOCK (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeT16 Set Helm|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeGuardian's Chain|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Shoulders:|r |cffa335eeT16 Set Mantle|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Xing-Ho Cloak|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeT16 Set Robes|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBroken Causation|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Hands:|r |cffa335eeT16 Set Gloves|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeMiasmic Skullbelt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Legs:|r |cffa335eeFurious Flame|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Feet:|r |cffa335eeToxic Tornado|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeGalakras Ember|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Ring 2:|r |cffa335eePennyroyal Ring|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eePurified Bindings|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Trinket 2:|r |cffa335eeKardris Totem|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Main Hand:|r |cffa335eeArcweaver Sword|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Off-Hand:|r |cffa335eePower Core|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 2-Set T16 is weak, so keep T15 4-Set until you have 4-Set T16 (+15% Crit when filling a Burning Ember — huge Chaos Bolt amp!); |cffa335eeLeggings of Furious Flame|r replaces T16 Legs with top Mastery + 2 Red Sockets!
-   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd10010-Stack Chaos Bolt Trinket:|r |cffa335eeBlack Blood of Y'Shaarj|r — Replaces Kardris' Toxic Totem on single-target fights to unload 3–4 Chaos Bolts at 10 Intellect stacks!
-   |cff66ccff»|r |cffa335eeBlack Blood of Y'Shaarj|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Staff:|r |cffa335eeDrakebinder Greatstaff|r — Top 588 2H Staff with native Haste + Mastery (or |cffa335eeLever of the Megantholithic Apparatus|r for Hit + Mastery) if 1H + Off-Hand haven\'t dropped yet.
-   |cff66ccff»|r |cffa335eeDrakebinder Greatstaff|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's War Staff|r / |cffe6cc80Hellscream's Tome of Destruction|r — Best pre-588 caster weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's War Staff|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Tome of Destruction|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["WARRIOR_Arms"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eePurified Bindings of Immerseus|r |cffff8000[572 -> 588]|r — #1 BiS trinket by far; grab any version ASAP and upgrade it (Immerseus).
+   |cff66ccff»|r |cffa335eeKardris' Toxic Totem|r |cffff8000[572 -> 588]|r — #2 BiS trinket (Dark Shamans).
+
+• |cffffd100Set Bonuses & Gearing:|r Tier 16 4P is very strong, while Tier 16 2P is weak — hold off equipping set pieces over stronger non-sets until you have all 4 pieces (drop T15 whenever you get higher ilvl gear). With all 5 T16 pieces at equal ilvl, swap the legs to:
+
+   |cff66ccff»|r |cffa335eeLeggings of Furious Flame|r |cffff8000[572 -> 588]|r — best off-set piece of equal or higher ilvl (Iron Juggernaut).]=],
+}
+
+TG.TwinStarGuides["WARRIOR_Arms"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cffff4444Strength|r > |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffccccccCritical Strike|r > |cffcc88ffMastery (Strikes of Opportunity)|r > |cffff9933Haste|r
@@ -4135,34 +4230,34 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 |cff66ccff/cast !Heroic Leap|r
 |cffccccccKeeps the targeting reticle active even if you spam the keybind.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — ARMS WARRIOR (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eePauldrons of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeBattleplate of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Blind Hatred|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeGauntlets of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeGreaves of Sublime Superiority|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeSignet of Bloodied Fury|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Trinket 1:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Two-Hand Weapon:|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
+[6] = [=[|cffffd100BIS GEAR LIST — ARMS WARRIOR (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeT16 Set Helm|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeMalkorok's Dog Tags|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Shoulders:|r |cffa335eeT16 Set Pauldrons|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Cloak:|r |cffff8000Gong-Lu Cloak|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeT16 Set Battleplate|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Wrists:|r |cffa335eeBubble-Burst Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Hands:|r |cffa335eeT16 Set Gauntlets|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDemolisher's Belt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Legs:|r |cffa335eeWillful Doom|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Feet:|r |cffa335eeWolf-Rider Spurs|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeSorrowpath Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Weapon:|r |cffa335eeXal'atoh, Gorehowl|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set Battleplate T16 makes Mortal Strike grant a free +10% damage Execute regardless of target HP; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with Expertise + Mastery + 2 Red Sockets!
-   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Human 2H Sword (Expertise Racial):|r |cffa335eeGreatsword of Pride's Fall|r — Equal 588 2H weapon and #1 choice for Human Alliance Arms (+1% Sword Expertise).
-   |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 588 2H Polearm:|r |cffa335eeBritomart's Jagged Pike|r — Strong Expertise + Crit Polearm if Xal'atoh hasn't dropped yet.
-   |cff66ccff»|r |cffa335eeBritomart's Jagged Pike|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirloom:|r |cffe6cc80Hellscream's Decapitator|r — Best pre-588 2H Axe with Crit/Mastery + 2 Red Sockets.
-   |cff66ccff»|r |cffe6cc80Hellscream's Decapitator|r  |cffff8000[582 HC Heirloom]|r
-]=],
-}TG.TwinStarGuides["WARRIOR_Fury"] = {
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets & Weapon:|r
+
+   |cff66ccff»|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588]|r — #1 BiS trinket (Galakras).
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582]|r — #2 BiS trinket (Thok).
+   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[566 -> 582]|r — #1 BiS 2H weapon for Arms Warrior (Garrosh).
+
+• |cffffd100Set Bonuses & Gearing:|r Tier 16 2P vastly beats Tier 15 4P — break T15 4P immediately even for T16 Flex/LFR. Use T16 4P on single-target; stick to T16 2P on AoE. Prioritise Tier pieces over higher ilvl non-sets (best off-set: Legplates of Willful Doom).]=],
+}
+
+TG.TwinStarGuides["WARRIOR_Fury"] = {
 [1] = [=[|cffffd100STAT PRIORITY (MoP 5.4.8 — TwinStar Helios SoO)|r
 
 |cff00ff88Hit (7.50% / 2,550)|r = |cff00ff88Expertise (7.50% / 2,550)|r > |cffccccccCritical Strike|r > |cffcc88ffMastery|r > |cffff4444Strength|r |cffaaaaaa(w/ Thok's Tail Tip; Str > Crit before)|r > |cffff9933Haste|r
@@ -4238,35 +4333,40 @@ TG.TwinStarGuides["SHAMAN_Enhancement"] = {
 |cff66ccff/cast !Heroic Leap|r
 |cffccccccKeeps the targeting reticle active even if you spam the keybind.|r
 ]=],
-[6] = [=[|cffffd100BIS GEAR LIST — FURY WARRIOR (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeHelmet of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eePauldrons of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Gong-Lu, Strength of Xuen|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeBattleplate of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBracers of Blind Hatred|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Hands:|r |cffa335eeGauntlets of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeDemolisher's Reinforced Belt|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeGreaves of Sublime Superiority|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Ring 1:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeSignet of Bloodied Fury|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Trinket 1:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Galakras)|r
-• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Main-Hand (Titan's Grip):|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Garrosh Hellscream)|r
-• |cffffd100Off-Hand (Titan's Grip):|r |cffa335eeGreatsword of Pride's Fall|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Sha of Pride)|r
+[6] = [=[|cffffd100BIS GEAR LIST — FURY WARRIOR (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeT16 Set Helm|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Neck:|r |cffa335eeMalkorok's Dog Tags|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Shoulders:|r |cffa335eeDarkfallen Plates|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Cloak:|r |cffff8000Gong-Lu Cloak|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeShamanic Mirrors|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Wrists:|r |cffa335eeBubble-Burst Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Hands:|r |cffa335eeT16 Set Gauntlets|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Nazgrim)|r
+• |cffffd100Waist:|r |cffa335eeDemolisher's Belt|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Legs:|r |cffa335eeWillful Doom|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Feet:|r |cffa335eeWolf-Rider Spurs|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeSorrowpath Signet|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Trinket 1:|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 2:|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok)|r
+• |cffffd100Main Hand:|r |cffa335eeXal'atoh, Gorehowl|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
+• |cffffd100Off-Hand:|r |cffa335eeXal'atoh, Gorehowl|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1002-Set vs 4-Set T16 Logic:|r Break 4-Set T15 immediately for 2-Set T16 (Head + Hands); in full 588 WF gear, 2-Set T16 + 588 WF Chest/Shoulders/Legs slightly beats 4-Set T16!
-• |cffffd100Titan's Grip 2H Alternatives:|r You can dual-wield two |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r (Orc +1% Axe Exp) or two |cffa335eeGreatsword of Pride's Fall|r (Human +1% Sword Exp) or |cffa335eeBritomart's Jagged Pike|r.
-   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeGreatsword of Pride's Fall|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeBritomart's Jagged Pike|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Single-Minded Fury (2x 1H):|r |cffa335eeMalkorok's Skullcleaver|r — Top 588 1H Axe if playing SMF (Titan's Grip 2x 2H is ahead in SoO gear).
-   |cff66ccff»|r |cffa335eeMalkorok's Skullcleaver|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r 2x |cffe6cc80Hellscream's Decapitator|r — Best pre-588 Titan's Grip weapons (4 Red Sockets total!).
-   |cff66ccff»|r |cffe6cc80Hellscream's Decapitator|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeEvil Eye of Galakras|r |cffff8000[572 -> 588]|r — #1 BiS trinket (Galakras).
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582]|r — #2 BiS trinket (Thok).
+
+• |cffffd100Top Weapons:|r
+
+   |cff66ccff»|r |cffa335eeXal'atoh, Desecrated Image of Gorehowl|r |cffff8000[566 -> 582]|r — #1 BiS 2H weapon (2x for Titan's Grip) (Garrosh).
+   |cff66ccff»|r |cffa335eeMalkorok's Skullcleaver|r |cffff8000[572 -> 588]|r — #1 BiS 1H weapon (2x for Single-Minded Fury) (Malkorok).
+
+• |cffffd100Set Bonuses & Off-Set Pieces:|r Tier 16 2P (Head + Hands) vastly beats Tier 15 4P — break T15 4P ASAP even for Flex/LFR. Skip T16 4P once you get equal ilvl well-itemised off-sets:
+
+   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588]|r — best off-set Legs (Malkorok).
+   |cff66ccff»|r |cffa335eeDarkfallen Shoulderplates|r |cffff8000[572 -> 588]|r — best off-set Shoulders (Fallen Protectors).
+   |cff66ccff»|r |cffa335eeBreastplate of Shamanic Mirrors|r |cffff8000[572 -> 588]|r — best off-set Chest (Dark Shamans).]=],
 }
 
 TG.TwinStarGuides["WARRIOR_Protection"] = {
@@ -4356,37 +4456,54 @@ TG.TwinStarGuides["WARRIOR_Protection"] = {
 |cff66ccff#showtooltip Heroic Leap|r
 |cff66ccff/cast !Heroic Leap|r
 |cffccccccKeeps the targeting reticle active even if you spam the keybind.|r]=],
-[6] = [=[|cffffd100BIS GEAR LIST — PROTECTION WARRIOR (MoP 5.4.8 — TwinStar Helios)|r
-• |cffffd100Head:|r |cffa335eeFaceguard of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Neck:|r |cffa335eeMalkorok's Tainted Dog Tags|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Shoulders:|r |cffa335eeShoulderguards of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Cloak:|r |cffff8000Qian-Ying, Fortitude of Niuzao|r |cffff8000[600 -> 616 4/4 Legendary]|r |cffaaaaaa(Wrathion Questline)|r
-• |cffffd100Chest:|r |cffa335eeChestguard of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(Sha of Pride)|r
-• |cffffd100Wrists:|r |cffa335eeBubble-Burst Bracers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Immerseus)|r
-• |cffffd100Hands:|r |cffa335eeHandguards of the Prehistoric Marauder|r |cffff8000[566 -> 582 4/4 HC Tier]|r |cffaaaaaa(General Nazgrim)|r
-• |cffffd100Waist:|r |cffa335eeAshen Wall Girdle|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Iron Juggernaut)|r
-• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Siegecrafter Blackfuse)|r
-• |cffffd100Feet:|r |cffa335eeMalkorok's Giant Stompers|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Ring 1:|r |cffa335eeBloodclaw Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Ring 2:|r |cffa335eeDevilfang Band|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Thok the Bloodthirsty)|r
-• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Malkorok)|r
-• |cffffd100Trinket 2:|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Fallen Protectors)|r
-• |cffffd100Main-Hand:|r |cffa335eeXifeng, Longblade of the Titanic Guardian|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(Norushen)|r
-• |cffffd100Shield:|r |cffa335eeBulwark of the Fallen General|r |cffff8000[572 -> 588 4/4 HC WF]|r |cffaaaaaa(General Nazgrim)|r
+[6] = [=[|cffffd100BIS GEAR LIST — PROTECTION WARRIOR (5.4.8)|r
+• |cffffd100Head:|r |cffa335eeRage-Blind Greathelm|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Norushen)|r
+• |cffffd100Neck:|r |cffa335eeBlackfuse's Blasting Cord|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Siegecrafter)|r
+• |cffffd100Shoulders:|r |cffa335eePauldrons of Violent Eruption|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Cloak:|r |cffff8000Qian-Le, Courage of Niuzao|r |cffff8000[600 -> 616 4/4 Leg]|r |cffaaaaaa(Wrathion)|r
+• |cffffd100Chest:|r |cffa335eeEarthbreaker's Steaming Chestplate|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Iron Juggernaut)|r
+• |cffffd100Wrists:|r |cffa335eeArcsmasher Bracers|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Hands:|r |cffa335eeShockstriker Gauntlets|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Fallen Protectors)|r
+• |cffffd100Waist:|r |cffa335eeAshen Wall Girdle|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Legs:|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok — Crit)|r
+• |cffffd100Feet:|r |cffa335eeTreads of Unchained Hate|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Immerseus)|r
+• |cffffd100Ring 1:|r |cffa335eeRing of the Iron Tomb|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Ring 2:|r |cffa335eeGalakrond Control Band|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Galakras)|r
+• |cffffd100Trinket 1:|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Trinket 2:|r |cffa335eeCurse of Hubris|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Garrosh — Crit)|r
+• |cffffd100Trinket Alt:|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Protectors — AoE)|r
+• |cffffd100Trinket DPS:|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Thok — DPS)|r
+• |cffffd100Weapon (Avoid):|r |cffa335eeHaromm's Frozen Crescent|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Dark Shamans)|r
+• |cffffd100Weapon (Crit):|r |cffa335eeMalkorok's Skullcleaver|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(Malkorok)|r
+• |cffffd100Shield (Avoid):|r |cffa335eeShield of Mockery|r |cffff8000[566 -> 582 4/4 HC]|r |cffaaaaaa(Sha of Pride)|r
+• |cffffd100Shield (Crit):|r |cffa335eeBulwark of the Fallen General|r |cffff8000[572 -> 588 4/4 WF]|r |cffaaaaaa(General Nazgrim)|r
 
-|cffffd100SET BONUS & ALTERNATIVES (WHY & WHEN TO SWAP)|r
-• |cffffd1004-Set + Off-Piece Logic:|r 4-Set T16 heals you for 30% of Shield Block / Shield Barrier damage prevented after Shield Wall or Last Stand; |cffa335eeLegplates of Willful Doom|r replaces T16 Legs with pure Mastery + Riposte Crit + 3 Sockets!
-   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Avoidance / Riposte Shield & Weapon:|r |cffa335eeShield of Mockery|r (Spoils) + |cffa335eeHaromm's Frozen Crescent|r (Dark Shaman) — Top 588 Avoidance swap for heavy physical bosses.
-   |cff66ccff»|r |cffa335eeShield of Mockery|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-   |cff66ccff»|r |cffa335eeHaromm's Frozen Crescent|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100DPS / 10HC Farm Cloak & Trinket:|r |cffff8000Gong-Lu, Strength of Xuen|r + |cffa335eeThok's Tail Tip|r — Huge Vengeance Crit & Mastery damage on farm fights.
-   |cff66ccff»|r |cffff8000Gong-Lu, Strength of Xuen|r  |cffff8000[600 -> 616 4/4 Legendary]|r
-   |cff66ccff»|r |cffa335eeThok's Tail Tip|r  |cffff8000[572 -> 588 4/4 HC WF]|r
-• |cffffd100Alternative 582 Heirlooms:|r |cffe6cc80Hellscream's Doomblade|r + |cffe6cc80Hellscream's Shield Wall|r — Best pre-588 Protection weapons.
-   |cff66ccff»|r |cffe6cc80Hellscream's Doomblade|r  |cffff8000[582 HC Heirloom]|r
-   |cff66ccff»|r |cffe6cc80Hellscream's Shield Wall|r  |cffff8000[582 HC Heirloom]|r
-]=],
+|cffffd1001. BEST IN SLOT ADVICE|r
+• |cffffd100Top Shields (Higher ilvl Always Wins):|r
+
+   |cff66ccff»|r |cffa335eeShield of Mockery|r |cffff8000[566 -> 582]|r — best Avoidance shield (Sha of Pride).
+   |cff66ccff»|r |cffa335eeBulwark of the Fallen General|r |cffff8000[572 -> 588]|r — best Critical Strike shield (General Nazgrim).
+
+• |cffffd100Top Main-Hand Weapons:|r
+
+   |cff66ccff»|r |cffa335eeHaromm's Frozen Crescent|r |cffff8000[572 -> 588]|r — best Avoidance weapon for Orcs (Dark Shamans).
+   |cff66ccff»|r |cffa335eeEncapsulated Essence of Immerseus|r |cffff8000[572 -> 588]|r — best Avoidance weapon for Humans & other races (Immerseus).
+   |cff66ccff»|r |cffa335eeMalkorok's Skullcleaver|r |cffff8000[572 -> 588]|r — best Critical Strike weapon for Orcs (Malkorok).
+   |cff66ccff»|r |cffa335eeKil'ruk's Furious Blade|r |cffff8000[566 -> 582]|r — best Critical Strike weapon for Humans (Paragons).
+
+• |cffffd100Top Trinkets:|r
+
+   |cff66ccff»|r |cffa335eeVial of Living Corruption|r |cffff8000[572 -> 588]|r — #1 BiS tank trinket; up to 25% CDR on 6 major CDs (Malkorok).
+   |cff66ccff»|r |cffa335eeCurse of Hubris|r |cffff8000[566 -> 582]|r — #2 general choice; on-use Crit for Rage & DPS (Garrosh).
+   |cff66ccff»|r |cffa335eeRook's Unlucky Talisman|r |cffff8000[572 -> 588]|r — strong alternative for heavy AoE damage (Fallen Protectors).
+   |cff66ccff»|r |cffa335eeThok's Tail Tip|r |cffff8000[566 -> 582]|r — pure DPS option once Stamina is sufficient (Thok).
+
+• |cffffd100Set Bonuses & Off-Set Pieces:|r Drop T15 immediately. T16 2P healing is minor and T16 4P Rage is random — for full BiS drop set bonuses for Warforged pieces (prioritise Tier pieces over non-sets while gearing up):
+
+   |cff66ccff»|r |cffa335eeLegplates of Willful Doom|r |cffff8000[572 -> 588]|r — best off-set piece for Critical Strike build (Malkorok).
+   |cff66ccff»|r |cffa335eeEarthbreaker's Steaming Chestplate|r |cffff8000[572 -> 588]|r — best Avoidance off-set Chest (Iron Juggernaut).
+   |cff66ccff»|r |cffa335eeShockstriker Gauntlets|r |cffff8000[572 -> 588]|r — best Avoidance off-set Hands (Fallen Protectors).
+   |cff66ccff»|r |cffa335eePauldrons of Violent Eruption|r |cffff8000[572 -> 588]|r — best Avoidance off-set Shoulders (Immerseus).]=],
 }
 local VERIFIED_BASE_IDS = {
     ["xing-ho, breath of yu'lon"] = 102246,
@@ -4500,10 +4617,30 @@ local function StartSoOCacheWarmup()
     end)
 end
 
+local EXTRA_SOO_CANDIDATES = {
+    ["signet of bloodied fury"] = { 105579, 105482, 105396, 104896 },
+    ["drakebinder greatstaff"] = { 105440, 105341, 104799 },
+}
+
 local function ResolveSoOItemID(itemName)
     if not itemName then return nil end
     local cache = GetSoOCache()
     local key = itemName:lower()
+    local extra = EXTRA_SOO_CANDIDATES[key]
+    if extra then
+        for _, eid in ipairs(extra) do
+            if GetItemInfo(eid) then
+                RecordSoOItem(eid)
+                return eid
+            end
+        end
+        for _, eid in ipairs(extra) do
+            bookScanTip:ClearLines()
+            bookScanTip:SetHyperlink("item:" .. eid)
+        end
+        if cache[key] then return cache[key] end
+        return extra[1]
+    end
     local hList = HEIRLOOM_ID_CANDIDATES[key]
     if hList then
         for _, hid in ipairs(hList) do
@@ -5170,11 +5307,13 @@ local function GetOrCreateTwinStarBook()
                             displayLine = displayLine .. "  |cffffaa33[HAVE " .. lTag .. " • NEED HC]|r"
                         end
                     end
-                    local singleLine = isSlotLine or isAltSubItem
+                    local singleLine = isSlotLine
                     r.Text:SetWordWrap(not singleLine)
                     r.Text:SetSpacing(3.0)
                     r.Text:SetText(displayLine)
-                    local rowH = singleLine and 22 or math.max(26, (r.Text:GetStringHeight() or 22) + 10)
+                    r:Show()
+                    local strH = r.Text:GetStringHeight() or 22
+                    local rowH = singleLine and 22 or math.max(24, strH + 8)
                     r:SetHeight(rowH)
                     if (isSlotLine or isAltSubItem) and st == "EQ" then
                         r.Bg:SetTexture(0.05, 0.26, 0.12, 0.34)
@@ -6337,7 +6476,7 @@ local function GetOrCreateBookHub()
 
     local footer = hub:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     footer:SetPoint("BOTTOMLEFT", 18, 15)
-    footer:SetText("|cff8899aaTwinGear v2.5.0  •  TwinStar MoP 5.4.8 (Siege of Orgrimmar)|r")
+    footer:SetText("|cff8899aaTwinGear v2.5.1  •  TwinStar MoP 5.4.8 (Siege of Orgrimmar)|r")
 
     local escHint = hub:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     escHint:SetPoint("BOTTOMRIGHT", -18, 15)

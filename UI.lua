@@ -1,4 +1,4 @@
--- TwinGear 2.5.0 - Symmetrical 880x510 Modern UI Engine
+-- TwinGear 2.5.1 - Symmetrical 880x510 Modern UI Engine
 local _, TG = ...
 if not TG then return end
 
@@ -384,7 +384,7 @@ function TG:InitUI()
     local verBadge = TG:CreateBox(f, 134, 22, 0.98); verBadge:SetPoint("BOTTOMRIGHT", -16, 13)
     verBadge:SetBackdropBorderColor(0.88, 0.70, 0.28, 0.95)
     local vTxt = verBadge:CreateFontString(nil, "OVERLAY", "GameFontNormal"); vTxt:SetPoint("CENTER", 0, 0)
-    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.5.0|r")
+    vTxt:SetText("|cffffd100Twin|r|cff00ff00Gear|r |cff00ccffv2.5.1|r")
 
     local grip = CreateFrame("Button", nil, f)
    grip:SetSize(20, 20)

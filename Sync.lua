@@ -42,17 +42,20 @@ local function SerializeData(d)
         table.insert(pParts, p.name .. ":" .. p.rank .. "/" .. p.max)
     end
 
-    local r2, sb2 = GetPersonalRatedInfo and GetPersonalRatedInfo(1) or 0, 0
-    local r3, sb3 = GetPersonalRatedInfo and GetPersonalRatedInfo(2) or 0, 0
-    local r5, sb5 = GetPersonalRatedInfo and GetPersonalRatedInfo(3) or 0, 0
-    local rbg, sbr = GetPersonalRatedInfo and GetPersonalRatedInfo(4) or 0, 0
+    local r2, sb2 = 0, 0; if GetPersonalRatedInfo then r2, sb2 = GetPersonalRatedInfo(1) end
+    local r3, sb3 = 0, 0; if GetPersonalRatedInfo then r3, sb3 = GetPersonalRatedInfo(2) end
+    local r5, sb5 = 0, 0; if GetPersonalRatedInfo then r5, sb5 = GetPersonalRatedInfo(3) end
+    local rbg, sbr = 0, 0; if GetPersonalRatedInfo then rbg, sbr = GetPersonalRatedInfo(4) end
     local bestSeason = math.max(sb2 or 0, sb3 or 0, sb5 or 0, sbr or 0)
     local hks = GetPVPLifetimeStats and (GetPVPLifetimeStats() or 0) or 0
     local pvpStr = table.concat({ r2 or 0, r3 or 0, r5 or 0, rbg or 0, bestSeason, hks }, ",")
 
     local pkt = "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|" .. cmStr .. "|" .. table.concat(cmTiers, ",") .. "|" .. table.concat(pParts, ";") .. "|" .. pvpStr
-    if #pkt > 250 then
+    if #pkt > 254 then
         pkt = "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|CM|" .. table.concat(cmTiers, ",") .. "|" .. table.concat(pParts, ";") .. "|" .. pvpStr
+    end
+    if #pkt > 254 then
+        pkt = "DATA2|" .. stStr .. "|" .. table.concat(rParts, ";") .. "|CM|" .. table.concat(cmTiers, ",") .. "||" .. pvpStr
     end
     return pkt
 end
@@ -207,7 +210,7 @@ function TG:InitSync()
     end)
 end
 
-local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.5.0"
+local MY_VER = GetAddOnMetadata("TwinGear", "Version") or "2.5.1"
 local verNotified = false
 local lastVerBroadcast = 0
 local verSentThisSession = false
@@ -257,9 +260,11 @@ verFrame:SetScript("OnEvent", function(_, event, prefix, msg)
     elseif event == "PLAYER_ENTERING_WORLD" then
         verDelay = 5
         verPending = true
+        verFrame:Show()
     elseif event == "GROUP_ROSTER_UPDATE" and IsInGroup() then
         if (GetTime() - lastVerBroadcast) < 15 then return end
         verDelay = 3
         verPending = true
+        verFrame:Show()
     end
 end)
