@@ -18,15 +18,6 @@
 - **💾 One-Click `Save to /macro` (392 Macros):** Direct `/macro` saving with matching spell icons.
 - **📌 Collapsible Mini-Bars & Polish:** Compact `201x20` bars with position lock, tank/healer gemming guides, and `0.00 ms` idle combat CPU.
 
-
-### Previous Release Highlights (v2.5.0)
-
-- **📖 34-Spec PvP Guides & 268 Macros (`PvPGuide.lua`):** Season 15 Prideful priorities, gems, enchants, talents, glyphs, and rotations for every specialization.
-- **🛡 PvP Arena & RBG Tactics Book (`OpenPvPTactics`):** Reference for all 15 DR categories, 10 RBG map strategies, and enemy cooldown tables.
-- **🐉 SoO Raid Tactics Book (84 Variants):** All 14 Siege of Orgrimmar bosses across LFR, Flex, 10N/25N, and 10HC/25HC with `/raid` BL callouts.
-- **💾 One-Click `Save to /macro` (392 Macros):** Direct `/macro` saving with matching spell icons for both PvE and PvP.
-- **📌 Collapsible Mini-Bars & Polish:** Compact `201x20` bars with position lock, tank/healer gemming guides, and `0.00 ms` idle combat CPU.
-
 ### Previous Release Highlights (v2.4.0)
 
 - **📚 `Guides & Tools` Hub & `How to Play (PvE)`:** Top-bar launcher with instant **`My Spec`** and **`< Guides`** navigation.
