@@ -1,34 +1,39 @@
-# ⚔️ TwinGear v2.5.0 — MoP 5.4.8 Character Analyzer, 34-Spec Interactive Guide & Raid Scanner
+# ⚔️ TwinGear v2.5.1 — MoP 5.4.8 Character Analyzer, 34-Spec Guide & Raid Scanner
 
-**TwinGear v2.5.0** is an all-in-one PvE and PvP gear auditor, interactive 34-spec class/BiS guide, real-time stat advisor, raid and battleground scanner, mouseover tooltip enhancer, and account roster tracker built for **TwinStar WoW (Mists of Pandaria 5.4.8 — Helios & Persés)**.
-
-It calculates authentic Level 90 combat rating conversions, dynamic racial and raid buff adjustments, specialization stat priorities, and peer-to-peer (P2P) stat synchronization.
+**TwinGear v2.5.1** is a PvE/PvP gear auditor, 34-spec class/BiS guide, stat advisor, raid/BG scanner, tooltip enhancer, and alt tracker for **TwinStar WoW (MoP 5.4.8 — Helios & Persés)**. It computes Level 90 combat ratings, racial/raid buffs, spec priorities, and peer-to-peer (P2P) sync.
 
 ---
 
-## ✨ What's New in v2.5.0
+## ✨ What's New in v2.5.1
 
-- **⚔️ Complete 34-Spec How to Play (PvP) Guides & 268 One-Click Macros (`PvPGuide.lua`):** Full Season 15 Prideful Arena & RBG stat priorities, gems, enchants, talents, glyphs, burst rotations, and defensive tips for every class and spec.
-- **🛡 New PvP Arena & RBG Tactics Book (`OpenPvPTactics`):** Complete reference for all **15 Diminishing Returns (DR) categories**, strategies for **all 10 Rated Battleground maps**, and key enemy burst/defensive cooldown tables.
-- **🐉 New SoO Raid Tactics Book (All 6 Difficulties — 84 Variants):** Covers all **14 Siege of Orgrimmar bosses** across **LFR, Flex (with live raid size scaling), 10N, 25N, 10HC, and 25HC**, plus a smart single-line **`Post to /raid`** callout with exact `BL` timings.
-- **💾 One-Click `Save to /macro` with Matching Spell Icons (392 Total Macros):** Saves both PvE (124) and PvP (268) macros directly into your in-game `/macro` UI with proper icons.
-- **📌 Collapsible Mini-Bars (`SoO Tactics` & `PvP Tactics`):** Roll up either tactics window into a compact `201x20` bar with saved screen positions and right-click position lock.
-- **🛡 Tank & Healer Gemming Strategy (25HC Progression vs. 10HC Farm):** Detailed explanations across all 11 tank and healer specs on when and why to swap gems between survivability/mana sustain and maximum throughput.
-- **🔧 Window Strata & Performance Polish:** Fixed frame layering so Blizzard windows (Spellbook, Bags, Queue popups) always open cleanly on top, and kept idle combat CPU usage at `0.00 ms`.
+- **👑 Complete 34-Spec PvE BiS Audit (`SpecGuide.lua`):** Verified Siege of Orgrimmar BiS gear lists, trinket rankings, weapons, and set bonus advice for all 34 specializations with individual hoverable item tooltips.
+- **⚔️ PvP Guide Cleanup (`PvPGuide.lua`):** Removed duplicate spec entries, cleaned macro section headers, and aligned Section 5 headers cleanly to the left.
+- **🔄 P2P Sync & Update Alerts (`Sync.lua` & `TwinGear.lua`):** Fixed `seasonBest` PvP rating sync, preserved synced PvP ratings across re-scans, enforced 255-byte packet limits, and fixed in-chat version notifications.
+
+### Previous Release Highlights (v2.5.0)
+
+- **📖 34-Spec PvP Guides & 268 Macros:** Season 15 Prideful priorities, gems, talents, glyphs, and rotations.
+- **🛡 PvP Arena & RBG Tactics Book:** All 15 DR categories, 10 RBG map strategies, and cooldown tables.
+- **🐉 SoO Raid Tactics Book (84 Variants):** All 14 bosses across LFR, Flex, 10N/25N, and 10HC/25HC with `/raid` BL callouts.
+- **💾 One-Click `Save to /macro` (392 Macros):** Direct `/macro` saving with matching spell icons.
+- **📌 Collapsible Mini-Bars & Polish:** Compact `201x20` bars with position lock, tank/healer gemming guides, and `0.00 ms` idle combat CPU.
+
+
+### Previous Release Highlights (v2.5.0)
+
+- **📖 34-Spec PvP Guides & 268 Macros (`PvPGuide.lua`):** Season 15 Prideful priorities, gems, enchants, talents, glyphs, and rotations for every specialization.
+- **🛡 PvP Arena & RBG Tactics Book (`OpenPvPTactics`):** Reference for all 15 DR categories, 10 RBG map strategies, and enemy cooldown tables.
+- **🐉 SoO Raid Tactics Book (84 Variants):** All 14 Siege of Orgrimmar bosses across LFR, Flex, 10N/25N, and 10HC/25HC with `/raid` BL callouts.
+- **💾 One-Click `Save to /macro` (392 Macros):** Direct `/macro` saving with matching spell icons for both PvE and PvP.
+- **📌 Collapsible Mini-Bars & Polish:** Compact `201x20` bars with position lock, tank/healer gemming guides, and `0.00 ms` idle combat CPU.
 
 ### Previous Release Highlights (v2.4.0)
 
-- **📚 New `Guides & Tools` Hub & `How to Play (PvE)` Window:** Open the module launcher from the top bar, jump back to your character with **`My Spec`**, or return via **`< Guides`**.
-- **📖 Complete 34-Spec Interactive Guides (204 Chapters):** Covers DPS, Tank, and Healer roles across all 11 classes with 6 dedicated tabs per specialization.
-- **⚡ 130 One-Click Copy-Paste Macro Boxes:** Click any interactive macro box and press `Ctrl+C` to copy ready-made mouseover, focus, or cancelaura macros.
-- **👑 534+ Siege of Orgrimmar BiS & Alternative Items:** Every item has its own dedicated row with live hover tooltips, upgrade levels, boss drop sources, and chat linking.
-- **📌 Stable Mini-Bar Anchor:** Keeps the compact bar (`SetMiniMode`) locked in place when expanding or collapsing the main frame.
-- **🖱️ Window Controls & Position Lock:** Double-click the header to toggle window size, right-click to lock screen position, and right-click the grip to scale to **145%**.
-- **🛡️ Accurate PvP Gear Audit & 34-Spec PvP Tab (`PvP.lua`):** Tracks live PvP Power, Resilience, soft caps, and Arena/RBG weights while ignoring Gladiator transmogs.
-- **🏆 Personal Raid & Challenge Mode Stats:** Logs per-character boss kills, Challenge Mode medals, and best times across a clean 5-tab layout.
-- **💬 Smart Mouseover Tooltips & P2P Sync:** Hover over any player to inspect their specialization, equipped item level, and live synced stats.
-
----
+- **📚 `Guides & Tools` Hub & `How to Play (PvE)`:** Top-bar launcher with instant **`My Spec`** and **`< Guides`** navigation.
+- **📖 34-Spec Interactive PvE Guides (204 Chapters):** Six dedicated tabs per spec across all 11 classes.
+- **⚡ 130 Copy-Paste Macro Boxes:** Click any box and press `Ctrl+C` to copy ready-made macros.
+- **👑 534+ SoO BiS & Alternative Items:** Dedicated item rows with hover tooltips, upgrade levels, drop sources, and chat linking.
+- **🖱 Window Controls, PvP Audit & P2P Sync:** Position lock, `145%` scaling, accurate PvP stat caps, raid/CM logs, and live mouseover sync.
 
 ---
 
@@ -39,24 +44,23 @@ It calculates authentic Level 90 combat rating conversions, dynamic racial and r
 TwinGear calculates exact Level 90 rating conversions from your gear, reforges, gems, enchants, racials, and raid buffs:
 
 - **Dynamic Hit & Expertise Caps:**
-  - **PvE:** Tracks `7.50%` (`2,550` rating) Melee/Ranged Hit, `15.00%` (`5,100` rating) Caster Spell Hit, and `7.50%` / `15.00%` Expertise caps, automatically adjusting for **Draenei (`+1%` Hit)**, **Weapon Expertise Racials** (*Human*, *Dwarf*, *Orc*, *Gnome*, *Troll*), and **Spirit/Expertise-to-Hit** caster conversions.
-  - **PvP:** Tracks `3.00%` (`1,020` rating) Melee/Ranged Hit & Expertise soft caps and `6.00%` (`2,040` rating) Caster Spell Hit so you never waste secondary stats on overcapped ratings in Arenas or RBGs.
-- **Haste Breakpoints & Crit Caps:** Calculates exact Haste rating thresholds for extra DoT/HoT ticks and GCD reductions (factoring in **Goblin `+1%` Haste** and the **5% Raid Haste aura**), plus **Shatter** soft caps for *Frost Mages*.
-- **Actionable Color-Coded Advice & `Guides & Tools` Hub:** Every stat and cap is highlighted in **Green** (optimal/capped), **Yellow** (near cap), or **Red** (under/overcapped), while clicking **`Guides & Tools`** in the top bar opens the full **34-Spec Interactive Guide** (Stats, Talents, Opener/Rotation, AoE/Cleave, click-to-copy Macros, and Siege of Orgrimmar BiS Gear with live hover item tooltips).
+  - **PvE:** Tracks `7.50%` (`2,550` rating) Melee/Ranged Hit, `15.00%` (`5,100` rating) Caster Spell Hit, and `7.50%` / `15.00%` Expertise caps, adjusting for **Draenei (`+1%` Hit)**, **Weapon Expertise Racials** (*Human*, *Dwarf*, *Orc*, *Gnome*, *Troll*), and **Spirit/Expertise-to-Hit** caster conversions.
+  - **PvP:** Tracks `3.00%` (`1,020` rating) Melee/Ranged Hit & Expertise soft caps and `6.00%` (`2,040` rating) Caster Spell Hit so you never waste secondary stats in Arenas or RBGs.
+- **Haste Breakpoints & Crit Caps:** Calculates Haste rating thresholds for extra DoT/HoT ticks and GCD reductions (including **Goblin `+1%` Haste** and the **5% Raid Haste aura**), plus **Shatter** soft caps for *Frost Mages*.
+- **Color-Coded Advice & `Guides & Tools` Hub:** Highlights every stat in **Green** (optimal/capped), **Yellow** (near cap), or **Red** (under/overcapped), while clicking **`Guides & Tools`** opens the complete **34-Spec PvE & PvP Guides**, one-click `/macro` saver, **SoO 14/14 Raid Tactics**, and **PvP Arena & RBG Tactics**.
 
 ### 2. Smart Mouseover Tooltips & Zero-Blame P2P Sync (`TwinGear.lua` & `Sync.lua`)
 
-- **Instant Mouseover Tooltips (`/tg tooltip`):** Hover your cursor over any player to immediately see their active **Specialization & Role**, true **Equipped Item Level**, **PvE/PvP Readiness** (missing gems/enchants, PvP gear count, tier set status), and **Live P2P Synced Data** (exact stats, raid progression, and Challenge Mode medals).
+- **Instant Mouseover Tooltips (`/tg tooltip`):** Hover over any player to immediately see their active **Specialization & Role**, true **Equipped Item Level**, **PvE/PvP Readiness** (missing gems/enchants, PvP gear count, tier set status), and **Live P2P Synced Data** (exact stats, raid progression, Challenge Mode medals, and Arena/RBG ratings).
 - **Dual Inspection Modes (`Exact Stats` vs. `Gear Audit`):**
-  - **Exact Stats:** Uses hidden addon channels (`GUILD`, `RAID`, `PARTY`, `BATTLEGROUND`, `WHISPER`) to share 100% accurate character sheet percentages and active buffs between TwinGear users.
-  - **Gear Audit (Universal Fallback):** Works seamlessly even on players who **do not** have TwinGear installed (only with limitations, if the player does not have the addon) — auditing their gear, item upgrades, tier bonuses, and missing enhancements without lag or inspect locks.
+  - **Exact Stats:** Uses hidden addon channels (`GUILD`, `RAID`, `PARTY`, `BATTLEGROUND`, `WHISPER`) to share 100% accurate character sheet percentages, active buffs, and seasonal PvP ratings between TwinGear users.
+  - **Gear Audit (Universal Fallback):** Works seamlessly even on players who **do not** have TwinGear installed (with standard inspect limitations) — auditing their gear, item upgrades, tier bonuses, and missing enhancements without lag or inspect locks.
 
----
 ---
 
 ## ⚔️ Complete 11-Class & 34-Specialization Coverage (PvE & PvP)
 
-TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds, complete **6-tab interactive `How to Play (PvE)` guides** (Stats/Gems/Profs, Talents/Glyphs, Opener/Rotation, AoE/Cleave, CDs/Procs/Click-to-Copy Macros, and Siege of Orgrimmar BiS Gear with hover item tooltips), and tailored **Arena (2v2/3v3)** vs. **BG/RBG** gearing advice for every single class and specialization in *Mists of Pandaria 5.4.8*:
+TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds, complete **6-tab interactive `How to Play (PvE)` & `How to Play (PvP)` guides** (Stats/Gems/Profs, Talents/Glyphs, Opener/Rotation, AoE/Cleave, CDs/Procs/One-Click `/macro` Saver, and Siege of Orgrimmar / Season 15 Prideful BiS Gear with hover item tooltips), and tailored **Arena (2v2/3v3)** vs. **BG/RBG** gearing advice for every single class and specialization in *Mists of Pandaria 5.4.8*:
 
 | **Class** | **Specializations Covered (34 Total)** | **Key PvE & PvP Breakpoints / Priorities Tracked** |
 | :--- | :--- | :--- |
@@ -77,7 +81,7 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 ## 📋 Complete Tab-by-Tab & Hub Guide
 
 1. **📌 Compact Mini-Bar:** Shows your name, equipped iLvl, and spec at a glance. **Left Double-Click** expands/collapses the full analyzer window; **Right-Click** locks or unlocks its screen position.
-2. **📚 `Guides & Tools` Hub (Top Bar):** Opens the interactive guide launcher featuring **`How to Play (PvE)`** (all 34 specs with 6 dedicated tabs, click-to-copy macros, and Siege of Orgrimmar BiS Gear with hover item tooltips) and a dedicated slot for upcoming **`How to Play (PvP)`** and raid utilities.
+2. **📚 `Guides & Tools` Hub (Top Bar):** Opens the module launcher featuring **`How to Play (PvE)`** (34 specs, SoO BiS lists with hover item tooltips, one-click `/macro` saver), **`How to Play (PvP)`** (34 specs, Season 15 Prideful BiS & 268 macros), **`SoO 14/14 Raid Tactics`** (all 6 difficulties with `/raid` BL callouts), and **`PvP Arena & RBG Tactics`** (15 DR categories & 10 RBG map strategies).
 3. **📊 PvE:** Primary and secondary stats, tank avoidance, interactive 3D character preview, and color-coded spec priorities linking straight to `[Guides & Tools] > How to Play (PvE)`.
 4. **⚔️ PvP:** Live PvP Power, PvP Resilience, 3%/6% Hit/Exp caps, Arena and RBG stat weights, and hover tooltips explaining rating caps.
 5. **🛡️ Equipment:** Full 16-slot gear check with item upgrades, tier sets, legendary cloak, meta gem, and missing enchants or sockets.
@@ -100,18 +104,17 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 | **Right-Click (Bar / Header)** | Lock or unlock the window's screen position |
 | **Right-Click (Bottom-Right Grip)** | Instantly maximize the window to **145%** |
 
-- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.5.0`.
+- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.5.1`.
 - **Quick Inspect:** Right-click any player name in chat or unit frames and select **TwinGear Inspect**, or click the integrated button on your Character (`C`) and Inspect frames.
 
 ---
 
 ## 📥 Download & Installation (Windows, Linux & macOS)
 
-1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.5.0) and download **`TwinGear`** (`v2.5.0`).
+1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.5.1) and download **`TwinGear`** (`v2.5.1`).
 2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `SpecGuide.lua`, `Tooltips.lua`, `Textures/`, etc.).
 3. Copy the **`TwinGear`** folder into your `World of Warcraft/Interface/AddOns/` directory.
 4. Restart the game or type `/reload` in chat.
-
 
 ---
 
