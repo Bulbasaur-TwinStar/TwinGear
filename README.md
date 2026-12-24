@@ -1,10 +1,16 @@
-# ⚔️ TwinGear v2.5.1 — MoP 5.4.8 Character Analyzer, 34-Spec Guide & Raid Scanner
+# ⚔️ TwinGear v2.6.0 — MoP 5.4.8 Character Analyzer, 34-Spec Guide & Raid Scanner
 
-**TwinGear v2.5.1** is a PvE/PvP gear auditor, 34-spec class/BiS guide, stat advisor, raid/BG scanner, tooltip enhancer, and alt tracker for **TwinStar WoW (MoP 5.4.8 — Helios & Persés)**. It computes Level 90 combat ratings, racial/raid buffs, spec priorities, and peer-to-peer (P2P) sync.
+**TwinGear v2.6.0** is a PvE/PvP gear auditor, 34-spec class/BiS guide, stat advisor, raid/BG scanner, tooltip enhancer, and alt tracker for **TwinStar WoW (MoP 5.4.8 — Helios & Persés)**. It computes Level 90 combat ratings, racial/raid buffs, spec priorities, and peer-to-peer (P2P) sync.
 
 ---
 
-## ✨ What's New in v2.5.1
+## ✨ What's New in v2.6.0
+
+- **👑 Full 5.4.8 PvE BiS Atlas (WowSims & TwinStar Verified — All 34 Specs):** Rebuilt all Siege of Orgrimmar BiS gear lists directly from WowSims Phase 5 simulations and the TwinStar item database — including exact item levels (`572 -> 588 WF`, `566 -> 582 HC`, `582 Heirloom`, `600 -> 616 Leg`), accurate boss sources, and tanking vs. DPS legendary cloak setups.
+- **⚔ Balanced Alternatives & Specialized Setups:** Added structured hover-tooltip rows below every BiS table for trinket rankings, 1H vs. 2H weapons, shields, and specialized setups (*2H Obliterate vs. Masterfrost* Frost DK, *Rune of Re-Origination* Feral Druid, *Tier 15 4P* Combat Rogue, and *Survival vs. Offensive DPS* setups for all 5 tanks).
+- **🔍 100% Item Tooltip Sync & Hub Fix:** Registered all 534+ SoO, Tier 16, Heirloom, and Season 15 Prideful item IDs into the scan queues and fixed the **Guides & Tools** launcher syntax so every item displays its full hover tooltip.
+
+### Previous Release Highlights (v2.5.1)
 
 - **👑 Complete 34-Spec PvE BiS Audit (`SpecGuide.lua`):** Verified Siege of Orgrimmar BiS gear lists, trinket rankings, weapons, and set bonus advice for all 34 specializations with individual hoverable item tooltips.
 - **⚔️ PvP Guide Cleanup (`PvPGuide.lua`):** Removed duplicate spec entries, cleaned macro section headers, and aligned Section 5 headers cleanly to the left.
@@ -95,14 +101,14 @@ TwinGear includes dedicated stat priorities, cap formulas, breakpoint thresholds
 | **Right-Click (Bar / Header)** | Lock or unlock the window's screen position |
 | **Right-Click (Bottom-Right Grip)** | Instantly maximize the window to **145%** |
 
-- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.5.1`.
+- **Key Bindings:** Configurable in-game via `Esc → Key Bindings → TwinGear 2.6.0`.
 - **Quick Inspect:** Right-click any player name in chat or unit frames and select **TwinGear Inspect**, or click the integrated button on your Character (`C`) and Inspect frames.
 
 ---
 
 ## 📥 Download & Installation (Windows, Linux & macOS)
 
-1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.5.1) and download **`TwinGear`** (`v2.5.1`).
+1. Go to [**Releases**](https://github.com/Bulbasaur-TwinStar/TwinGear/releases/tag/v2.6.0) and download **`TwinGear`** (`v2.6.0`).
 2. Extract the archive so you have a single folder named **`TwinGear`** (containing `TwinGear.toc`, `PvP.lua`, `SpecGuide.lua`, `Tooltips.lua`, `Textures/`, etc.).
 3. Copy the **`TwinGear`** folder into your `World of Warcraft/Interface/AddOns/` directory.
 4. Restart the game or type `/reload` in chat.
